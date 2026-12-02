@@ -4,9 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-Two artifacts that must stay in sync:
+A Lean 4 formalization that must stay in sync with a manuscript kept outside this repository:
 
-* `manuscript.tex` — B. P. Allen, *Implication-Space Semantics for RDF* (draft, 30 September 2026), with `references.bib`.
+* The manuscript — B. P. Allen, *Implication-Space Semantics for RDF* — is in the paper's own
+  repository. A draft of 30 September 2026 was tracked here as `manuscript.tex`, with
+  `references.bib`, until 2 December 2026; it is in this repository's history up to commit
+  `00ca217`.
 * `ISRDF/` — a Lean 4 formalization of that manuscript's numbered Definitions, Lemmas, Theorems, Propositions and Corollaries
   (`Rdf.lean`, `Semantics.lean`), plus a nonmonotone extension
   (`General.lean`, `Entries.lean`, `Examples.lean`, `Patterns.lean`), a module that
@@ -15,7 +18,11 @@ Two artifacts that must stay in sync:
   `RhoDfWellFormed.lean`, `CaseRegimeRhoDf.lean`).
 
 Every Lean declaration is docstring-tagged with the manuscript item it formalizes
-(`/-- Definition 5: ... -/`, `/-- **Theorem 1 (Recovery).** ... -/`). `README.md` holds the
+(`/-- Definition 5: ... -/`, `/-- **Theorem 1 (Recovery).** ... -/`). The docstrings, and this
+file, use the numbering of the draft of 30 September, which numbers each kind of item
+separately (Theorem 1, Theorem 2, Lemma 7). `README.md` uses the numbering of the manuscript
+as now typeset, where all kinds share one sequence (Theorem 32, Theorem 39, Lemma 37), and
+has a table from the one numbering to the other. `README.md` holds the
 authoritative note→Lean cross-reference table. **When a definition or a statement changes on
 either side, update the other side and the README table.**
 
@@ -23,12 +30,11 @@ The nonmonotone extension is ahead of the manuscript: its items (the general the
 Lemma A, Properties 1 and 2, the examples) have **no manuscript numbers yet** and are tagged
 by name in the docstrings and in the README table. When the manuscript gains those items,
 replace the names with numbers on both sides. `Claude outputs/handoff/` holds the working
-notes for that extension (`HANDOFF.md`, `RESULT.md`, check logs); it is not part of either
-artifact.
+notes for that extension (`HANDOFF.md`, `RESULT.md`, check logs); it is not part of the
+library.
 
-Only source is tracked: `.lake/` (8.4 GB of Mathlib oleans), the LaTeX aux files, and
-`manuscript.pdf` are all gitignored, so a fresh clone needs `lake exe cache get && lake build`
-and `latexmk -pdf manuscript.tex` to reproduce them.
+Only source is tracked: `.lake/` (8.4 GB of Mathlib oleans) is gitignored, so a fresh clone
+needs `lake exe cache get && lake build` to reproduce it.
 
 ## Build and check
 
@@ -64,19 +70,6 @@ The main theorems (`recovery`, `witness_characterization`, `incoherence_recovery
 `propext, Classical.choice, Quot.sound`. `Classical.choice` enters through Mathlib's set
 lemmas (`recovery` and `Model.positional` depend on it without using Skolemization) as well
 as through `skolemInv` (Lemma 5), which is `noncomputable` by construction.
-
-Manuscript: `latexmk -pdf manuscript.tex`.
-
-`manuscript.log` is ISO-8859 encoded, not UTF-8. macOS `grep` therefore classifies it as
-binary and prints *nothing at all* rather than reporting matches — a check for errors will
-come back falsely clean. Always pass `-a` when reading it:
-
-```sh
-grep -an '^!' manuscript.log                       # errors
-grep -an 'undefined\|Undefined' manuscript.log     # unresolved refs and citations
-grep -an 'LaTeX Warning\|Package .* Warning' manuscript.log
-grep -ac 'Overfull \\hbox' manuscript.log          # cosmetic; a few are expected
-```
 
 ## Architecture
 
@@ -359,4 +352,4 @@ In the nonmonotone extension, not formalized:
 * Guards on pattern rules.
 * A fit-models version of part (P): `incoherent_iff_inc` is stated in the Herbrand model,
   as Proposition 2 is.
-* `manuscript.tex` has no text yet for any item of the extension.
+* The manuscript has no text yet for any item of the extension.

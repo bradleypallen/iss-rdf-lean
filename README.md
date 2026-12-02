@@ -1,6 +1,6 @@
 # Lean 4 formalization of implication-space semantics for RDF
 
-Formalizes B. P. Allen, *Implication-Space Semantics for RDF* (draft, 30 September 2026),
+Formalizes B. P. Allen, *Implication-Space Semantics for RDF* (manuscript of 14 November 2026),
 in Lean 4 (v4.34.0) against Mathlib commit `5ed2965` (tag `v4.34.0`, Sept 2026). All thirteen files compile with
 no `sorry`; the main theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
