@@ -1,4 +1,4 @@
-import ISRDF.Semantics
+import ISRDF.Bridge
 
 /-!
 # Ontology-relative regimes

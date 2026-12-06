@@ -10,6 +10,12 @@ and `RSR_adj`/`RSR_union` show the operations respect the equivalence "same `RSR
 The ground contents of Definition 10 are entered by their generating pairs (as in the
 sentence after Definition 10); Definition 11 is built from them with the generic
 power-symjunction and adjunction, and Lemma 3 (Shapes) is proved from that.
+
+This file ends at Theorem 1 (`recovery`).  Its last two subsections read a Herbrand model
+through its base (`Base.herbrand_gEnt_iff`) and reduce a ground antecedent to one pair
+(`Base.herbrand_gEnt_ground_iff`); every later proof about a Herbrand model starts from one
+of those.  Skolemization is in `Skolem.lean`, the general theorem in `General.lean`, and
+Theorem 2 with its corollaries in `Bridge.lean`.
 -/
 
 set_option autoImplicit false
@@ -347,6 +353,21 @@ theorem Base.rel_of_mem_frame (B : Base N) {Γ Δ : Graph Iri Lit Bn} (hΓ : Γ 
   · obtain ⟨rfl, rfl⟩ := Prod.mk.inj heq
     exact hr
 
+/-- Over the lexicon, the frame of a base is the base relation. -/
+theorem Base.mem_frame_iff (B : Base N) {Γ Δ : Graph Iri Lit Bn} (hΓ : Γ ⊆ Lex N)
+    (hΔ : Δ ⊆ Lex N) : (Γ, Δ) ∈ B.frame ↔ B.rel Γ Δ :=
+  ⟨B.rel_of_mem_frame hΓ hΔ, B.mem_frame_of_rel hΓ hΔ⟩
+
+/-- Two bases with the same relation are the same base. -/
+theorem Base.ext_rel {B B' : Base N} (h : ∀ Γ Δ, B.rel Γ Δ ↔ B'.rel Γ Δ) : B = B' := by
+  obtain ⟨r, c⟩ := B
+  obtain ⟨r', c'⟩ := B'
+  have hr : r = r' := by
+    funext Γ Δ
+    exact propext (h Γ Δ)
+  subst hr
+  rfl
+
 /-- The Herbrand model is fit for its base. -/
 theorem Base.herbrand_fit (B : Base N) : B.herbrand.Fit B := by
   intro Γ Δ hΓ hΔ h
@@ -411,320 +432,230 @@ theorem Regime.base_cut {Γ Δ : Graph Iri Lit Bn} {t}
       · exact Or.inr ⟨e, he, R.cl_clPos (R.cl_mono hsub hec)⟩
 end Structural
 
+
+/-! ### The Herbrand model, read through the base
+
+Over the lexicon the frame of a base is the base relation (`Base.mem_frame_iff`).  So in a
+Herbrand model the pairs of Lemma 3 can be checked in the base directly, with no mention of
+frames, bearers or the lexicon. -/
+
+/-- A selection from the instances of `H` over `N`: a nonempty part `S μ` of each instance
+`μ(H)`.  These are the families `S` of Lemma 3, with bearers written as ground triples. -/
+def Selection (N : Set (Term Iri Lit Bn)) (H : Graph Iri Lit Bn)
+    (S : (Bn → Term Iri Lit Bn) → Graph Iri Lit Bn) : Prop :=
+  ∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ H.inst μ
+
+/-- A union of instances over `N` lies in the lexicon. -/
+theorem Graph.biUnion_inst_subset_lex {G : Graph Iri Lit Bn} (hG : G.names ⊆ N)
+    {x : Set (Bn → Term Iri Lit Bn)} (hx : x ⊆ IMap N G) : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by
+  intro t ht
+  simp only [Set.mem_iUnion, exists_prop] at ht
+  obtain ⟨ν, hν, ht⟩ := ht
+  exact Graph.inst_subset_lex hG (hx hν) ht
+
+/-- What a selection selects lies in the lexicon. -/
+theorem Selection.subset_lex {H : Graph Iri Lit Bn} (hH : H.names ⊆ N)
+    {S : (Bn → Term Iri Lit Bn) → Graph Iri Lit Bn} (hS : Selection N H S) :
+    (⋃ μ ∈ IMap N H, S μ) ⊆ Lex N := by
+  intro t ht
+  simp only [Set.mem_iUnion, exists_prop] at ht
+  obtain ⟨μ, hμ, ht⟩ := ht
+  exact Graph.inst_subset_lex hH hμ ((hS μ hμ).2 ht)
+
+/-- **Graph entailment in a Herbrand model is the base relation on the pairs of Lemma 3**:
+for every nonempty family `x` of instance mappings of `G` and every selection `S` from the
+instances of `H`, the base relates `⋃ ν(G)` to `⋃ S μ`. -/
+theorem Base.herbrand_gEnt_iff (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N)
+    (hH : H.names ⊆ N) :
+    B.herbrand.GEnt N G H ↔
+      ∀ x ⊆ IMap N G, x.Nonempty → ∀ S, Selection N H S →
+        B.rel (⋃ ν ∈ x, G.inst ν) (⋃ μ ∈ IMap N H, S μ) := by
+  rw [Model.gEnt_iff]
+  simp only [Base.herbrand_brG]
+  exact ⟨fun h x hx hne S hS => B.rel_of_mem_frame (Graph.biUnion_inst_subset_lex hG hx)
+      (hS.subset_lex hH) (h x hx hne S hS),
+    fun h x hx hne S hS => B.mem_frame_of_rel (Graph.biUnion_inst_subset_lex hG hx)
+      (Selection.subset_lex (S := S) hH hS) (h x hx hne S hS)⟩
+
+/-- Incoherence in a Herbrand model is the base relation with an empty succedent. -/
+theorem Base.herbrand_incoherent_iff (B : Base N) {G : Graph Iri Lit Bn} (hG : G.names ⊆ N) :
+    B.herbrand.Incoherent N G ↔
+      ∀ x ⊆ IMap N G, x.Nonempty → B.rel (⋃ ν ∈ x, G.inst ν) ∅ := by
+  rw [Model.incoherent_iff]
+  simp only [Base.herbrand_brG]
+  exact ⟨fun h x hx hne => B.rel_of_mem_frame (Graph.biUnion_inst_subset_lex hG hx)
+      (Set.empty_subset _) (h x hx hne),
+    fun h x hx hne => B.mem_frame_of_rel (Graph.biUnion_inst_subset_lex hG hx)
+      (Set.empty_subset _) (h x hx hne)⟩
+
+/-! ### A ground antecedent is one pair
+
+A ground graph is its own only instance, so for a ground antecedent the family `x` of
+Definition 11 disappears and Definition 11 reduces to Definition 10. -/
+
+/-- Every mapping is an instance mapping for a ground graph. -/
+theorem IMap_of_ground {X : Graph Iri Lit Bn} (hX : X.Ground) (ν : Bn → Term Iri Lit Bn) :
+    ν ∈ IMap N X := by
+  intro b hb
+  obtain ⟨t, ht, hbt⟩ := hb
+  exact absurd (hX t ht _ hbt) (by simp [Term.IsName])
+
+theorem Graph.names_subset_of_subset_lex {X : Graph Iri Lit Bn} (h : X ⊆ Lex N) :
+    X.names ⊆ N := by
+  rintro x ⟨-, t, ht, hx⟩
+  exact h ht x hx
+
+namespace Model
+variable (M : Model Iri Lit Bn)
+
+/-- Every instance of a ground graph is the graph, so the bearers of a nonempty family of
+instances are the bearers of the graph. -/
+theorem biUnion_inst_of_ground {Γ : Graph Iri Lit Bn} (hΓ : Γ.Ground)
+    {x : Set (Bn → Term Iri Lit Bn)} (hne : x.Nonempty) :
+    (⋃ ν ∈ x, M.brG (Γ.inst ν)) = M.brG Γ := by
+  obtain ⟨ν₀, hν₀⟩ := hne
+  apply Set.Subset.antisymm
+  · intro t ht
+    simp only [Set.mem_iUnion, exists_prop] at ht
+    obtain ⟨ν, -, ht⟩ := ht
+    rwa [Graph.inst_of_ground Γ ν hΓ] at ht
+  · intro t ht
+    have ht' : t ∈ M.brG (Γ.inst ν₀) := by rw [Graph.inst_of_ground Γ ν₀ hΓ]; exact ht
+    exact Set.mem_biUnion hν₀ ht'
+
+/-- **A ground antecedent is one pair.**  For ground `Γ`, `⟦Γ⟧ |∼ ⟦H⟧` iff every selection
+from the instances of `H` gives a good implication with antecedent `B(Γ)`. -/
+theorem gEnt_ground_iff {Γ H : Graph Iri Lit Bn} (hΓ : Γ.Ground) :
+    M.GEnt N Γ H ↔
+      ∀ S : (Bn → Term Iri Lit Bn) → Set (Triple M.Obj),
+        (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ M.brG (H.inst μ)) →
+        (M.brG Γ, ⋃ μ ∈ IMap N H, S μ) ∈ M.I := by
+  -- any mapping will do as the one instance mapping; take the identity on blank nodes
+  have hν₀ : (fun b => Term.bnode b) ∈ IMap N Γ := IMap_of_ground hΓ _
+  rw [Model.gEnt_iff]
+  constructor
+  · intro h S hS
+    have hpair := h {fun b => Term.bnode b} (Set.singleton_subset_iff.2 hν₀)
+      (Set.singleton_nonempty _) S hS
+    rwa [M.biUnion_inst_of_ground hΓ (Set.singleton_nonempty _)] at hpair
+  · intro h x _ hne S hS
+    rw [M.biUnion_inst_of_ground hΓ hne]
+    exact h S hS
+
+/-- A ground antecedent is one pair, for incoherence. -/
+theorem incoherent_ground_iff {Γ : Graph Iri Lit Bn} (hΓ : Γ.Ground) :
+    M.Incoherent N Γ ↔ (M.brG Γ, (∅ : Set (Triple M.Obj))) ∈ M.I := by
+  have hν₀ : (fun b => Term.bnode b) ∈ IMap N Γ := IMap_of_ground hΓ _
+  rw [Model.incoherent_iff]
+  constructor
+  · intro h
+    have hpair := h {fun b => Term.bnode b} (Set.singleton_subset_iff.2 hν₀)
+      (Set.singleton_nonempty _)
+    rwa [M.biUnion_inst_of_ground hΓ (Set.singleton_nonempty _)] at hpair
+  · intro h x _ hne
+    rw [M.biUnion_inst_of_ground hΓ hne]
+    exact h
+
+/-- **Definition 11 gives every ground instance, in every model.**  If `⟦G⟧ |∼ ⟦H⟧` with `G`
+read by Definition 11, then `⟦ν(G)⟧ |∼ ⟦H⟧` for every ground instance `ν(G)` over `N`: the
+family of Definition 11 contains the singleton `{ν}`. -/
+theorem gEnt_inst_of_gEnt {G H : Graph Iri Lit Bn} {ν : Bn → Term Iri Lit Bn}
+    (hν : ν ∈ IMap N G) (hΓ : (G.inst ν).Ground) (h : M.GEnt N G H) :
+    M.GEnt N (G.inst ν) H := by
+  rw [M.gEnt_ground_iff hΓ]
+  intro S hS
+  have hpair := (M.gEnt_iff).1 h {ν} (Set.singleton_subset_iff.2 hν)
+    (Set.singleton_nonempty ν) S hS
+  rwa [Set.biUnion_singleton] at hpair
+
+/-- The same for incoherence. -/
+theorem incoherent_inst_of_incoherent {G : Graph Iri Lit Bn} {ν : Bn → Term Iri Lit Bn}
+    (hν : ν ∈ IMap N G) (hΓ : (G.inst ν).Ground) (h : M.Incoherent N G) :
+    M.Incoherent N (G.inst ν) := by
+  rw [M.incoherent_ground_iff hΓ]
+  have hpair := (M.incoherent_iff).1 h {ν} (Set.singleton_subset_iff.2 hν)
+    (Set.singleton_nonempty ν)
+  rwa [Set.biUnion_singleton] at hpair
+
+end Model
+
+/-- **In a Herbrand model, entailment from a ground graph over `N` is the base relation on
+selections**: the base relates `Γ` to what every selection from the instances of `H`
+selects. -/
+theorem Base.herbrand_gEnt_ground_iff (B : Base N) {Γ H : Graph Iri Lit Bn} (hΓ : Γ.Ground)
+    (hΓN : Γ ⊆ Lex N) (hH : H.names ⊆ N) :
+    B.herbrand.GEnt N Γ H ↔ ∀ S, Selection N H S → B.rel Γ (⋃ μ ∈ IMap N H, S μ) := by
+  rw [Model.gEnt_ground_iff _ hΓ]
+  simp only [Base.herbrand_brG]
+  exact ⟨fun h S hS => B.rel_of_mem_frame hΓN (hS.subset_lex hH) (h S hS),
+    fun h S hS => B.mem_frame_of_rel hΓN (Selection.subset_lex (S := S) hH hS) (h S hS)⟩
+
+/-- In a Herbrand model, a ground graph over `N` is incoherent iff the base relates it to
+the empty succedent. -/
+theorem Base.herbrand_incoherent_ground_iff (B : Base N) {Γ : Graph Iri Lit Bn}
+    (hΓ : Γ.Ground) (hΓN : Γ ⊆ Lex N) : B.herbrand.Incoherent N Γ ↔ B.rel Γ ∅ := by
+  rw [Model.incoherent_ground_iff _ hΓ, Base.herbrand_brG]
+  exact B.mem_frame_iff hΓN (Set.empty_subset _)
+
 /-! ## §3.4  Recovery -/
 
 /-- Implication in the set of models fit for `B` (Definition 7, last clause). -/
 def FitEnt (B : Base N) (G H : Graph Iri Lit Bn) : Prop :=
   ∀ M : Model Iri Lit Bn, M.Fit B → M.GEnt N G H
 
+/-- The bearers of a union are the union of the bearers. -/
+theorem Model.brG_biUnion (M : Model Iri Lit Bn) {ι : Type} (x : Set ι)
+    (A : ι → Graph Iri Lit Bn) : M.brG (⋃ i ∈ x, A i) = ⋃ i ∈ x, M.brG (A i) :=
+  Set.image_iUnion₂ _ _
+
+/-- A set of bearers of `A`, pulled back to the triples of `A` and sent forward again, is
+itself. -/
+theorem Model.brG_sep (M : Model Iri Lit Bn) {A : Graph Iri Lit Bn}
+    {S' : Set (Triple M.Obj)} (h : S' ⊆ M.brG A) : M.brG {t ∈ A | M.br t ∈ S'} = S' := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨t, ⟨-, hb⟩, rfl⟩
+    exact hb
+  · intro b hb
+    obtain ⟨t, ht, rfl⟩ := h hb
+    exact ⟨t, ⟨ht, hb⟩, rfl⟩
+
 /-- **Theorem 1 (Recovery).** For graphs `G, H` whose names lie in `N`, implication in the
-fit models coincides with implication in the Herbrand model. -/
+fit models coincides with implication in the Herbrand model.
+
+The Herbrand model is fit, which gives one direction.  For the other, take a fit model `M`
+and one of its pairs, given by a family `x` and a selection `S'` of bearers of `M`.  Pull
+`S'` back to a selection `S` of ground triples.  The Herbrand model gives the base
+implication from `⋃ ν(G)` to `⋃ S μ`; `M` is fit, so that implication holds in `M`; and its
+bearers are the pair we started from. -/
 theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH : H.names ⊆ N) :
     FitEnt B G H ↔ B.herbrand.GEnt N G H := by
   constructor
-  · intro h
-    exact h _ B.herbrand_fit
+  · exact fun h => h _ B.herbrand_fit
   · intro hHerb M hM
     rw [Model.gEnt_iff]
-    intro x hx hne S hS
-    -- the ground graphs Γ and Δ of the proof
-    set Γ : Graph Iri Lit Bn := ⋃ ν ∈ x, G.inst ν with hΓdef
-    set Δ : Graph Iri Lit Bn := ⋃ μ ∈ IMap N H, {t ∈ H.inst μ | M.br t ∈ S μ} with hΔdef
-    have hΓ : Γ ⊆ Lex N := by
-      intro t ht
-      simp only [hΓdef, Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨ν, hν, ht⟩ := ht
-      exact Graph.inst_subset_lex hG (hx hν) ht
-    have hΔ : Δ ⊆ Lex N := by
-      intro t ht
-      simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht
-      obtain ⟨μ, hμ, ht, -⟩ := ht
-      exact Graph.inst_subset_lex hH hμ ht
-    -- the corresponding pair holds in the Herbrand model
-    have hpair : (Γ, Δ) ∈ B.frame := by
-      have := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by
-        intro μ hμ
-        rw [Base.herbrand_brG]
-        refine ⟨?_, Set.inter_subset_right⟩
-        obtain ⟨b, hb⟩ := (hS μ hμ).1
-        obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb
-        refine ⟨t, ?_, ht⟩
-        rw [hΔdef]
-        exact Set.mem_biUnion hμ ⟨ht, hb⟩)
-      simp only [Base.herbrand_brG] at this
-      have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by
-        apply Set.Subset.antisymm
-        · intro t ht
-          simp only [Set.mem_iUnion, exists_prop] at ht
-          obtain ⟨μ, -, ht, -⟩ := ht
-          exact ht
-        · intro t ht
-          have ht' := ht
-          simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'
-          obtain ⟨μ, hμ, htμ, -⟩ := ht'
-          exact Set.mem_biUnion hμ ⟨ht, htμ⟩
-      rw [hΔeq] at this
-      exact this
-    have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair
-    have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)
-    convert hM' using 2
-    · simp only [hΓdef, Model.brG, Set.image_iUnion₂]
-    · simp only [hΔdef, Model.brG, Set.image_iUnion₂]
-      apply Set.iUnion₂_congr
+    intro x hx hne S' hS'
+    -- the selection of bearers, pulled back to ground triples
+    have hS : Selection N H (fun μ => {t ∈ H.inst μ | M.br t ∈ S' μ}) := by
       intro μ hμ
-      apply Set.Subset.antisymm
-      · intro b hb
-        obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb
-        exact ⟨t, ⟨ht, hb⟩, rfl⟩
-      · rintro _ ⟨t, ⟨-, hb⟩, rfl⟩; exact hb
+      obtain ⟨b, hb⟩ := (hS' μ hμ).1
+      obtain ⟨t, ht, rfl⟩ := (hS' μ hμ).2 hb
+      exact ⟨⟨t, ht, hb⟩, fun _ h => h.1⟩
+    -- the base implication, which holds in `M` because `M` is fit
+    have hrel := (B.herbrand_gEnt_iff hG hH).1 hHerb x hx hne _ hS
+    have hpos := (M.positional _ _).1
+      (hM _ _ (Graph.biUnion_inst_subset_lex hG hx) (hS.subset_lex hH) hrel)
+    -- its bearers are the pair of `M` we started from
+    have hΔ : M.brG (⋃ μ ∈ IMap N H, {t ∈ H.inst μ | M.br t ∈ S' μ}) =
+        ⋃ μ ∈ IMap N H, S' μ := by
+      rw [M.brG_biUnion]
+      exact Set.iUnion₂_congr fun μ hμ => M.brG_sep (hS' μ hμ).2
+    rwa [M.brG_biUnion, hΔ] at hpos
 
-/-! ## §3.5  Closure regimes -/
-
-/-- Definition 12: `N` is admissible for `G`, `H` and a regime over `V`. -/
-structure Admissible (N : Set (Term Iri Lit Bn)) (G H : Graph Iri Lit Bn) (V : Set Iri) : Prop where
-  names : ∀ x ∈ N, Term.IsName x
-  hG : G.names ⊆ N
-  hH : H.names ⊆ N
-  hV : ∀ v ∈ V, Term.iri v ∈ N
-  skolem : ∃ sk : Bn → Iri, Set.InjOn sk G.bnodes ∧ ∀ b ∈ G.bnodes,
-    Term.iri (sk b) ∈ N ∧ Term.iri (sk b) ∉ G.names ∪ H.names ∪ ((fun v => Term.iri v) '' V)
-
-section Skolem
-open Classical
-
-/-- The map `σ` of Lemma 5: undo the Skolem IRIs on `S`, fix everything else. -/
-noncomputable def skolemInv (sk : Bn → Iri) (S : Set Bn) (x : Term Iri Lit Bn) : Term Iri Lit Bn :=
-  if h : ∃ b ∈ S, x = Term.iri (sk b) then Term.bnode h.choose else x
-
-theorem skolemInv_of_not {sk : Bn → Iri} {S : Set Bn} {x : Term Iri Lit Bn}
-    (h : ¬ ∃ b ∈ S, x = Term.iri (sk b)) : skolemInv sk S x = x := by
-  simp [skolemInv, h]
-
-theorem skolemInv_iri {sk : Bn → Iri} {S : Set Bn} (hinj : Set.InjOn sk S) {b : Bn} (hb : b ∈ S) :
-    skolemInv sk S (Term.iri (sk b) : Term Iri Lit Bn) = Term.bnode b := by
-  have h : ∃ b' ∈ S, Term.iri (sk b) = (Term.iri (sk b') : Term Iri Lit Bn) := ⟨b, hb, rfl⟩
-  simp only [skolemInv, h, dite_true]
-  congr 1
-  have hc := h.choose_spec
-  exact (hinj hc.1 hb (Term.iri.inj hc.2).symm)
-
-theorem skolemInv_bnode (sk : Bn → Iri) (S : Set Bn) (b : Bn) :
-    skolemInv sk S (Term.bnode b : Term Iri Lit Bn) = Term.bnode b :=
-  skolemInv_of_not (by rintro ⟨_, _, h⟩; cases h)
-
-theorem skolemInv_lit (sk : Bn → Iri) (S : Set Bn) (l : Lit) :
-    skolemInv sk S (Term.lit l : Term Iri Lit Bn) = Term.lit l :=
-  skolemInv_of_not (by rintro ⟨_, _, h⟩; cases h)
-
-/-- **Lemma 5 (Skolemization)**, packaged: from an admissible `N` we get `ν_sk` and `σ`
-with the stated properties. -/
-theorem skolemization {G H : Graph Iri Lit Bn} (hA : Admissible N G H V) :
-    ∃ (νsk : Bn → Term Iri Lit Bn) (σ : Term Iri Lit Bn → Term Iri Lit Bn),
-      νsk ∈ IMap N G ∧ FixesLV V σ ∧ Graph.mapT σ (G.inst νsk) = G ∧
-      (∀ t ∈ H, ∀ x ∈ t.terms, σ x = x) := by
-  obtain ⟨sk, hinj, hsk⟩ := hA.skolem
-  refine ⟨fun b => Term.iri (sk b), skolemInv sk G.bnodes, fun b hb => (hsk b hb).1, ?_, ?_, ?_⟩
-  · refine ⟨fun l => skolemInv_lit _ _ _, fun v hv => skolemInv_of_not ?_⟩
-    rintro ⟨b, hb, h⟩
-    exact (hsk b hb).2 (Or.inr ⟨v, hv, h⟩)
-  · rw [Graph.inst, Graph.mapT_mapT]
-    apply Graph.mapT_eq_self
-    intro t ht x hx
-    cases x with
-    | bnode b =>
-      simp only [Function.comp, Term.subst_bnode]
-      exact skolemInv_iri hinj ⟨t, ht, hx⟩
-    | iri a =>
-      simp only [Function.comp, Term.subst_iri]
-      apply skolemInv_of_not
-      rintro ⟨b, hb, h⟩
-      exact (hsk b hb).2 (Or.inl (Or.inl ⟨trivial, t, ht, h ▸ hx⟩))
-    | lit a =>
-      simp only [Function.comp, Term.subst_lit]
-      exact skolemInv_lit _ _ _
-  · intro t ht x hx
-    cases x with
-    | bnode b => exact skolemInv_bnode _ _ _
-    | lit a => exact skolemInv_lit _ _ _
-    | iri a =>
-      apply skolemInv_of_not
-      rintro ⟨b, hb, h⟩
-      exact (hsk b hb).2 (Or.inl (Or.inr ⟨trivial, t, ht, h ▸ hx⟩))
-end Skolem
-
-/-- `σ(μ(H)) = (σ ∘ μ)(H)` when `σ` fixes the names of `H`. -/
-theorem Graph.mapT_inst_of_fixes {H : Graph Iri Lit Bn} {σ : Term Iri Lit Bn → Term Iri Lit Bn}
-    (hσ : ∀ t ∈ H, ∀ x ∈ t.terms, σ x = x) (μ : Bn → Term Iri Lit Bn) :
-    Graph.mapT σ (H.inst μ) = H.inst (fun b => σ (μ b)) := by
-  simp only [Graph.inst, Graph.mapT, Set.image_image]
-  apply Set.image_congr
-  intro t ht
-  rw [Triple.map_map]
-  apply Triple.map_congr
-  intro x hx
-  cases x with
-  | bnode b => rfl
-  | iri a => simp only [Function.comp, Term.subst_iri]; exact hσ t ht _ hx
-  | lit a => simp only [Function.comp, Term.subst_lit]; exact hσ t ht _ hx
-
-variable (R : Regime Iri Lit Bn V)
-
-/-- **Lemma 4 (Witness coordinate)**: if `μ₀(H) ⊆ X` with `X` over `G`'s terms and `V`, and
-`ν₀ ∈ IMap N G`, then `ν₀ ∘ μ₀ ∈ IMap N H`. Stated for `X = cl_R(G) \ {⊥}`. -/
-theorem witness_coordinate {G H : Graph Iri Lit Bn} (hA : Admissible N G H V)
-    {μ₀ : Bn → Term Iri Lit Bn} (hμ₀ : H.inst μ₀ ⊆ R.clPos G) {ν₀} (hν₀ : ν₀ ∈ IMap N G) :
-    (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H := by
-  intro b hb
-  obtain ⟨t, ht, hbt⟩ := hb
-  have hmem : μ₀ b ∈ (R.clPos G).terms :=
-    ⟨_, hμ₀ ⟨t, ht, rfl⟩, (Triple.mem_terms_map _ _).2 ⟨_, hbt, rfl⟩⟩
-  rcases R.terms_clPos_subset G hmem with ⟨t', ht', hx⟩ | ⟨v, hv, hveq⟩
-  · cases hμ : μ₀ b with
-    | bnode b' =>
-      rw [hμ] at hx
-      simp only [hμ, Term.subst_bnode]
-      exact hν₀ b' ⟨t', ht', hx⟩
-    | iri a =>
-      rw [hμ] at hx
-      simp only [hμ, Term.subst_iri]
-      exact hA.hG ⟨trivial, t', ht', hx⟩
-    | lit a =>
-      rw [hμ] at hx
-      simp only [hμ, Term.subst_lit]
-      exact hA.hG ⟨trivial, t', ht', hx⟩
-  · show Term.subst ν₀ (μ₀ b) ∈ N
-    rw [← hveq]
-    simp only [Term.subst_iri]
-    exact hA.hV v hv
-
-/-- In the Herbrand model of `B_R`, a pair of ground graphs over `N` is a good implication
-iff `Γ` is `R`-inconsistent or `Δ` meets `cl_R(Γ)`. -/
-theorem Regime.mem_frame_iff {Γ Δ : Graph Iri Lit Bn} (hΓ : Γ ⊆ Lex N) (hΔ : Δ ⊆ Lex N) :
-    (Γ, Δ) ∈ (R.base N).frame ↔ R.Inconsistent Γ ∨ (Δ ∩ R.clPos Γ).Nonempty :=
-  ⟨(R.base N).rel_of_mem_frame hΓ hΔ, (R.base N).mem_frame_of_rel hΓ hΔ⟩
-
-/-- **Lemma 7 (Witness characterization).** -/
-theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H V) :
-    (R.base N).herbrand.GEnt N G H ↔ R.Entails G H := by
-  rw [Model.gEnt_iff]
-  simp only [Base.herbrand_brG]
-  constructor
-  · -- only if
-    intro h
-    by_contra hne
-    simp only [Regime.Entails, SimpleEntails, not_or, not_exists] at hne
-    obtain ⟨hcons, hnowit⟩ := hne
-    obtain ⟨νsk, σ, hνsk, hσ, hσG, hσH⟩ := skolemization hA
-    set Γ : Graph Iri Lit Bn := G.inst νsk with hΓdef
-    have hΓcons : ¬ R.Inconsistent Γ := by
-      intro hi
-      apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
-    have hSne : ∀ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ).Nonempty := by
-      intro μ _
-      rw [Set.sdiff_nonempty]
-      intro hsub
-      apply hnowit (fun b => σ (μ b))
-      rw [← Graph.mapT_inst_of_fixes hσH]
-      calc Graph.mapT σ (H.inst μ) ⊆ Graph.mapT σ (R.clPos Γ) := Graph.mapT_mono _ hsub
-        _ ⊆ R.clPos (Graph.mapT σ Γ) := R.clPos_map hσ Γ
-        _ = R.clPos G := by rw [hΓdef, hσG]
-    have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _)
-      (fun μ => H.inst μ \ R.clPos Γ) (fun μ hμ => ⟨hSne μ hμ, Set.sdiff_subset⟩)
-    rw [Set.biUnion_singleton] at hpair
-    have hΓlex : Γ ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk
-    have hΔlex : (⋃ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ)) ⊆ Lex N := by
-      intro t ht
-      simp only [Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨μ, hμ, ht, -⟩ := ht
-      exact Graph.inst_subset_lex hA.hH hμ ht
-    rcases (R.mem_frame_iff hΓlex hΔlex).1 hpair with hi | ⟨t, ht, htc⟩
-    · exact hΓcons hi
-    · simp only [Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨μ, -, -, hnot⟩ := ht
-      exact hnot htc
-  · -- if
-    intro h x hx hne S hS
-    have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by
-      intro t ht
-      simp only [Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨ν, hν, ht⟩ := ht
-      exact Graph.inst_subset_lex hA.hG (hx hν) ht
-    have hΔlex : (⋃ μ ∈ IMap N H, S μ) ⊆ Lex N := by
-      intro t ht
-      simp only [Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨μ, hμ, ht⟩ := ht
-      exact Graph.inst_subset_lex hA.hH hμ ((hS μ hμ).2 ht)
-    rw [R.mem_frame_iff hΓlex hΔlex]
-    obtain ⟨ν₀, hν₀⟩ := hne
-    have hsub : G.inst ν₀ ⊆ ⋃ ν ∈ x, G.inst ν := Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀
-    rcases h with hi | ⟨μ₀, hμ₀⟩
-    · left
-      exact R.inconsistent_mono hsub (R.inconsistent_map (fixesLV_subst V ν₀) hi)
-    · right
-      have hμ' := witness_coordinate R hA hμ₀ (hx hν₀)
-      obtain ⟨b, hb⟩ := (hS _ hμ').1
-      refine ⟨b, Set.mem_biUnion hμ' hb, ?_⟩
-      have hb' := (hS _ hμ').2 hb
-      rw [← Graph.inst_inst] at hb'
-      have hchain : Graph.inst ν₀ (H.inst μ₀) ⊆ R.clPos (⋃ ν ∈ x, G.inst ν) :=
-        calc Graph.inst ν₀ (H.inst μ₀) ⊆ Graph.inst ν₀ (R.clPos G) := Graph.inst_mono _ hμ₀
-          _ ⊆ R.clPos (G.inst ν₀) := R.clPos_map (fixesLV_subst V ν₀) G
-          _ ⊆ R.clPos (⋃ ν ∈ x, G.inst ν) := R.clPos_mono hsub
-      exact hchain hb'
-
-/-- **Proposition 2 (Incoherence recovery).** -/
-theorem incoherence_recovery {G : Graph Iri Lit Bn} (hA : Admissible N G ∅ V) :
-    (R.base N).herbrand.Incoherent N G ↔ R.Inconsistent G := by
-  rw [Model.incoherent_iff]
-  simp only [Base.herbrand_brG]
-  constructor
-  · intro h
-    by_contra hcons
-    obtain ⟨νsk, σ, hνsk, hσ, hσG, -⟩ := skolemization hA
-    have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _)
-    rw [Set.biUnion_singleton] at hpair
-    have hΓlex : G.inst νsk ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk
-    rcases (R.mem_frame_iff hΓlex (Set.empty_subset _)).1 hpair with hi | ⟨t, ht, -⟩
-    · apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
-    · exact ht
-  · intro hi x hx hne
-    have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by
-      intro t ht
-      simp only [Set.mem_iUnion, exists_prop] at ht
-      obtain ⟨ν, hν, ht⟩ := ht
-      exact Graph.inst_subset_lex hA.hG (hx hν) ht
-    rw [R.mem_frame_iff hΓlex (Set.empty_subset _)]
-    left
-    obtain ⟨ν₀, hν₀⟩ := hne
-    exact R.inconsistent_mono (Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀)
-      (R.inconsistent_map (fixesLV_subst V ν₀) hi)
-
-/-- **Theorem 2 (Closure regimes).** Implication in the models fit for `B_R` is `R`-entailment. -/
-theorem closure_regimes {G H : Graph Iri Lit Bn} (hA : Admissible N G H V) :
-    FitEnt (R.base N) G H ↔ R.Entails G H :=
-  (recovery (R.base N) hA.hG hA.hH).trans (witness_characterization R hA)
-
-/-- **Corollary 1 (Simple RDF entailment).** -/
-theorem simple_entailment_recovery {G H : Graph Iri Lit Bn}
-    (hA : Admissible N G H (∅ : Set Iri)) :
-    FitEnt ((emptyRegime Iri Lit Bn ∅).base N) G H ↔ SimpleEntails G H :=
-  (closure_regimes _ hA).trans (emptyRegime_entails_iff ∅ G H)
-
-/-- Corollary 1, second half, via Lemma 1. -/
-theorem simple_entailment_recovery_std {G H : Graph Iri Lit Bn} (hG : G.Standard)
-    (hA : Admissible N G H (∅ : Set Iri)) :
-    FitEnt ((emptyRegime Iri Lit Bn ∅).base N) G H ↔ SimpleEntailsStd G H :=
-  (simple_entailment_recovery hA).trans (simpleEntails_iff_std hG)
-
-/-- Theorem 2's right-hand side does not mention `N`: the verdict is the same for every
-admissible `N`. -/
-theorem fitEnt_independent_of_N {N N' : Set (Term Iri Lit Bn)} {G H : Graph Iri Lit Bn}
-    (hA : Admissible N G H V) (hA' : Admissible N' G H V) :
-    FitEnt (R.base N) G H ↔ FitEnt (R.base N') G H := by
-  rw [closure_regimes R hA, closure_regimes R hA']
+/-- Definition 11 never grants what a ground instance denies: for every base, implication
+in the fit models from `G` gives implication from each ground instance of `G`. -/
+theorem fitEnt_inst_of_fitEnt (B : Base N) {G H : Graph Iri Lit Bn}
+    {ν : Bn → Term Iri Lit Bn} (hν : ν ∈ IMap N G) (hΓ : (G.inst ν).Ground)
+    (h : FitEnt B G H) : FitEnt B (G.inst ν) H :=
+  fun M hM => M.gEnt_inst_of_gEnt hν hΓ (h M hM)
 
 end ISRDF

@@ -11,9 +11,10 @@ A Lean 4 formalization that must stay in sync with a manuscript kept outside thi
   `references.bib`, until 2 December 2026; it is in this repository's history up to commit
   `00ca217`.
 * `ISRDF/` — a Lean 4 formalization of that manuscript's numbered Definitions, Lemmas, Theorems, Propositions and Corollaries
-  (`Rdf.lean`, `Semantics.lean`), plus a nonmonotone extension
-  (`General.lean`, `Entries.lean`, `Examples.lean`, `Patterns.lean`), a module that
-  joins the two proof chains (`Bridge.lean`), and six modules that apply the library
+  and of its nonmonotone extension. The proof spine is five modules (`Rdf.lean`,
+  `Semantics.lean`, `Skolem.lean`, `General.lean`, `Bridge.lean`); three more build the
+  nonmonotone bases (`Entries.lean`, `Examples.lean`, `Patterns.lean`); and six apply the
+  library
   (`StandardPatterns.lean`, `NotCumulative.lean`, `OntologyRelative.lean`, `RhoDf.lean`,
   `RhoDfWellFormed.lean`, `CaseRegimeRhoDf.lean`).
 
@@ -40,7 +41,7 @@ needs `lake exe cache get && lake build` to reproduce it.
 
 ```sh
 lake exe cache get          # fetch prebuilt Mathlib oleans (do this before the first build)
-lake build                  # build all thirteen modules
+lake build                  # build all fourteen modules
 lake build ISRDF.Semantics  # build a single module
 lake env lean ISRDF/Rdf.lean   # type-check one file directly, full error output
 ```
@@ -63,7 +64,7 @@ The main theorems (`recovery`, `witness_characterization`, `incoherence_recovery
 `ConsBase.incoherent_iff_inc`, `Regime.entries_general`, `Regime.defeat_witness`,
 `Regime.incoherence_witness`, `Regime.consBaseOf_cons_union`, and in `Bridge.lean`
 `ConsBase.general_with`, `ConsBase.InstMonotone.fitEnt_iff_skolem`,
-`closure_regimes_of_general`, `incoherence_recovery_of_general`, and in the applications
+`ConsBase.InstMonotone.general_def11`, and in the applications
 `Regime.ontology_relative`, `RhoDf.rho_recovery`, `RhoDf.rho_recovery_wellFormed`,
 `RhoDf.caseRegime_rules`, `RhoDf.cl_rho_iff_cl_case`, `NotCumulative.not_cumulative`,
 `StandardPatterns.dmp`, `StandardPatterns.persists`) must depend only on
@@ -73,10 +74,10 @@ as through `skolemInv` (Lemma 5), which is `noncomputable` by construction.
 
 ## Architecture
 
-`ISRDF.lean` is a bare re-export of thirteen modules. The manuscript's content is two of
-them, layered; the nonmonotone extension (below) is four more on top; `Bridge.lean` joins
-the two proof chains; and six modules (last subsection) apply the library to named systems
-and examples:
+`ISRDF.lean` is a bare re-export of fourteen modules. Five are the proof spine, in import
+order: `Rdf`, `Semantics`, `Skolem`, `General`, `Bridge`. Three build nonmonotone bases on
+`General` (`Entries`, `Examples`, `Patterns`). Six apply the library to named systems and
+examples (last subsection). `PROOF-OUTLINE.md` is the map of the spine for a human reader.
 
 **`ISRDF/Rdf.lean` (§2) — syntax and entailment regimes.** `Term`/`Triple`/`Graph` over three
 abstract carrier types `Iri Lit Bn` (every result is parametric in them; the only
@@ -88,10 +89,15 @@ instantiations anywhere are closed examples: `Examples.E0_instance_nat`, and Par
 fields. Closure is the inductive predicate `Cl R X : Option Triple → Prop`, where `none` is
 `⊥`; `Regime.clPos` is the `⊥`-free part and `Regime.Inconsistent` is `Cl R X none`.
 
-**`ISRDF/Semantics.lean` (§3) — implication-space semantics and the recovery results.**
+**`ISRDF/Semantics.lean` (§3) — implication-space semantics, up to Theorem 1.**
 Built on `ISpace Br := Set Br × Set Br` with `RSR`, `Role`, `adj`, `adjFam`, `powSymj`.
 A `Model` supplies `Obj`, a good-implication set `I`, and `interp : Term → Obj`; the bearer
-map `Model.br` is `Triple.map interp`.
+map `Model.br` is `Triple.map interp`. The file ends with `recovery` (Theorem 1). Just
+before it, two subsections give the only doors into a Herbrand model that later proofs use:
+`Base.herbrand_gEnt_iff` (graph entailment in a Herbrand model is the base relation on the
+pairs of Lemma 3; no frames, bearers or lexicon afterwards) and
+`Base.herbrand_gEnt_ground_iff` (for a ground antecedent the family of Definition 11
+disappears). `Selection N H S` names the families `S` of Lemma 3.
 
 Three structural points that are easy to get wrong when editing:
 
@@ -110,25 +116,75 @@ Three structural points that are easy to get wrong when editing:
    over ground triples. Most proofs in §3.4–3.5 open by `rw [Model.gEnt_iff]` then
    `simp only [Base.herbrand_brG]`.
 
-The proof spine: `recovery` (Thm 1) reduces fit-model entailment to the Herbrand model;
-`witness_characterization` (Lemma 7) identifies Herbrand `GEnt` with `Regime.Entails`, using
-`skolemization` (Lemma 5) and `witness_coordinate` (Lemma 4); `closure_regimes` (Thm 2) is
-their composition; `simple_entailment_recovery` (Cor 1) instantiates it at `emptyRegime`.
+**`ISRDF/Skolem.lean` — Skolemization, for graphs alone.** No model, base or closure
+appears. `Admissible` is Definition 12; `SkolemPair` and `exists_skolemPair` are Lemma 5
+(`skolemization` is the note's form of it); `witness_coordinate'` is Lemma 4
+(`witness_coordinate` the note's form). The one result later proofs use is
+`SkolemPair.simpleEntails_iff`: some instance of `H` over `N` lies in the Skolemization of
+`X` iff `X` simply entails `H`, for `X` over the terms of `G` and `V`.
 
-### The nonmonotone extension
+### The proof spine
 
-Four further modules, each importing the previous one. They add declarations only; nothing
-in `Rdf.lean` or `Semantics.lean` was changed for them, and they should stay that way.
+**There is one proof.** The general theorem (`ConsBase.general_with`, in `General.lean`)
+is proved once, and Theorem 2, Lemma 7, Proposition 2 and Corollary 1 are corollaries of
+it (in `Bridge.lean`). The chain for the general theorem is five equivalences, each a
+lemma of its own:
+
+1. `recovery` (Thm 1): fit models to the Herbrand model.
+2. `Base.herbrand_gEnt_ground_iff`: a ground antecedent is one pair, read in the base.
+3. `ConsBase.rel_selections_iff`: the base relates `Γ` to every selection from the
+   instances of `H` iff (`e` and `inc Γ`) or some instance of `H` lies inside `cons Γ`.
+   Its core is `exists_subset_iff_forall_selection_meets`, pure set theory, and the only
+   place the power-symjunction shape of the succedent is used.
+4. `ConsBase.cons_skolem`, `ConsBase.inc_skolem_iff`: `cons` and `inc` commute with
+   Skolemization.
+5. `SkolemPair.simpleEntails_iff`: Skolemization and simple entailment.
+
+`ConsBase.witness_characterization_with` is steps 2 to 5 as a single `rw`. For a monotone
+base, `InstMonotone.gEnt_of_cons` gives the converse of "Definition 11 gives the Skolem
+instance", and the regime results follow.
 
 **`ISRDF/General.lean` — the general theorem.** `ConsBase` is a base given by a consequence
 function `cons` and an incoherence predicate `inc`, assumed only to satisfy Containment, no
-new terms, and invariance under renamings. `ConsBase.base` is the non-exploding base
-(`Δ` meets `cons Γ`, or `Δ = ∅` and `inc Γ`). A graph in antecedent position is read through
-its Skolemization `G.inst νsk`; `SkolemPair` packages Lemma 5 with both round trips.
-`ConsBase.general` (part T), `ConsBase.incoherent_iff_inc` (part P) and
-`ConsBase.general_independent` (part I) are the counterparts of Theorem 2, Proposition 2
-and `fitEnt_independent_of_N`. The proof is `recovery` applied to the ground graph
-`G.inst νsk`, then `ConsBase.witness_characterization`.
+new terms, and invariance under renamings. `ConsBase.baseWith e` is its base with an
+explosion flag (`Δ` meets `cons Γ`, or `inc Γ` and (`e` or `Δ = ∅`)); `ConsBase.base` is
+the case without explosion (`baseWith_false`). A graph in antecedent position is read
+through its Skolemization `G.inst νsk`. `ConsBase.general_with`,
+`incoherent_iff_inc_with` and `witness_characterization_with` are the general theorem,
+proved by the chain above; `ConsBase.general` (part T), `ConsBase.incoherent_iff_inc`
+(part P) and `ConsBase.general_independent` (part I) are the case `e := False`.
+
+**`ISRDF/Bridge.lean` — monotone bases, and Theorem 2.** `ConsBase.InstMonotone` says
+`cons` and `inc` are monotone and preserved by every instance mapping. On such a base a
+simple-entailment witness serves every family of instances (`InstMonotone.gEnt_of_cons`),
+so the general theorem holds with Definition 11 in antecedent position
+(`InstMonotone.gEnt_def11`, `general_def11`, `incoherent_def11`) and the two readings of
+the antecedent agree (`InstMonotone.gEnt_iff_skolem`, `fitEnt_iff_skolem`). A regime is
+such a base with explosion (`Regime.consBase_instMonotone`, `Regime.base_eq_baseWith`),
+which gives `witness_characterization` (Lemma 7), `incoherence_recovery` (Prop 2),
+`closure_regimes` (Thm 2), `simple_entailment_recovery` (Cor 1) and
+`fitEnt_independent_of_N`. Without `InstMonotone` only one direction of the bridge holds;
+`Examples.E0_def11_vs_skolem` shows the other failing.
+
+Structural points for the spine:
+
+9. **The hypothesis on `N` is `e ∨ N.Nonempty`.** With explosion `N` may be empty, which is
+   why Theorem 2 has no such hypothesis (point 6); without it `N` must be nonempty.
+10. **`InstMonotone` is strictly stronger than the `ConsBase` fields.** `cons_inst` and
+    `inc_inst` are invariance under every substitution for blank nodes, including ones
+    that merge terms; `ConsBase` assumes invariance under renamings only (point 4). An
+    entries base in general does not satisfy `InstMonotone` (`Examples.E0_nonmonotone`).
+    Do not add it as a `ConsBase` field.
+11. **Do not reintroduce a second proof.** Earlier versions proved the witness
+    characterization three times (for regimes, for `ConsBase.base`, for `baseWith e`). If a
+    new case is needed, state it as a corollary of `witness_characterization_with` or of
+    `InstMonotone.gEnt_def11`. If a proof about a Herbrand model starts to mention
+    `Base.frame`, `Lex` or `brG`, use `Base.herbrand_gEnt_iff` instead.
+
+### The nonmonotone bases
+
+Three modules on top of `General.lean`, each importing the previous one. Together with
+`General.lean` and `Bridge.lean` they are the nonmonotone extension.
 
 **`ISRDF/Entries.lean` — regimes with defeasible entries.** Two layers. Layer 1:
 `DefaultStep` is one round of defaults as an arbitrary function `dstar` of the closure, and
@@ -183,49 +239,6 @@ Structural points for the extension:
    particular IRI outside `V` is not (`not_guardInvariant_isBnode`). Pattern rules cannot
    carry `X ≠ Y` at all, because `Regime.uniform` closes under maps that merge terms.
 
-### One spine for both cases
-
-**`ISRDF/Bridge.lean` — the monotone case as a corollary of the general theorem.** Imports
-`General.lean` only and adds declarations only. `Semantics.lean` proves Theorem 2 with
-Definition 11 on both sides and explosion; `General.lean` proves the general theorem with
-the Skolem reading of the antecedent and no explosion. This module makes one chain of them:
-
-* `ConsBase.baseWith e` is the base of `cons` and `inc` with an explosion flag `e : Prop`.
-  `e := False` is `ConsBase.base` (`baseWith_false`); `e := True` at a regime is `B_R`
-  (`Regime.base_eq_baseWith`).
-* `ConsBase.general_with`, `incoherent_iff_inc_with` and `witness_characterization_with`
-  are the general theorem for `baseWith e`. The `General.lean` results are the case
-  `e := False` (`general_of_with` and its two companions).
-* `Model.gEnt_inst_of_gEnt` and `fitEnt_inst_of_fitEnt`: Definition 11 gives the Skolem
-  reading in every model, with nothing assumed about the base. It rests on
-  `Model.gEnt_ground_iff` (a ground antecedent is one pair).
-* `ConsBase.InstMonotone` says `cons` and `inc` are monotone and preserved by every
-  instance mapping. On such a base the two readings of the antecedent agree
-  (`InstMonotone.gEnt_iff_skolem`, `fitEnt_iff_skolem`), which gives the general theorem
-  with Definition 11 in antecedent position (`InstMonotone.general_def11`).
-* `closure_regimes_of_general` and `incoherence_recovery_of_general` have the statements of
-  `closure_regimes` and `incoherence_recovery` and are proved from the above
-  (`Regime.consBase_instMonotone`). They do not use `witness_characterization`,
-  `incoherence_recovery`, `witness_coordinate` or `skolemization` from `Semantics.lean`.
-
-The spine: `recovery` (Thm 1) to reach the Herbrand model; the bridge to pass from
-Definition 11 to the Skolemized antecedent; `witness_characterization_with` on the ground
-antecedent. Without `InstMonotone` the bridge holds in one direction only, and
-`Examples.E0_def11_vs_skolem` shows the other direction failing.
-
-Structural points for the bridge:
-
-9. **The hypothesis on `N` is `e ∨ N.Nonempty`.** With explosion `N` may be empty, which is
-   why Theorem 2 has no such hypothesis (point 6); without it `N` must be nonempty.
-10. **`InstMonotone` is strictly stronger than the `ConsBase` fields.** `cons_inst` and
-    `inc_inst` are invariance under every substitution for blank nodes, including ones
-    that merge terms; `ConsBase` assumes invariance under renamings only (point 4). An
-    entries base in general does not satisfy `InstMonotone` (`Examples.E0_nonmonotone`).
-    Do not add it as a `ConsBase` field.
-11. **The originals stay.** `closure_regimes`, `incoherence_recovery` and Lemma 7 in
-    `Semantics.lean` are not replaced by the re-derived versions; the two sets of proofs
-    are kept side by side, and each new statement is definitionally the old one.
-
 ### Applications
 
 Six modules that add no machinery to the core: each takes the library as it stands and
@@ -233,7 +246,7 @@ checks a named system or claim against it. All add declarations only. They do no
 chain; the imports are:
 
 ```
-OntologyRelative  ← Semantics
+OntologyRelative  ← Bridge
 StandardPatterns  ← Patterns
 NotCumulative     ← Patterns, Bridge
 RhoDf             ← Patterns, OntologyRelative
@@ -325,9 +338,9 @@ Structural points for the applications:
 * `set_option autoImplicit false` at the top of every file — declare every variable.
 * Finiteness is dropped throughout: graphs and the name set `N` are arbitrary `Set`s. No
   proof needs finiteness. Do not reintroduce `Finset`.
-* `Admissible N G H V` (Def 12) is the standing hypothesis for Lemma 7 onward, chiefly for
-  its `skolem` field. `recovery` deliberately needs *less* — only `G.names ⊆ N` and
-  `H.names ⊆ N` — because Skolemization is not used until Lemma 5. Keep it that way.
+* `Admissible N G H V` (Def 12) is the standing hypothesis from `Skolem.lean` onward,
+  chiefly for its `skolem` field. `recovery` deliberately needs *less* — only `G.names ⊆ N`
+  and `H.names ⊆ N` — because Skolemization is not used until Lemma 5. Keep it that way.
 * Prefer following the existing style: explicit `rintro`/`obtain` destructuring,
   `simp only [...]` with named lemmas over bare `simp`, `calc` for subset chains.
 
