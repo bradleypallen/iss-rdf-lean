@@ -1,7 +1,7 @@
 # Lean 4 formalization of implication-space semantics for RDF
 
 Formalizes B. P. Allen, *Implication-Space Semantics for RDF* (manuscript of 14 November 2026),
-in Lean 4 (v4.34.0) against Mathlib commit `5ed2965` (tag `v4.34.0`, Sept 2026). All thirteen files compile with
+in Lean 4 (v4.34.0) against Mathlib commit `5ed2965` (tag `v4.34.0`, Sept 2026). All fourteen files compile with
 no `sorry`; the main theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 
 Build: `lake exe cache get && lake build`. `lakefile.toml` and `lake-manifest.json` both pin
@@ -43,26 +43,26 @@ that manuscript; they keep their own names.
 | Def 21 (triples as bearers) | `Model.br`, `Model.brG` | Semantics.lean |
 | Def 23–24 (contents of graphs) | `Model.groundPos/groundNeg`, `Model.pos/neg` | Semantics.lean |
 | Lemma 27 (Shapes) | `Model.mem_pos_iff`, `Model.mem_neg_iff`, `Model.mem_pairs_iff` | Semantics.lean |
-| Def 26 (admissible fragment) | `Admissible` | Semantics.lean |
+| Def 26 (admissible fragment) | `Admissible` | Skolem.lean |
 | Def 28 (base, fitness, B_C, B_R) | `Base`, `Model.Fit`, `canonicalBase`, `Regime.base` | Semantics.lean |
 | B_R structural (monotone, Cut, explosive) | `Regime.base_mono_left/right`, `Regime.base_cut`, `Regime.base_explosive` | Semantics.lean |
 | Def 30–31 (induced frame, Herbrand model) | `Base.frame`, `Base.herbrand`, `Base.herbrand_fit` | Semantics.lean |
 | **Theorem 32 (Recovery)** | `recovery` | Semantics.lean |
-| Lemma 33 (Witness coordinate) | `witness_coordinate` | Semantics.lean |
-| Lemma 34 (Skolemization) | `skolemization`, `skolemInv` | Semantics.lean |
-| **Lemma 37 (Witness characterization)** | `witness_characterization` | Semantics.lean |
-| **Prop 38 (Incoherence recovery)** | `incoherence_recovery` | Semantics.lean |
-| **Theorem 39 (Closure regimes)** | `closure_regimes`, `fitEnt_independent_of_N` | Semantics.lean |
-| Corollary 40 (Simple RDF entailment) | `simple_entailment_recovery`, `simple_entailment_recovery_std` | Semantics.lean |
+| A Herbrand model read through its base: over the lexicon the frame is the base relation, so graph entailment is the base relation on the pairs of Lemma 27 | `Base.mem_frame_iff`, `Base.ext_rel`, `Selection`, `Selection.subset_lex`, `Graph.biUnion_inst_subset_lex`, `Base.herbrand_gEnt_iff`, `Base.herbrand_incoherent_iff` | Semantics.lean |
+| Bearers of unions and of pulled-back selections (used by Theorem 32) | `Model.brG_biUnion`, `Model.brG_sep` | Semantics.lean |
+| Lemma 33 (Witness coordinate); the same for any `X` over the terms of `G` and `V` | `witness_coordinate`, `witness_coordinate'` | Skolem.lean |
+| Lemma 34 (Skolemization); the same with both round trips | `skolemization`, `skolemInv`, `SkolemPair`, `exists_skolemPair`, `SkolemPair.back`, `SkolemPair.unskolem_inst`, `SkolemPair.subst_unskolem`, `Admissible.inst_ground` | Skolem.lean |
+| **Lemma 37 (Witness characterization)** | `witness_characterization` | Bridge.lean |
+| **Prop 38 (Incoherence recovery)** | `incoherence_recovery` | Bridge.lean |
+| **Theorem 39 (Closure regimes)** | `closure_regimes`, `fitEnt_independent_of_N` | Bridge.lean |
+| Corollary 40 (Simple RDF entailment) | `simple_entailment_recovery`, `simple_entailment_recovery_std` | Bridge.lean |
 | Renaming of a graph over `V` | `Renames`, `Renames.of_terms_subset` | General.lean, Entries.lean |
 | Base given by `Cons` and incoherence (Containment, no new terms, invariance under renamings; prime by construction) | `ConsBase`, `ConsBase.base`, `ConsBase.mem_frame_iff` | General.lean |
-| Lemma 34 (Skolemization), with both round trips | `SkolemPair`, `exists_skolemPair` | General.lean |
-| Lemma 33 (Witness coordinate), for any `X` over the terms of `G` and `V` | `witness_coordinate'` | General.lean |
 | General theorem in the Herbrand model (counterpart of Lemma 37; needs `N` nonempty) | `ConsBase.witness_characterization` | General.lean |
 | **General theorem, part (P)** (counterpart of Prop 38) | `ConsBase.incoherent_iff_inc` | General.lean |
 | **General theorem, part (T)** | `ConsBase.general` | General.lean |
 | **General theorem, part (I)** | `ConsBase.general_independent`, `ConsBase.incoherent_independent` | General.lean |
-| Regime base without explosion; agreement with Theorem 39 on `R`-consistent graphs | `Regime.consBase`, `Regime.fitEnt_skolem_iff` | General.lean |
+| Regime as a `ConsBase` | `Regime.consBase` | General.lean |
 | Lemma 36 with equality, for renamings | `Regime.mapT_clPos`, `Regime.renames_clPos` | Entries.lean |
 | One round of defaults over a regime (abstract) | `DefaultStep`, `DefaultStep.empty`, `Regime.consBaseOf`, `Regime.consBaseOf_empty_cons`, `Regime.consBaseOf_empty_inc` | Entries.lean |
 | Entries `⟨A, c; E⟩`, application, `D*`, incompatibility | `Entry`, `Entry.Applies`, `Entries`, `Entries.dstar`, `Entries.Incompat`, `Entries.applies_map`, `Entries.step` | Entries.lean |
@@ -91,18 +91,18 @@ that manuscript; they keep their own names.
 | Shape (b): defeater with an existential variable; a concrete defeat | `Shapes.excEntry`, `Shapes.excEntry_wf`, `Shapes.exc_defeat` | Patterns.lean |
 | Shape (c): several premises with a literal guard | `Shapes.contempEntry`, `Shapes.contempEntry_wf`, `Shapes.contemp_inc_iff` | Patterns.lean |
 | The case-study regime (two rules) and its base | `Shapes.subTransRule`, `Shapes.instUpRule`, `Shapes.caseRegime`, `Shapes.caseBase` | Patterns.lean |
-| A ground antecedent is one pair (Definition 24 reduces to Definition 23) | `Admissible.inst_ground`, `Model.biUnion_inst_of_ground`, `Model.gEnt_ground_iff`, `Model.incoherent_ground_iff` | Bridge.lean |
-| Definition 24 gives the Skolem reading, in every model and for every base | `Model.gEnt_inst_of_gEnt`, `Model.incoherent_inst_of_incoherent`, `fitEnt_inst_of_fitEnt` | Bridge.lean |
-| Base given by `Cons` and incoherence, with an explosion flag `e`; `e := False` is `ConsBase.base` | `ConsBase.baseWith`, `ConsBase.baseWith_false`, `ConsBase.mem_frame_with_iff`, `Base.ext_rel` | Bridge.lean |
-| **General theorem with or without explosion**, parts (T) and (P) and the Herbrand form (needs `e ∨ N.Nonempty`) | `ConsBase.general_with`, `ConsBase.incoherent_iff_inc_with`, `ConsBase.witness_characterization_with` | Bridge.lean |
-| The `General.lean` results as the case `e := False` | `ConsBase.general_of_with`, `ConsBase.incoherent_iff_inc_of_with`, `ConsBase.witness_characterization_of_with` | Bridge.lean |
+| A ground antecedent is one pair (Definition 24 reduces to Definition 23) | `IMap_of_ground`, `Model.biUnion_inst_of_ground`, `Model.gEnt_ground_iff`, `Model.incoherent_ground_iff`, `Base.herbrand_gEnt_ground_iff`, `Base.herbrand_incoherent_ground_iff` | Semantics.lean |
+| Definition 24 gives the Skolem reading, in every model and for every base | `Model.gEnt_inst_of_gEnt`, `Model.incoherent_inst_of_incoherent`, `fitEnt_inst_of_fitEnt` | Semantics.lean |
+| Base given by `Cons` and incoherence, with an explosion flag `e`; `e := False` is `ConsBase.base` | `ConsBase.baseWith`, `ConsBase.baseWith_false`, `ConsBase.baseWith_rel_empty` | General.lean |
+| **Skolemization and simple entailment**: an instance of `H` over `N` lies in the Skolemization of `X` iff `X` simply entails `H` | `SkolemPair.simpleEntails_iff` | Skolem.lean |
+| **Selections**: some member of a family lies inside `C` iff every selection from the family meets `C`; the base on selections | `exists_subset_iff_forall_selection_meets`, `ConsBase.rel_selections_iff` | General.lean |
+| **Consequence and incoherence commute with Skolemization** | `ConsBase.cons_skolem`, `ConsBase.inc_skolem_iff`, `SkolemPair.renames_skolem`, `SkolemPair.renames_unskolem` | General.lean |
+| **General theorem with or without explosion**, parts (T) and (P) and the Herbrand form (needs `e ∨ N.Nonempty`) | `ConsBase.general_with`, `ConsBase.incoherent_iff_inc_with`, `ConsBase.witness_characterization_with` | General.lean |
 | Base monotone and invariant under instance mappings | `ConsBase.InstMonotone`, `Regime.consBase_instMonotone` | Bridge.lean |
 | "If" halves of Lemma 37 and Prop 38 on such a base (no Skolemization, no condition on `N`) | `ConsBase.InstMonotone.gEnt_of_cons`, `ConsBase.InstMonotone.incoherent_of_inc` | Bridge.lean |
 | **The bridge**: on such a base, Definition 24 and the Skolem reading of the antecedent agree | `ConsBase.InstMonotone.gEnt_iff_skolem`, `ConsBase.InstMonotone.incoherent_iff_skolem`, `ConsBase.InstMonotone.fitEnt_iff_skolem` | Bridge.lean |
-| General theorem with Definition 24 in antecedent position, on such a base | `ConsBase.InstMonotone.general_def11`, `ConsBase.InstMonotone.incoherent_def11` | Bridge.lean |
-| `B_R` is the exploding base of `cl_R` and `R`-inconsistency; the bridge over `B_R` on every graph (no consistency hypothesis) | `Regime.base_eq_baseWith`, `Regime.fitEnt_iff_skolem` | Bridge.lean |
-| **Theorem 39 and Prop 38 re-derived from the general theorem** (same statements; proofs do not use Lemma 37, Prop 38, Lemma 33 or Lemma 34 of Semantics.lean) | `closure_regimes_of_general`, `incoherence_recovery_of_general` | Bridge.lean |
-| Lemmas 33 and 34 as special cases of their General.lean forms | `witness_coordinate_of_general`, `skolemization_of_skolemPair` | Bridge.lean |
+| General theorem with Definition 24 in antecedent position, on such a base | `ConsBase.InstMonotone.gEnt_def11`, `ConsBase.InstMonotone.general_def11`, `ConsBase.InstMonotone.incoherent_def11` | Bridge.lean |
+| `B_R` is the exploding base of `cl_R` and `R`-inconsistency; the bridge over `B_R` on every graph, and against the non-exploding base on `R`-consistent graphs | `Regime.base_eq_baseWith`, `Regime.fitEnt_iff_skolem`, `Regime.fitEnt_skolem_iff`, `Regime.mem_frame_iff` | Bridge.lean |
 | Defeasible modus ponens; a default conclusion is withdrawn only by a listed defeater; `Cons` is closed under the regime | `StandardPatterns.dmp`, `StandardPatterns.persists`, `StandardPatterns.persists_of_no_defeaters`, `StandardPatterns.not_applies_of_defeater`, `StandardPatterns.cons_closed`, `StandardPatterns.cons_rule`, `StandardPatterns.rel_singleton_iff` | StandardPatterns.lean |
 | Class defaults and clashes over the empty regime, with `Cons` and incoherence computed | `StandardPatterns.Spec`, `StandardPatterns.Spec.base`, `StandardPatterns.mem_cons_iff`, `StandardPatterns.inc_iff` | StandardPatterns.lean |
 | **The standard patterns** (Pelletier and Asher 1997, section 3.1) as closed instances: defeasible modus ponens and its defeat, Nixon diamond and its extension, Penguin and Weak Penguin, the two independence patterns | `StandardPatterns.c1_dmp`, `c2_conflict_located`, `c2_listed_defeater`, `c3_nixon`, `c4_no_chaining`, `c5_penguin_no_specificity`, `c5_penguin_listed`, `c5_weak_penguin`, `c6_fido`, `c7_charlie`, `c7_charlie_incoherent` | StandardPatterns.lean |
