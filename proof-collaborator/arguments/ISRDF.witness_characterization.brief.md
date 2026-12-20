@@ -10,7 +10,7 @@ The file belongs in the same directory as this brief. Use exactly this shape:
 
 ```json
 {
-  "for_proof": "86be0b50b81d3f7a7f1cca50aa4322a9ebe19d12c95a5bf780481d980f5f6e50",
+  "for_proof": "ff86681cf16ee04cc57cd4887967c6560dbfc58c44ad3fec47e392601afd8523",
   "key_idea": "one or two sentences on why the result holds",
   "statement": "the result in the reader's notation",
   "hypotheses": {"<name>": {"reader": "…", "why_needed": "…"}},
@@ -75,8 +75,8 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
     have hΓcons : ¬ R.Inconsistent Γ := by
       intro hi
       apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
+      have hiσ := R.inconsistent_map hσ hi
+      rwa [hσG] at hiσ
     have hSne : ∀ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ).Nonempty := by
       intro μ _
       rw [Set.sdiff_nonempty]
@@ -271,7 +271,7 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
 
 ## Hypotheses: write `reader` and `why_needed`
 
-- `hA` : `ISRDF.Admissible N G H V`. named in s9, s27, s32, s46, s51, s61. Facts derived from it: hνsk, hσ, hσG, hσH, hΓdef, hΓcons, this, hSne, hpair, hΓlex, hΔlex, hi, hμ', hb, hb'. Non-triviality check: unchecked. (already written; you may leave it out)
+- `hA` : `ISRDF.Admissible N G H V`. named in s9, s27, s32, s46, s51, s61. Facts derived from it: hνsk, hσ, hσG, hσH, hΓdef, hΓcons, hiσ, hSne, hpair, hΓlex, hΔlex, hi, hμ', hb, hb'. Non-triviality check: unchecked. (already written; you may leave it out)
 
 ## Claims: write `reader` and `because`
 
@@ -280,29 +280,30 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
 - `c3` (obtain, line 617, inside c1): `hνsk : νsk ∈ IMap N G; hσ : FixesLV V σ; hσG : Graph.mapT σ (Graph.inst νsk G) = G; hσH : ∀ t ∈ H, ∀ x ∈ t.terms, σ x = x` (already written; you may leave it out)
 - `c4` (set, line 618, inside c1): `hΓdef : Γ = Graph.inst νsk G` (already written; you may leave it out)
 - `c5` (have, line 619, inside c1): `hΓcons : ¬R.Inconsistent Γ` (already written; you may leave it out)
-- `c6` (have, line 624, inside c1): `hSne : ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \ R.clPos Γ)` (already written; you may leave it out)
-- `c7` (have, line 633, inside c1): `hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ) ∈ (R.base N).frame` (already written; you may leave it out)
-- `c8` (have, line 636, inside c1): `hΓlex : Γ ⊆ Lex N` (already written; you may leave it out)
-- `c9` (have, line 637, inside c1): `hΔlex : ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ ⊆ Lex N` (already written; you may leave it out)
-- `c10` (obtain, line 640, inside c9): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
-- `c11` (rcases, line 642, inside c1): `hi : R.Inconsistent Γ` (already written; you may leave it out)
-- `c12` (case, line 643, inside c1): `False` (already written; you may leave it out)
-- `c13` (case, line 644, inside c1): `False` (already written; you may leave it out)
-- `c14` (obtain, line 645, inside c13): `hnot : t ∉ R.clPos Γ` (already written; you may leave it out)
-- `c15` (case, line 647): `R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame` (already written; you may leave it out)
-- `c16` (have, line 649, inside c15): `hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N` (already written; you may leave it out)
-- `c17` (obtain, line 652, inside c16): `hν : ν ∈ x` (already written; you may leave it out)
-- `c18` (have, line 654, inside c15): `hΔlex : ⋃ μ ∈ IMap N H, S μ ⊆ Lex N` (already written; you may leave it out)
-- `c19` (obtain, line 657, inside c18): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
-- `c20` (obtain, line 660, inside c15): `hν₀ : ν₀ ∈ x` (already written; you may leave it out)
-- `c21` (have, line 661, inside c15): `hsub : Graph.inst ν₀ G ⊆ ⋃ ν ∈ x, Graph.inst ν G` (already written; you may leave it out)
-- `c22` (rcases, line 662, inside c15): `hi : R.Inconsistent G` (already written; you may leave it out)
-- `c23` (case, line 663, inside c15): `R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))` (already written; you may leave it out)
-- `c24` (case, line 665, inside c15): `R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))` (already written; you may leave it out)
-- `c25` (have, line 666, inside c24): `hμ' : (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H` (already written; you may leave it out)
-- `c26` (obtain, line 667, inside c24): `hb : b ∈ S fun b => Term.subst ν₀ (μ₀ b)` (already written; you may leave it out)
-- `c27` (have, line 669, inside c24): `hb' : b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H` (already written; you may leave it out)
-- `c28` (have, line 671, inside c24): `hchain : Graph.inst ν₀ (Graph.inst μ₀ H) ⊆ R.clPos (⋃ ν ∈ x, Graph.inst ν G)` (already written; you may leave it out)
+- `c6` (have, line 622, inside c5): `hiσ : R.Inconsistent (Graph.mapT σ Γ)`
+- `c7` (have, line 624, inside c1): `hSne : ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \ R.clPos Γ)` (already written; you may leave it out)
+- `c8` (have, line 633, inside c1): `hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ) ∈ (R.base N).frame` (already written; you may leave it out)
+- `c9` (have, line 636, inside c1): `hΓlex : Γ ⊆ Lex N` (already written; you may leave it out)
+- `c10` (have, line 637, inside c1): `hΔlex : ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ ⊆ Lex N` (already written; you may leave it out)
+- `c11` (obtain, line 640, inside c10): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
+- `c12` (rcases, line 642, inside c1): `hi : R.Inconsistent Γ` (already written; you may leave it out)
+- `c13` (case, line 643, inside c1): `False` (already written; you may leave it out)
+- `c14` (case, line 644, inside c1): `False` (already written; you may leave it out)
+- `c15` (obtain, line 645, inside c14): `hnot : t ∉ R.clPos Γ` (already written; you may leave it out)
+- `c16` (case, line 647): `R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame` (already written; you may leave it out)
+- `c17` (have, line 649, inside c16): `hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N` (already written; you may leave it out)
+- `c18` (obtain, line 652, inside c17): `hν : ν ∈ x` (already written; you may leave it out)
+- `c19` (have, line 654, inside c16): `hΔlex : ⋃ μ ∈ IMap N H, S μ ⊆ Lex N` (already written; you may leave it out)
+- `c20` (obtain, line 657, inside c19): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
+- `c21` (obtain, line 660, inside c16): `hν₀ : ν₀ ∈ x` (already written; you may leave it out)
+- `c22` (have, line 661, inside c16): `hsub : Graph.inst ν₀ G ⊆ ⋃ ν ∈ x, Graph.inst ν G` (already written; you may leave it out)
+- `c23` (rcases, line 662, inside c16): `hi : R.Inconsistent G` (already written; you may leave it out)
+- `c24` (case, line 663, inside c16): `R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))` (already written; you may leave it out)
+- `c25` (case, line 665, inside c16): `R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))` (already written; you may leave it out)
+- `c26` (have, line 666, inside c25): `hμ' : (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H` (already written; you may leave it out)
+- `c27` (obtain, line 667, inside c25): `hb : b ∈ S fun b => Term.subst ν₀ (μ₀ b)` (already written; you may leave it out)
+- `c28` (have, line 669, inside c25): `hb' : b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H` (already written; you may leave it out)
+- `c29` (have, line 671, inside c25): `hchain : Graph.inst ν₀ (Graph.inst μ₀ H) ⊆ R.clPos (⋃ ν ∈ x, Graph.inst ν G)` (already written; you may leave it out)
 
 ## Steps: write `says`, and `reason` where marked
 
@@ -356,52 +357,52 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
   - before: to show: False
   - after: left to show: R.Inconsistent G
   - uses: hcons
-- `s14` (line 622, in c5): `have := R.inconsistent_map hσ hi` (already written; you may leave it out)
+- `s14` (line 622, in c6): `have hiσ := R.inconsistent_map hσ hi`
   - before: to show: R.Inconsistent G
-  - after: now known: this : R.Inconsistent (Graph.mapT σ Γ)
+  - after: now known: hiσ : R.Inconsistent (Graph.mapT σ Γ)
   - uses: hi, hσ
   - cites: ISRDF.Regime.inconsistent_map
-- `s15` (line 623, in c5): `rwa [hσG] at this` (already written; you may leave it out)
+- `s15` (line 623, in c5): `rwa [hσG] at hiσ`
   - before: to show: R.Inconsistent G
   - after: this goal is finished
-  - uses: hσG, this
-- `s16` (line 624, in c6): `have hSne : ∀ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ).Nonempty := by …` (already written; you may leave it out)
+  - uses: hiσ, hσG
+- `s16` (line 624, in c7): `have hSne : ∀ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ).Nonempty := by …` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hSne : ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \ R.clPos Γ)
   - uses: hnowit, hΓdef, hσ, hσG, hσH
   - cites: ISRDF.Graph.mapT_inst_of_fixes, ISRDF.Graph.mapT_mono, ISRDF.Regime.clPos_map
-- `s17` (line 625, in c6): `intro μ _` (already written; you may leave it out)
+- `s17` (line 625, in c7): `intro μ _` (already written; you may leave it out)
   - before: to show: ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \ R.clPos Γ)
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: a✝ : μ ∈ IMap N H; left to show: Set.Nonempty (Graph.inst μ H \ R.clPos Γ)
-- `s18` (line 626, in c6): `rw [Set.sdiff_nonempty]` (already written; you may leave it out)
+- `s18` (line 626, in c7): `rw [Set.sdiff_nonempty]` (already written; you may leave it out)
   - before: to show: Set.Nonempty (Graph.inst μ H \ R.clPos Γ)
   - after: left to show: ¬Graph.inst μ H ⊆ R.clPos Γ
-- `s19` (line 627, in c6): `intro hsub` (already written; you may leave it out)
+- `s19` (line 627, in c7): `intro hsub` (already written; you may leave it out)
   - before: to show: ¬Graph.inst μ H ⊆ R.clPos Γ
   - after: now known: hsub : Graph.inst μ H ⊆ R.clPos Γ; left to show: False
-- `s20` (line 628, in c6): `apply hnowit (fun b => σ (μ b))` (already written; you may leave it out)
+- `s20` (line 628, in c7): `apply hnowit (fun b => σ (μ b))` (already written; you may leave it out)
   - before: to show: False
   - after: left to show: Graph.inst (fun b => σ (μ b)) H ⊆ R.clPos G
   - uses: hnowit
-- `s21` (line 629, in c6): `rw [← Graph.mapT_inst_of_fixes hσH]` (already written; you may leave it out)
+- `s21` (line 629, in c7): `rw [← Graph.mapT_inst_of_fixes hσH]` (already written; you may leave it out)
   - before: to show: Graph.inst (fun b => σ (μ b)) H ⊆ R.clPos G
   - after: left to show: Graph.mapT σ (Graph.inst μ H) ⊆ R.clPos G
   - uses: hσH
   - cites: ISRDF.Graph.mapT_inst_of_fixes
-- `s22` (line 630, in c6): `calc Graph.mapT σ (H.inst μ) ⊆ Graph.mapT σ (R.clPos Γ) := Graph.mapT_mono _ hsub …` (already written; you may leave it out)
+- `s22` (line 630, in c7): `calc Graph.mapT σ (H.inst μ) ⊆ Graph.mapT σ (R.clPos Γ) := Graph.mapT_mono _ hsub …` (already written; you may leave it out)
   - before: to show: Graph.mapT σ (Graph.inst μ H) ⊆ R.clPos G
   - after: this goal is finished
   - uses: hsub, hΓdef, hσ, hσG
   - cites: ISRDF.Graph.mapT_mono, ISRDF.Regime.clPos_map
-- `s23` (line 632, in c6): `rw [hΓdef, hσG]` (already written; you may leave it out)
+- `s23` (line 632, in c7): `rw [hΓdef, hσG]` (already written; you may leave it out)
   - before: to show: R.clPos (Graph.mapT σ Γ) = R.clPos G
   - after: this goal is finished
   - uses: hΓdef, hσG
-- `s24` (line 633, in c7): `have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _) …` (already written; you may leave it out)
+- `s24` (line 633, in c8): `have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _) …` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ) ∈ (R.base N).frame
   - uses: h, hSne, hνsk
-- `s25` (line 633, in c7): `simpa using hνsk` **closed by automation; give `reason` for the fact `{νsk} ⊆ IMap N G`** (already written; you may leave it out)
+- `s25` (line 633, in c8): `simpa using hνsk` **closed by automation; give `reason` for the fact `{νsk} ⊆ IMap N G`** (already written; you may leave it out)
   - before: to show: {νsk} ⊆ IMap N G
   - after: this goal is finished
   - uses: hνsk
@@ -409,181 +410,181 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
   - before: to show: False
   - after: hpair changes from: (⋃ ν ∈ {νsk}, Graph.inst ν G, ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ) ∈ (R.base N).frame to: (Graph.inst νsk G, ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ) ∈ (R.base N).frame
   - uses: hpair
-- `s27` (line 636, in c8): `have hΓlex : Γ ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk` (already written; you may leave it out)
+- `s27` (line 636, in c9): `have hΓlex : Γ ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hΓlex : Γ ⊆ Lex N
   - uses: hA, hνsk
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s28` (line 637, in c9): `have hΔlex : (⋃ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ)) ⊆ Lex N := by …` (already written; you may leave it out)
+- `s28` (line 637, in c10): `have hΔlex : (⋃ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ)) ⊆ Lex N := by …` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hΔlex : ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ ⊆ Lex N
   - uses: hA
   - cites: ISRDF.Admissible.hH, ISRDF.Graph.inst_subset_lex
-- `s29` (line 638, in c9): `intro t ht` (already written; you may leave it out)
+- `s29` (line 638, in c10): `intro t ht` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ ⊆ Lex N
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ; left to show: t ∈ Lex N
-- `s30` (line 639, in c9): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
+- `s30` (line 639, in c10): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: ht changes from: t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \ R.clPos Γ
   - uses: ht
-- `s31` (line 640, in c10): `obtain ⟨μ, hμ, ht, -⟩ := ht` (already written; you may leave it out)
+- `s31` (line 640, in c11): `obtain ⟨μ, hμ, ht, -⟩ := ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; ht changes from: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \ R.clPos Γ to: t ∈ Graph.inst μ H
   - uses: ht
-- `s32` (line 641, in c9): `exact Graph.inst_subset_lex hA.hH hμ ht` (already written; you may leave it out)
+- `s32` (line 641, in c10): `exact Graph.inst_subset_lex hA.hH hμ ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: this goal is finished
   - uses: hA, ht, hμ
   - cites: ISRDF.Admissible.hH, ISRDF.Graph.inst_subset_lex
-- `s33` (line 642, in c11): `rcases (R.mem_frame_iff hΓlex hΔlex).1 hpair with hi | ⟨t, ht, htc⟩` (already written; you may leave it out)
+- `s33` (line 642, in c12): `rcases (R.mem_frame_iff hΓlex hΔlex).1 hpair with hi | ⟨t, ht, htc⟩` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hi : R.Inconsistent Γ; splits into 2 goals: mp.inl: False; mp.inr: False
   - uses: hpair, hΓlex, hΔlex
   - cites: ISRDF.Regime.mem_frame_iff
-- `s34` (line 643, in c12): `· exact hΓcons hi` (already written; you may leave it out)
+- `s34` (line 643, in c13): `· exact hΓcons hi` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: hi, hΓcons
-- `s35` (line 643, in c12): `exact hΓcons hi` (already written; you may leave it out)
+- `s35` (line 643, in c13): `exact hΓcons hi` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: hi, hΓcons
-- `s36` (line 644, in c13): `· simp only [Set.mem_iUnion, exists_prop] at ht …` (already written; you may leave it out)
+- `s36` (line 644, in c14): `· simp only [Set.mem_iUnion, exists_prop] at ht …` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: ht, htc
-- `s37` (line 644, in c13): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
+- `s37` (line 644, in c14): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: False
   - after: ht changes from: t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \ R.clPos Γ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \ R.clPos Γ
   - uses: ht
-- `s38` (line 645, in c14): `obtain ⟨μ, -, -, hnot⟩ := ht` (already written; you may leave it out)
+- `s38` (line 645, in c15): `obtain ⟨μ, -, -, hnot⟩ := ht` (already written; you may leave it out)
   - before: to show: False
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hnot : t ∉ R.clPos Γ
   - uses: ht
-- `s39` (line 646, in c13): `exact hnot htc` (already written; you may leave it out)
+- `s39` (line 646, in c14): `exact hnot htc` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: hnot, htc
-- `s40` (line 647, in c15): `· -- if …` (already written; you may leave it out)
+- `s40` (line 647, in c16): `· -- if …` (already written; you may leave it out)
   - before: to show: R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
   - after: this goal is finished
   - uses: hA
   - cites: ISRDF.Admissible.hG, ISRDF.Admissible.hH, ISRDF.Graph.inst_inst, ISRDF.Graph.inst_mono, ISRDF.Graph.inst_subset_lex, ISRDF.Regime.clPos_map, ISRDF.Regime.clPos_mono, ISRDF.Regime.inconsistent_map, ISRDF.Regime.inconsistent_mono, ISRDF.Regime.mem_frame_iff, ISRDF.fixesLV_subst, ISRDF.witness_coordinate
-- `s41` (line 648, in c15): `intro h x hx hne S hS` (already written; you may leave it out)
+- `s41` (line 648, in c16): `intro h x hx hne S hS` (already written; you may leave it out)
   - before: to show: R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
   - after: now known: h : R.Entails G H; now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; now known: S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn)); now known: hS : ∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H; left to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
-- `s42` (line 649, in c16): `have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …` (already written; you may leave it out)
+- `s42` (line 649, in c17): `have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
   - after: now known: hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N
   - uses: hA, hx
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s43` (line 650, in c16): `intro t ht` (already written; you may leave it out)
+- `s43` (line 650, in c17): `intro t ht` (already written; you may leave it out)
   - before: to show: ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ ν ∈ x, Graph.inst ν G; left to show: t ∈ Lex N
-- `s44` (line 651, in c16): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
+- `s44` (line 651, in c17): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: ht changes from: t ∈ ⋃ ν ∈ x, Graph.inst ν G to: ∃ i ∈ x, t ∈ Graph.inst i G
   - uses: ht
-- `s45` (line 652, in c17): `obtain ⟨ν, hν, ht⟩ := ht` (already written; you may leave it out)
+- `s45` (line 652, in c18): `obtain ⟨ν, hν, ht⟩ := ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht changes from: ∃ i ∈ x, t ∈ Graph.inst i G to: t ∈ Graph.inst ν G
   - uses: ht
-- `s46` (line 653, in c16): `exact Graph.inst_subset_lex hA.hG (hx hν) ht` (already written; you may leave it out)
+- `s46` (line 653, in c17): `exact Graph.inst_subset_lex hA.hG (hx hν) ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: this goal is finished
   - uses: hA, ht, hx, hν
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s47` (line 654, in c18): `have hΔlex : (⋃ μ ∈ IMap N H, S μ) ⊆ Lex N := by …` (already written; you may leave it out)
+- `s47` (line 654, in c19): `have hΔlex : (⋃ μ ∈ IMap N H, S μ) ⊆ Lex N := by …` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
   - after: now known: hΔlex : ⋃ μ ∈ IMap N H, S μ ⊆ Lex N
   - uses: hA, hS
   - cites: ISRDF.Admissible.hH, ISRDF.Graph.inst_subset_lex
-- `s48` (line 655, in c18): `intro t ht` (already written; you may leave it out)
+- `s48` (line 655, in c19): `intro t ht` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, S μ ⊆ Lex N
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, S μ; left to show: t ∈ Lex N
-- `s49` (line 656, in c18): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
+- `s49` (line 656, in c19): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: ht changes from: t ∈ ⋃ μ ∈ IMap N H, S μ to: ∃ i ∈ IMap N H, t ∈ S i
   - uses: ht
-- `s50` (line 657, in c19): `obtain ⟨μ, hμ, ht⟩ := ht` (already written; you may leave it out)
+- `s50` (line 657, in c20): `obtain ⟨μ, hμ, ht⟩ := ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; ht changes from: ∃ i ∈ IMap N H, t ∈ S i to: t ∈ S μ
   - uses: ht
-- `s51` (line 658, in c18): `exact Graph.inst_subset_lex hA.hH hμ ((hS μ hμ).2 ht)` (already written; you may leave it out)
+- `s51` (line 658, in c19): `exact Graph.inst_subset_lex hA.hH hμ ((hS μ hμ).2 ht)` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: this goal is finished
   - uses: hA, hS, ht, hμ
   - cites: ISRDF.Admissible.hH, ISRDF.Graph.inst_subset_lex
-- `s52` (line 659, in c15): `rw [R.mem_frame_iff hΓlex hΔlex]` (already written; you may leave it out)
+- `s52` (line 659, in c16): `rw [R.mem_frame_iff hΓlex hΔlex]` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame
   - after: left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - uses: hΓlex, hΔlex
   - cites: ISRDF.Regime.mem_frame_iff
-- `s53` (line 660, in c20): `obtain ⟨ν₀, hν₀⟩ := hne` (already written; you may leave it out)
+- `s53` (line 660, in c21): `obtain ⟨ν₀, hν₀⟩ := hne` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: now known: ν₀ : Bn → Term Iri Lit Bn; now known: hν₀ : ν₀ ∈ x
   - uses: hne
-- `s54` (line 661, in c21): `have hsub : G.inst ν₀ ⊆ ⋃ ν ∈ x, G.inst ν := Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀` (already written; you may leave it out)
+- `s54` (line 661, in c22): `have hsub : G.inst ν₀ ⊆ ⋃ ν ∈ x, G.inst ν := Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: now known: hsub : Graph.inst ν₀ G ⊆ ⋃ ν ∈ x, Graph.inst ν G
   - uses: hν₀
-- `s55` (line 662, in c22): `rcases h with hi | ⟨μ₀, hμ₀⟩` (already written; you may leave it out)
+- `s55` (line 662, in c23): `rcases h with hi | ⟨μ₀, hμ₀⟩` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: now known: hi : R.Inconsistent G; splits into 2 goals: mpr.inl: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G)); mpr.inr: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - uses: h
-- `s56` (line 663, in c23): `· left …` (already written; you may leave it out)
+- `s56` (line 663, in c24): `· left …` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: this goal is finished
   - uses: hi, hsub
   - cites: ISRDF.Regime.inconsistent_map, ISRDF.Regime.inconsistent_mono, ISRDF.fixesLV_subst
-- `s57` (line 663, in c23): `left` (already written; you may leave it out)
+- `s57` (line 663, in c24): `left` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)
-- `s58` (line 664, in c23): `exact R.inconsistent_mono hsub (R.inconsistent_map (fixesLV_subst V ν₀) hi)` (already written; you may leave it out)
+- `s58` (line 664, in c24): `exact R.inconsistent_mono hsub (R.inconsistent_map (fixesLV_subst V ν₀) hi)` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)
   - after: this goal is finished
   - uses: hi, hsub
   - cites: ISRDF.Regime.inconsistent_map, ISRDF.Regime.inconsistent_mono, ISRDF.fixesLV_subst
-- `s59` (line 665, in c24): `· right …` (already written; you may leave it out)
+- `s59` (line 665, in c25): `· right …` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: this goal is finished
   - uses: hA, hS, hsub, hx, hμ₀, hν₀
   - cites: ISRDF.Graph.inst_inst, ISRDF.Graph.inst_mono, ISRDF.Regime.clPos_map, ISRDF.Regime.clPos_mono, ISRDF.fixesLV_subst, ISRDF.witness_coordinate
-- `s60` (line 665, in c24): `right` (already written; you may leave it out)
+- `s60` (line 665, in c25): `right` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: left to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
-- `s61` (line 666, in c25): `have hμ' := witness_coordinate R hA hμ₀ (hx hν₀)` (already written; you may leave it out)
+- `s61` (line 666, in c26): `have hμ' := witness_coordinate R hA hμ₀ (hx hν₀)` (already written; you may leave it out)
   - before: to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: now known: hμ' : (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H
   - uses: hA, hx, hμ₀, hν₀
   - cites: ISRDF.witness_coordinate
-- `s62` (line 667, in c26): `obtain ⟨b, hb⟩ := (hS _ hμ').1` (already written; you may leave it out)
+- `s62` (line 667, in c27): `obtain ⟨b, hb⟩ := (hS _ hμ').1` (already written; you may leave it out)
   - before: to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: now known: b : Triple (Term Iri Lit Bn); now known: hb : b ∈ S fun b => Term.subst ν₀ (μ₀ b)
   - uses: hS, hμ'
-- `s63` (line 668, in c24): `refine ⟨b, Set.mem_biUnion hμ' hb, ?_⟩` (already written; you may leave it out)
+- `s63` (line 668, in c25): `refine ⟨b, Set.mem_biUnion hμ' hb, ?_⟩` (already written; you may leave it out)
   - before: to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: left to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - uses: hb, hμ'
-- `s64` (line 669, in c27): `have hb' := (hS _ hμ').2 hb` (already written; you may leave it out)
+- `s64` (line 669, in c28): `have hb' := (hS _ hμ').2 hb` (already written; you may leave it out)
   - before: to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - after: now known: hb' : b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H
   - uses: hS, hb, hμ'
-- `s65` (line 670, in c24): `rw [← Graph.inst_inst] at hb'` (already written; you may leave it out)
+- `s65` (line 670, in c25): `rw [← Graph.inst_inst] at hb'` (already written; you may leave it out)
   - before: to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - after: hb' changes from: b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H to: b ∈ Graph.inst ν₀ (Graph.inst μ₀ H)
   - uses: hb'
   - cites: ISRDF.Graph.inst_inst
-- `s66` (line 671, in c28): `have hchain : Graph.inst ν₀ (H.inst μ₀) ⊆ R.clPos (⋃ ν ∈ x, G.inst ν) := calc Graph.inst ν₀ (H.inst μ₀) ⊆ Graph.inst ν₀ (R.clPos G) := Graph.inst_mono _ hμ₀ _ ⊆ R.clPos (G.inst ν₀) := R.clPos_map (fixesLV_subst V ν₀) G _ ⊆ R.clPos (⋃ ν ∈ x…` (already written; you may leave it out)
+- `s66` (line 671, in c29): `have hchain : Graph.inst ν₀ (H.inst μ₀) ⊆ R.clPos (⋃ ν ∈ x, G.inst ν) := calc Graph.inst ν₀ (H.inst μ₀) ⊆ Graph.inst ν₀ (R.clPos G) := Graph.inst_mono _ hμ₀ _ ⊆ R.clPos (G.inst ν₀) := R.clPos_map (fixesLV_subst V ν₀) G _ ⊆ R.clPos (⋃ ν ∈ x…` (already written; you may leave it out)
   - before: to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - after: now known: hchain : Graph.inst ν₀ (Graph.inst μ₀ H) ⊆ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - uses: hsub, hμ₀
   - cites: ISRDF.Graph.inst_mono, ISRDF.Regime.clPos_map, ISRDF.Regime.clPos_mono, ISRDF.fixesLV_subst
-- `s67` (line 675, in c24): `exact hchain hb'` (already written; you may leave it out)
+- `s67` (line 675, in c25): `exact hchain hb'` (already written; you may leave it out)
   - before: to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)
   - after: this goal is finished
   - uses: hb', hchain
 
 ## Weak points: write a note for the reader
 
-- `C3-anonymous@s14` (step s14): an intermediate fact is introduced without a name; name it so the argument can refer to it
+None.

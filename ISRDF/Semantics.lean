@@ -619,8 +619,8 @@ theorem witness_characterization {G H : Graph Iri Lit Bn} (hA : Admissible N G H
     have hΓcons : ¬ R.Inconsistent Γ := by
       intro hi
       apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
+      have hiσ := R.inconsistent_map hσ hi
+      rwa [hσG] at hiσ
     have hSne : ∀ μ ∈ IMap N H, (H.inst μ \ R.clPos Γ).Nonempty := by
       intro μ _
       rw [Set.sdiff_nonempty]

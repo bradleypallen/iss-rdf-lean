@@ -3,8 +3,8 @@
   "module": "ISRDF.Semantics",
   "line": 607,
   "statement_fingerprint": "da87f27a15d0a1b646eb87cf04f52ae1e14d6020ff258d11c727e28bc40617ae",
-  "proof_fingerprint": "01921d706fc53a5b6a371793104f805a9db50de61c9a1958f2ae35f594981b49",
-  "explainability": "restatable_with_weak_points",
+  "proof_fingerprint": "5c31028a0dda16beb5b6e572821e1987e1720301660c94d44810c74d521a2a98",
+  "explainability": "restatable",
   "statement": {
     "lean": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H V → ((R.base N).herbrand.GEnt N G H ↔ R.Entails G H)",
     "lean_in_notation": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H V → ((R.base N).herbrand.GEnt N G H ↔ R.Entails G H)",
@@ -32,7 +32,7 @@
         "hσH",
         "hΓdef",
         "hΓcons",
-        "this",
+        "hiσ",
         "hSne",
         "hpair",
         "hΓlex",
@@ -45,7 +45,7 @@
       "possibly_used_implicitly_by": [],
       "nontriviality": "unchecked",
       "reader": "N is admissible for G, H and V: N consists of names, contains the names of G, the names of H and the IRIs of V, and has fresh IRIs available to Skolemize the blank nodes of G.",
-      "why_needed": "It supplies the Skolemizing instance ν_sk and the map σ that undoes it (s9), it places every instance of G and of H by a map into N inside Lex(N) so that the description of the frame of B_R applies (s27, s32, s46, s51), and it is what Lemma 4 needs to put the composite ν₀∘μ₀ in IMap(N, H) (s61)."
+      "why_needed": "In the 'only if' direction it supplies, through Lemma 5, the Skolemizing instance ν_sk and the map σ that undoes it, and it puts both Γ = ν_sk(G) and the union of the sets μ(H) \\ cl(Γ) inside Lex(N), because the names of G and of H lie in N. In the 'if' direction it puts the union of the instances ν(G) for ν in x and the union of the selected parts S(μ) inside Lex(N) for the same reason, so that the description of the frame of B_R applies, and it is what Lemma 4 needs to place the composite ν₀∘μ₀ in IMap(N, H)."
     }
   ],
   "claims": [
@@ -127,6 +127,20 @@
       "id": "c6",
       "kind": "have",
       "lean_names": [
+        "hiσ"
+      ],
+      "lean": "hiσ : R.Inconsistent (Graph.mapT σ Γ)",
+      "lean_in_notation": "hiσ : R.Inconsistent (Graph.mapT σ Γ)",
+      "step": "s14",
+      "line": 622,
+      "parent": "c5",
+      "reader": "σ(Γ) is R-inconsistent.",
+      "because": "Γ is R-inconsistent by the supposition being refuted, and σ fixes L ∪ V, so it sends R-inconsistent sets to R-inconsistent sets."
+    },
+    {
+      "id": "c7",
+      "kind": "have",
+      "lean_names": [
         "hSne"
       ],
       "lean": "hSne : ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \\ R.clPos Γ)",
@@ -135,10 +149,10 @@
       "line": 624,
       "parent": "c1",
       "reader": "For every μ in IMap(N, H), the set μ(H) \\ cl(Γ) is nonempty.",
-      "because": "Otherwise μ(H) ⊆ cl(Γ), and applying σ would give (σ∘μ)(H) ⊆ cl(G), a witness of the kind that c2 says does not exist."
+      "because": "Otherwise μ(H) ⊆ cl(Γ), and applying σ would give (σ∘μ)(H) ⊆ cl(G), a witness of the kind that the denial of R-entailment rules out, since it says no map sends H into cl(G)."
     },
     {
-      "id": "c7",
+      "id": "c8",
       "kind": "have",
       "lean_names": [
         "hpair"
@@ -152,7 +166,7 @@
       "because": "It is the supposition of this direction applied to x = {ν_sk} and S(μ) = μ(H) \\ cl(Γ), which is allowed because ν_sk is in IMap(N, G) and each μ(H) \\ cl(Γ) is a nonempty part of μ(H)."
     },
     {
-      "id": "c8",
+      "id": "c9",
       "kind": "have",
       "lean_names": [
         "hΓlex"
@@ -166,7 +180,7 @@
       "because": "The names of G lie in N by admissibility and ν_sk sends the blank nodes of G into N, so every term of ν_sk(G) is in N."
     },
     {
-      "id": "c9",
+      "id": "c10",
       "kind": "have",
       "lean_names": [
         "hΔlex"
@@ -180,7 +194,7 @@
       "because": "Each triple of the union lies in μ(H) for some μ in IMap(N, H), and μ(H) ⊆ Lex(N) because the names of H lie in N."
     },
     {
-      "id": "c10",
+      "id": "c11",
       "kind": "obtain",
       "lean_names": [
         "hμ"
@@ -189,12 +203,12 @@
       "lean_in_notation": "hμ : μ ∈ IMap N H",
       "step": "s31",
       "line": 640,
-      "parent": "c9",
+      "parent": "c10",
       "reader": "The triple t under consideration lies in S(μ) for some μ in IMap(N, H).",
       "because": "This is what membership of t in the union ⋃_{μ∈IMap(N,H)} S(μ) says."
     },
     {
-      "id": "c11",
+      "id": "c12",
       "kind": "rcases",
       "lean_names": [
         "hi"
@@ -205,10 +219,10 @@
       "line": 642,
       "parent": "c1",
       "reader": "Either Γ is R-inconsistent, or some triple t lies both in ⋃_{μ∈IMap(N,H)} (μ(H) \\ cl(Γ)) and in cl(Γ); the first alternative is the fact named here.",
-      "because": "Γ and the union are both inside Lex(N), so the description of the frame of B_R applies to the pair of c7 and yields these two alternatives."
+      "because": "Γ and the union are both inside Lex(N), so the description of the frame of B_R applies to the pair ⟨Γ, ⋃_{μ∈IMap(N,H)} (μ(H) \\ cl(Γ))⟩, which was shown to be in the frame, and yields these two alternatives."
     },
     {
-      "id": "c12",
+      "id": "c13",
       "kind": "case",
       "lean_names": [
         "mp.inl"
@@ -219,10 +233,10 @@
       "line": 643,
       "parent": "c1",
       "reader": "First case, in which Γ is R-inconsistent: this is a contradiction.",
-      "because": "c5 says Γ is not R-inconsistent."
+      "because": "Γ was shown earlier not to be R-inconsistent, since an R-inconsistency of Γ would pass along σ to G."
     },
     {
-      "id": "c13",
+      "id": "c14",
       "kind": "case",
       "lean_names": [
         "mp.inr"
@@ -236,7 +250,7 @@
       "because": "Every member of that union was chosen outside cl(Γ)."
     },
     {
-      "id": "c14",
+      "id": "c15",
       "kind": "obtain",
       "lean_names": [
         "hnot"
@@ -245,12 +259,12 @@
       "lean_in_notation": "hnot : t ∉ R.clPos Γ",
       "step": "s38",
       "line": 645,
-      "parent": "c13",
+      "parent": "c14",
       "reader": "The triple t is not in cl(Γ).",
       "because": "t belongs to μ(H) \\ cl(Γ) for some μ in IMap(N, H)."
     },
     {
-      "id": "c15",
+      "id": "c16",
       "kind": "case",
       "lean_names": [
         "mpr"
@@ -264,7 +278,7 @@
       "because": "Fixing one ν₀ in x, an R-inconsistency of G passes to ν₀(G) and so to the union, while a witness μ₀ gives the coordinate ν₀∘μ₀, whose selected part lies in the closure of the union."
     },
     {
-      "id": "c16",
+      "id": "c17",
       "kind": "have",
       "lean_names": [
         "hΓlex"
@@ -273,12 +287,12 @@
       "lean_in_notation": "hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "step": "s42",
       "line": 649,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "⋃_{ν∈x} ν(G) ⊆ Lex(N).",
       "because": "Each triple of the union lies in ν(G) for some ν in x ⊆ IMap(N, G), and ν(G) ⊆ Lex(N) because the names of G lie in N."
     },
     {
-      "id": "c17",
+      "id": "c18",
       "kind": "obtain",
       "lean_names": [
         "hν"
@@ -287,12 +301,12 @@
       "lean_in_notation": "hν : ν ∈ x",
       "step": "s45",
       "line": 652,
-      "parent": "c16",
+      "parent": "c17",
       "reader": "The triple t under consideration lies in ν(G) for some ν in x.",
       "because": "This is what membership of t in the union ⋃_{ν∈x} ν(G) says."
     },
     {
-      "id": "c18",
+      "id": "c19",
       "kind": "have",
       "lean_names": [
         "hΔlex"
@@ -301,12 +315,12 @@
       "lean_in_notation": "hΔlex : ⋃ μ ∈ IMap N H, S μ ⊆ Lex N",
       "step": "s47",
       "line": 654,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "⋃_{μ∈IMap(N,H)} S(μ) ⊆ Lex(N).",
       "because": "Each triple of the union lies in S(μ) ⊆ μ(H) for some μ in IMap(N, H), and μ(H) ⊆ Lex(N) because the names of H lie in N."
     },
     {
-      "id": "c19",
+      "id": "c20",
       "kind": "obtain",
       "lean_names": [
         "hμ"
@@ -315,12 +329,12 @@
       "lean_in_notation": "hμ : μ ∈ IMap N H",
       "step": "s50",
       "line": 657,
-      "parent": "c18",
+      "parent": "c19",
       "reader": "The triple t under consideration lies in S(μ) for some μ in IMap(N, H).",
       "because": "This is what membership of t in the union ⋃_{μ∈IMap(N,H)} S(μ) says."
     },
     {
-      "id": "c20",
+      "id": "c21",
       "kind": "obtain",
       "lean_names": [
         "hν₀"
@@ -329,12 +343,12 @@
       "lean_in_notation": "hν₀ : ν₀ ∈ x",
       "step": "s53",
       "line": 660,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "There is a map ν₀ in x.",
       "because": "x is nonempty."
     },
     {
-      "id": "c21",
+      "id": "c22",
       "kind": "have",
       "lean_names": [
         "hsub"
@@ -343,12 +357,12 @@
       "lean_in_notation": "hsub : Graph.inst ν₀ G ⊆ ⋃ ν ∈ x, Graph.inst ν G",
       "step": "s54",
       "line": 661,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "ν₀(G) ⊆ ⋃_{ν∈x} ν(G).",
       "because": "ν₀ is one of the members of x over which the union is taken."
     },
     {
-      "id": "c22",
+      "id": "c23",
       "kind": "rcases",
       "lean_names": [
         "hi"
@@ -357,12 +371,12 @@
       "lean_in_notation": "hi : R.Inconsistent G",
       "step": "s55",
       "line": 662,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "Either G is R-inconsistent, or there is a map μ₀ with μ₀(H) ⊆ cl(G); the first alternative is the fact named here.",
       "because": "These are the two ways in which G can R-entail H, by the definition of R-entailment."
     },
     {
-      "id": "c23",
+      "id": "c24",
       "kind": "case",
       "lean_names": [
         "mpr.inl"
@@ -371,12 +385,12 @@
       "lean_in_notation": "R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "step": "s56",
       "line": 663,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "First case, in which G is R-inconsistent: ⋃_{ν∈x} ν(G) is R-inconsistent or ⋃_{μ} S(μ) meets cl(⋃_{ν∈x} ν(G)).",
       "because": "The first alternative holds: ν₀, extended to terms, fixes L ∪ V, so ν₀(G) is R-inconsistent, and ν₀(G) is contained in the union."
     },
     {
-      "id": "c24",
+      "id": "c25",
       "kind": "case",
       "lean_names": [
         "mpr.inr"
@@ -385,12 +399,12 @@
       "lean_in_notation": "R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "step": "s59",
       "line": 665,
-      "parent": "c15",
+      "parent": "c16",
       "reader": "Second case, in which μ₀(H) ⊆ cl(G) for some μ₀: ⋃_{ν∈x} ν(G) is R-inconsistent or ⋃_{μ} S(μ) meets cl(⋃_{ν∈x} ν(G)).",
       "because": "The second alternative holds: any triple b selected in S(ν₀∘μ₀) lies in ν₀(μ₀(H)), which is inside cl(⋃_{ν∈x} ν(G))."
     },
     {
-      "id": "c25",
+      "id": "c26",
       "kind": "have",
       "lean_names": [
         "hμ'"
@@ -399,12 +413,12 @@
       "lean_in_notation": "hμ' : (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H",
       "step": "s61",
       "line": 666,
-      "parent": "c24",
+      "parent": "c25",
       "reader": "The composite ν₀∘μ₀, sending a blank node b to ν₀ (extended to terms) applied to μ₀(b), is in IMap(N, H).",
       "because": "This is Lemma 4 (Witness coordinate), applied to μ₀(H) ⊆ cl(G) and ν₀ in IMap(N, G), under admissibility."
     },
     {
-      "id": "c26",
+      "id": "c27",
       "kind": "obtain",
       "lean_names": [
         "hb"
@@ -413,12 +427,12 @@
       "lean_in_notation": "hb : b ∈ S fun b => Term.subst ν₀ (μ₀ b)",
       "step": "s62",
       "line": 667,
-      "parent": "c24",
+      "parent": "c25",
       "reader": "There is a triple b in S(ν₀∘μ₀).",
-      "because": "S(μ) is nonempty for every μ in IMap(N, H), and ν₀∘μ₀ is such a μ by c25."
+      "because": "S(μ) is nonempty for every μ in IMap(N, H), and ν₀∘μ₀ is such a μ, as Lemma 4 (Witness coordinate) has just shown."
     },
     {
-      "id": "c27",
+      "id": "c28",
       "kind": "have",
       "lean_names": [
         "hb'"
@@ -427,12 +441,12 @@
       "lean_in_notation": "hb' : b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H",
       "step": "s64",
       "line": 669,
-      "parent": "c24",
+      "parent": "c25",
       "reader": "b is in (ν₀∘μ₀)(H).",
       "because": "S(ν₀∘μ₀) ⊆ (ν₀∘μ₀)(H) by the condition on the selection S, and b is in S(ν₀∘μ₀)."
     },
     {
-      "id": "c28",
+      "id": "c29",
       "kind": "have",
       "lean_names": [
         "hchain"
@@ -441,7 +455,7 @@
       "lean_in_notation": "hchain : Graph.inst ν₀ (Graph.inst μ₀ H) ⊆ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "step": "s66",
       "line": 671,
-      "parent": "c24",
+      "parent": "c25",
       "reader": "ν₀(μ₀(H)) ⊆ cl(⋃_{ν∈x} ν(G)).",
       "because": "μ₀(H) ⊆ cl(G) gives ν₀(μ₀(H)) ⊆ ν₀(cl(G)); this is inside cl(ν₀(G)) because ν₀ fixes L ∪ V; and cl(ν₀(G)) ⊆ cl(⋃_{ν∈x} ν(G)) because closure is monotone and ν₀(G) is part of the union."
     }
@@ -651,11 +665,11 @@
     {
       "id": "s14",
       "line": 622,
-      "tactic": "have := R.inconsistent_map hσ hi",
-      "claim": "c5",
-      "introduces_claim": null,
+      "tactic": "have hiσ := R.inconsistent_map hσ hi",
+      "claim": "c6",
+      "introduces_claim": "c6",
       "before": "to show: R.Inconsistent G",
-      "after": "now known: this : R.Inconsistent (Graph.mapT σ Γ)",
+      "after": "now known: hiσ : R.Inconsistent (Graph.mapT σ Γ)",
       "uses": [
         "hi",
         "hσ"
@@ -664,30 +678,30 @@
         "ISRDF.Regime.inconsistent_map"
       ],
       "automation": false,
-      "says": "Because σ fixes L ∪ V, it sends R-inconsistent sets to R-inconsistent sets; so σ(Γ) is R-inconsistent."
+      "says": "Because σ fixes L ∪ V, it sends R-inconsistent sets to R-inconsistent sets; so from the supposition that Γ is R-inconsistent, σ(Γ) is R-inconsistent."
     },
     {
       "id": "s15",
       "line": 623,
-      "tactic": "rwa [hσG] at this",
+      "tactic": "rwa [hσG] at hiσ",
       "claim": "c5",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent G",
       "after": "this goal is finished",
       "uses": [
-        "hσG",
-        "this"
+        "hiσ",
+        "hσG"
       ],
       "cites": [],
       "automation": false,
-      "says": "Since σ(Γ) = G, the fact just obtained says that G is R-inconsistent, which is what was needed."
+      "says": "Since σ(Γ) = G, the R-inconsistency of σ(Γ) is the R-inconsistency of G, which is what was needed."
     },
     {
       "id": "s16",
       "line": 624,
       "tactic": "have hSne : ∀ μ ∈ IMap N H, (H.inst μ \\ R.clPos Γ).Nonempty := by …",
-      "claim": "c6",
-      "introduces_claim": "c6",
+      "claim": "c7",
+      "introduces_claim": "c7",
       "before": "to show: False",
       "after": "now known: hSne : ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \\ R.clPos Γ)",
       "uses": [
@@ -709,7 +723,7 @@
       "id": "s17",
       "line": 625,
       "tactic": "intro μ _",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: ∀ μ ∈ IMap N H, Set.Nonempty (Graph.inst μ H \\ R.clPos Γ)",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: a✝ : μ ∈ IMap N H; left to show: Set.Nonempty (Graph.inst μ H \\ R.clPos Γ)",
@@ -722,7 +736,7 @@
       "id": "s18",
       "line": 626,
       "tactic": "rw [Set.sdiff_nonempty]",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: Set.Nonempty (Graph.inst μ H \\ R.clPos Γ)",
       "after": "left to show: ¬Graph.inst μ H ⊆ R.clPos Γ",
@@ -735,7 +749,7 @@
       "id": "s19",
       "line": 627,
       "tactic": "intro hsub",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: ¬Graph.inst μ H ⊆ R.clPos Γ",
       "after": "now known: hsub : Graph.inst μ H ⊆ R.clPos Γ; left to show: False",
@@ -748,7 +762,7 @@
       "id": "s20",
       "line": 628,
       "tactic": "apply hnowit (fun b => σ (μ b))",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: False",
       "after": "left to show: Graph.inst (fun b => σ (μ b)) H ⊆ R.clPos G",
@@ -763,7 +777,7 @@
       "id": "s21",
       "line": 629,
       "tactic": "rw [← Graph.mapT_inst_of_fixes hσH]",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: Graph.inst (fun b => σ (μ b)) H ⊆ R.clPos G",
       "after": "left to show: Graph.mapT σ (Graph.inst μ H) ⊆ R.clPos G",
@@ -780,7 +794,7 @@
       "id": "s22",
       "line": 630,
       "tactic": "calc Graph.mapT σ (H.inst μ) ⊆ Graph.mapT σ (R.clPos Γ) := Graph.mapT_mono _ hsub …",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: Graph.mapT σ (Graph.inst μ H) ⊆ R.clPos G",
       "after": "this goal is finished",
@@ -801,7 +815,7 @@
       "id": "s23",
       "line": 632,
       "tactic": "rw [hΓdef, hσG]",
-      "claim": "c6",
+      "claim": "c7",
       "introduces_claim": null,
       "before": "to show: R.clPos (Graph.mapT σ Γ) = R.clPos G",
       "after": "this goal is finished",
@@ -817,8 +831,8 @@
       "id": "s24",
       "line": 633,
       "tactic": "have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _) …",
-      "claim": "c7",
-      "introduces_claim": "c7",
+      "claim": "c8",
+      "introduces_claim": "c8",
       "before": "to show: False",
       "after": "now known: hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ) ∈ (R.base N).frame",
       "uses": [
@@ -834,7 +848,7 @@
       "id": "s25",
       "line": 633,
       "tactic": "simpa using hνsk",
-      "claim": "c7",
+      "claim": "c8",
       "introduces_claim": null,
       "before": "to show: {νsk} ⊆ IMap N G",
       "after": "this goal is finished",
@@ -866,8 +880,8 @@
       "id": "s27",
       "line": 636,
       "tactic": "have hΓlex : Γ ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk",
-      "claim": "c8",
-      "introduces_claim": "c8",
+      "claim": "c9",
+      "introduces_claim": "c9",
       "before": "to show: False",
       "after": "now known: hΓlex : Γ ⊆ Lex N",
       "uses": [
@@ -885,8 +899,8 @@
       "id": "s28",
       "line": 637,
       "tactic": "have hΔlex : (⋃ μ ∈ IMap N H, (H.inst μ \\ R.clPos Γ)) ⊆ Lex N := by …",
-      "claim": "c9",
-      "introduces_claim": "c9",
+      "claim": "c10",
+      "introduces_claim": "c10",
       "before": "to show: False",
       "after": "now known: hΔlex : ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ ⊆ Lex N",
       "uses": [
@@ -903,7 +917,7 @@
       "id": "s29",
       "line": 638,
       "tactic": "intro t ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ ⊆ Lex N",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ; left to show: t ∈ Lex N",
@@ -916,7 +930,7 @@
       "id": "s30",
       "line": 639,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "ht changes from: t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \\ R.clPos Γ",
@@ -931,8 +945,8 @@
       "id": "s31",
       "line": 640,
       "tactic": "obtain ⟨μ, hμ, ht, -⟩ := ht",
-      "claim": "c10",
-      "introduces_claim": "c10",
+      "claim": "c11",
+      "introduces_claim": "c11",
       "before": "to show: t ∈ Lex N",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; ht changes from: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \\ R.clPos Γ to: t ∈ Graph.inst μ H",
       "uses": [
@@ -946,7 +960,7 @@
       "id": "s32",
       "line": 641,
       "tactic": "exact Graph.inst_subset_lex hA.hH hμ ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "this goal is finished",
@@ -966,8 +980,8 @@
       "id": "s33",
       "line": 642,
       "tactic": "rcases (R.mem_frame_iff hΓlex hΔlex).1 hpair with hi | ⟨t, ht, htc⟩",
-      "claim": "c11",
-      "introduces_claim": "c11",
+      "claim": "c12",
+      "introduces_claim": "c12",
       "before": "to show: False",
       "after": "now known: hi : R.Inconsistent Γ; splits into 2 goals: mp.inl: False; mp.inr: False",
       "uses": [
@@ -985,8 +999,8 @@
       "id": "s34",
       "line": 643,
       "tactic": "· exact hΓcons hi",
-      "claim": "c12",
-      "introduces_claim": "c12",
+      "claim": "c13",
+      "introduces_claim": "c13",
       "before": "to show: False",
       "after": "this goal is finished",
       "uses": [
@@ -1001,7 +1015,7 @@
       "id": "s35",
       "line": 643,
       "tactic": "exact hΓcons hi",
-      "claim": "c12",
+      "claim": "c13",
       "introduces_claim": null,
       "before": "to show: False",
       "after": "this goal is finished",
@@ -1017,8 +1031,8 @@
       "id": "s36",
       "line": 644,
       "tactic": "· simp only [Set.mem_iUnion, exists_prop] at ht …",
-      "claim": "c13",
-      "introduces_claim": "c13",
+      "claim": "c14",
+      "introduces_claim": "c14",
       "before": "to show: False",
       "after": "this goal is finished",
       "uses": [
@@ -1033,7 +1047,7 @@
       "id": "s37",
       "line": 644,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: False",
       "after": "ht changes from: t ∈ ⋃ μ ∈ IMap N H, Graph.inst μ H \\ R.clPos Γ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H \\ R.clPos Γ",
@@ -1048,8 +1062,8 @@
       "id": "s38",
       "line": 645,
       "tactic": "obtain ⟨μ, -, -, hnot⟩ := ht",
-      "claim": "c14",
-      "introduces_claim": "c14",
+      "claim": "c15",
+      "introduces_claim": "c15",
       "before": "to show: False",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hnot : t ∉ R.clPos Γ",
       "uses": [
@@ -1063,7 +1077,7 @@
       "id": "s39",
       "line": 646,
       "tactic": "exact hnot htc",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: False",
       "after": "this goal is finished",
@@ -1079,8 +1093,8 @@
       "id": "s40",
       "line": 647,
       "tactic": "· -- if …",
-      "claim": "c15",
-      "introduces_claim": "c15",
+      "claim": "c16",
+      "introduces_claim": "c16",
       "before": "to show: R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
       "after": "this goal is finished",
       "uses": [
@@ -1107,7 +1121,7 @@
       "id": "s41",
       "line": 648,
       "tactic": "intro h x hx hne S hS",
-      "claim": "c15",
+      "claim": "c16",
       "introduces_claim": null,
       "before": "to show: R.Entails G H → ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn))), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H) → (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
       "after": "now known: h : R.Entails G H; now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; now known: S : (Bn → Term Iri Lit Bn) → Set (Triple (Term Iri Lit Bn)); now known: hS : ∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ Graph.inst μ H; left to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
@@ -1120,8 +1134,8 @@
       "id": "s42",
       "line": 649,
       "tactic": "have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …",
-      "claim": "c16",
-      "introduces_claim": "c16",
+      "claim": "c17",
+      "introduces_claim": "c17",
       "before": "to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
       "after": "now known: hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "uses": [
@@ -1139,7 +1153,7 @@
       "id": "s43",
       "line": 650,
       "tactic": "intro t ht",
-      "claim": "c16",
+      "claim": "c17",
       "introduces_claim": null,
       "before": "to show: ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ ν ∈ x, Graph.inst ν G; left to show: t ∈ Lex N",
@@ -1152,7 +1166,7 @@
       "id": "s44",
       "line": 651,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c16",
+      "claim": "c17",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "ht changes from: t ∈ ⋃ ν ∈ x, Graph.inst ν G to: ∃ i ∈ x, t ∈ Graph.inst i G",
@@ -1167,8 +1181,8 @@
       "id": "s45",
       "line": 652,
       "tactic": "obtain ⟨ν, hν, ht⟩ := ht",
-      "claim": "c17",
-      "introduces_claim": "c17",
+      "claim": "c18",
+      "introduces_claim": "c18",
       "before": "to show: t ∈ Lex N",
       "after": "now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht changes from: ∃ i ∈ x, t ∈ Graph.inst i G to: t ∈ Graph.inst ν G",
       "uses": [
@@ -1182,7 +1196,7 @@
       "id": "s46",
       "line": 653,
       "tactic": "exact Graph.inst_subset_lex hA.hG (hx hν) ht",
-      "claim": "c16",
+      "claim": "c17",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "this goal is finished",
@@ -1203,8 +1217,8 @@
       "id": "s47",
       "line": 654,
       "tactic": "have hΔlex : (⋃ μ ∈ IMap N H, S μ) ⊆ Lex N := by …",
-      "claim": "c18",
-      "introduces_claim": "c18",
+      "claim": "c19",
+      "introduces_claim": "c19",
       "before": "to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
       "after": "now known: hΔlex : ⋃ μ ∈ IMap N H, S μ ⊆ Lex N",
       "uses": [
@@ -1222,7 +1236,7 @@
       "id": "s48",
       "line": 655,
       "tactic": "intro t ht",
-      "claim": "c18",
+      "claim": "c19",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, S μ ⊆ Lex N",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, S μ; left to show: t ∈ Lex N",
@@ -1235,7 +1249,7 @@
       "id": "s49",
       "line": 656,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c18",
+      "claim": "c19",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "ht changes from: t ∈ ⋃ μ ∈ IMap N H, S μ to: ∃ i ∈ IMap N H, t ∈ S i",
@@ -1250,8 +1264,8 @@
       "id": "s50",
       "line": 657,
       "tactic": "obtain ⟨μ, hμ, ht⟩ := ht",
-      "claim": "c19",
-      "introduces_claim": "c19",
+      "claim": "c20",
+      "introduces_claim": "c20",
       "before": "to show: t ∈ Lex N",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; ht changes from: ∃ i ∈ IMap N H, t ∈ S i to: t ∈ S μ",
       "uses": [
@@ -1265,7 +1279,7 @@
       "id": "s51",
       "line": 658,
       "tactic": "exact Graph.inst_subset_lex hA.hH hμ ((hS μ hμ).2 ht)",
-      "claim": "c18",
+      "claim": "c19",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "this goal is finished",
@@ -1286,7 +1300,7 @@
       "id": "s52",
       "line": 659,
       "tactic": "rw [R.mem_frame_iff hΓlex hΔlex]",
-      "claim": "c15",
+      "claim": "c16",
       "introduces_claim": null,
       "before": "to show: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, S μ) ∈ (R.base N).frame",
       "after": "left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
@@ -1304,8 +1318,8 @@
       "id": "s53",
       "line": 660,
       "tactic": "obtain ⟨ν₀, hν₀⟩ := hne",
-      "claim": "c20",
-      "introduces_claim": "c20",
+      "claim": "c21",
+      "introduces_claim": "c21",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "now known: ν₀ : Bn → Term Iri Lit Bn; now known: hν₀ : ν₀ ∈ x",
       "uses": [
@@ -1319,8 +1333,8 @@
       "id": "s54",
       "line": 661,
       "tactic": "have hsub : G.inst ν₀ ⊆ ⋃ ν ∈ x, G.inst ν := Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀",
-      "claim": "c21",
-      "introduces_claim": "c21",
+      "claim": "c22",
+      "introduces_claim": "c22",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "now known: hsub : Graph.inst ν₀ G ⊆ ⋃ ν ∈ x, Graph.inst ν G",
       "uses": [
@@ -1334,8 +1348,8 @@
       "id": "s55",
       "line": 662,
       "tactic": "rcases h with hi | ⟨μ₀, hμ₀⟩",
-      "claim": "c22",
-      "introduces_claim": "c22",
+      "claim": "c23",
+      "introduces_claim": "c23",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "now known: hi : R.Inconsistent G; splits into 2 goals: mpr.inl: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G)); mpr.inr: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "uses": [
@@ -1349,8 +1363,8 @@
       "id": "s56",
       "line": 663,
       "tactic": "· left …",
-      "claim": "c23",
-      "introduces_claim": "c23",
+      "claim": "c24",
+      "introduces_claim": "c24",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "this goal is finished",
       "uses": [
@@ -1369,7 +1383,7 @@
       "id": "s57",
       "line": 663,
       "tactic": "left",
-      "claim": "c23",
+      "claim": "c24",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)",
@@ -1382,7 +1396,7 @@
       "id": "s58",
       "line": 664,
       "tactic": "exact R.inconsistent_mono hsub (R.inconsistent_map (fixesLV_subst V ν₀) hi)",
-      "claim": "c23",
+      "claim": "c24",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "this goal is finished",
@@ -1402,8 +1416,8 @@
       "id": "s59",
       "line": 665,
       "tactic": "· right …",
-      "claim": "c24",
-      "introduces_claim": "c24",
+      "claim": "c25",
+      "introduces_claim": "c25",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "this goal is finished",
       "uses": [
@@ -1429,7 +1443,7 @@
       "id": "s60",
       "line": 665,
       "tactic": "right",
-      "claim": "c24",
+      "claim": "c25",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "left to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
@@ -1442,8 +1456,8 @@
       "id": "s61",
       "line": 666,
       "tactic": "have hμ' := witness_coordinate R hA hμ₀ (hx hν₀)",
-      "claim": "c25",
-      "introduces_claim": "c25",
+      "claim": "c26",
+      "introduces_claim": "c26",
       "before": "to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "now known: hμ' : (fun b => Term.subst ν₀ (μ₀ b)) ∈ IMap N H",
       "uses": [
@@ -1462,8 +1476,8 @@
       "id": "s62",
       "line": 667,
       "tactic": "obtain ⟨b, hb⟩ := (hS _ hμ').1",
-      "claim": "c26",
-      "introduces_claim": "c26",
+      "claim": "c27",
+      "introduces_claim": "c27",
       "before": "to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "now known: b : Triple (Term Iri Lit Bn); now known: hb : b ∈ S fun b => Term.subst ν₀ (μ₀ b)",
       "uses": [
@@ -1478,7 +1492,7 @@
       "id": "s63",
       "line": 668,
       "tactic": "refine ⟨b, Set.mem_biUnion hμ' hb, ?_⟩",
-      "claim": "c24",
+      "claim": "c25",
       "introduces_claim": null,
       "before": "to show: Set.Nonempty ((⋃ μ ∈ IMap N H, S μ) ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "left to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
@@ -1494,8 +1508,8 @@
       "id": "s64",
       "line": 669,
       "tactic": "have hb' := (hS _ hμ').2 hb",
-      "claim": "c27",
-      "introduces_claim": "c27",
+      "claim": "c28",
+      "introduces_claim": "c28",
       "before": "to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "now known: hb' : b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H",
       "uses": [
@@ -1511,7 +1525,7 @@
       "id": "s65",
       "line": 670,
       "tactic": "rw [← Graph.inst_inst] at hb'",
-      "claim": "c24",
+      "claim": "c25",
       "introduces_claim": null,
       "before": "to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "hb' changes from: b ∈ Graph.inst (fun b => Term.subst ν₀ (μ₀ b)) H to: b ∈ Graph.inst ν₀ (Graph.inst μ₀ H)",
@@ -1528,8 +1542,8 @@
       "id": "s66",
       "line": 671,
       "tactic": "have hchain : Graph.inst ν₀ (H.inst μ₀) ⊆ R.clPos (⋃ ν ∈ x, G.inst ν) := calc Graph.inst ν₀ (H.inst μ₀) ⊆ Graph.inst ν₀ (R.clPos G) := Graph.inst_mono _ hμ₀ _ ⊆ R.clPos (G.inst ν₀) := R.clPos_map (fixesLV_subst V ν₀) G _ ⊆ R.clPos (⋃ ν ∈ x…",
-      "claim": "c28",
-      "introduces_claim": "c28",
+      "claim": "c29",
+      "introduces_claim": "c29",
       "before": "to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "now known: hchain : Graph.inst ν₀ (Graph.inst μ₀ H) ⊆ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "uses": [
@@ -1549,7 +1563,7 @@
       "id": "s67",
       "line": 675,
       "tactic": "exact hchain hb'",
-      "claim": "c24",
+      "claim": "c25",
       "introduces_claim": null,
       "before": "to show: b ∈ R.clPos (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "this goal is finished",
@@ -1562,14 +1576,7 @@
       "says": "b is in ν₀(μ₀(H)), which is contained in cl(⋃_{ν∈x} ν(G)); so b is in that closure, which finishes the 'if' direction."
     }
   ],
-  "weak_points": [
-    {
-      "id": "C3-anonymous@s14",
-      "message": "an intermediate fact is introduced without a name; name it so the argument can refer to it",
-      "step": "s14",
-      "note": "The fact that σ(Γ) is R-inconsistent is obtained here without being given a name, and the next step turns it into 'G is R-inconsistent' by referring to it only as the fact just obtained. The reasoning is sound, but an unnamed fact cannot be pointed to from elsewhere in the argument, so the reader has to carry it in their head from one step to the next."
-    }
-  ],
+  "weak_points": [],
   "glossary": [
     {
       "lean": "N",
