@@ -1,4 +1,71 @@
 {
-  "glossary": [],
+  "source": "Taken from the notation tables of 'Claude outputs/proof-ledger.md' and 'Claude outputs/proof-ledger-bridge.md', and from the doc strings in ISRDF/Semantics.lean.",
+  "glossary": [
+    {
+      "lean": "N",
+      "reader": "N",
+      "meaning": "the name set"
+    },
+    {
+      "lean": "Graph.inst μ H",
+      "reader": "μ(H)",
+      "meaning": "the instance of H under μ, a map from blank nodes to terms"
+    },
+    {
+      "lean": "IMap N H",
+      "reader": "IMap(N, H)",
+      "meaning": "the maps sending the blank nodes of H into N"
+    },
+    {
+      "lean": "Lex N",
+      "reader": "Lex(N)",
+      "meaning": "the triples all of whose terms are in N"
+    },
+    {
+      "lean": "G.names",
+      "reader": "the names of G",
+      "meaning": "the names (IRIs and literals) occurring in G"
+    },
+    {
+      "lean": "FitEnt B G H",
+      "reader": "G ⊨_B H",
+      "meaning": "implication in all models fit for B (the contents of Definitions 10 and 11)"
+    },
+    {
+      "lean": "B.herbrand",
+      "reader": "H_B",
+      "meaning": "the Herbrand model of B"
+    },
+    {
+      "lean": "B.frame",
+      "reader": "the frame of B",
+      "meaning": "the good implications of H_B (Definition 14)"
+    },
+    {
+      "lean": "M.br t",
+      "reader": "B(t)",
+      "meaning": "the bearer of the triple t in a model M (Definition 9)"
+    },
+    {
+      "lean": "M.brG Γ",
+      "reader": "B(Γ)",
+      "meaning": "the bearers of Γ in a model M; in the Herbrand model B(Γ) = Γ"
+    },
+    {
+      "lean": "M.I",
+      "reader": "the good implications of M",
+      "meaning": "the pairs ⟨Γ, Δ⟩ that M counts as good implications"
+    },
+    {
+      "lean": "M.GEnt N G H",
+      "reader": "⟦G⟧ |~ ⟦H⟧ in M",
+      "meaning": "implication between the contents of G and H in the model M"
+    },
+    {
+      "lean": "M.Fit B",
+      "reader": "M is fit for B",
+      "meaning": "every implication of the base B holds in M (Definition 13)"
+    }
+  ],
   "rewrites": []
 }
