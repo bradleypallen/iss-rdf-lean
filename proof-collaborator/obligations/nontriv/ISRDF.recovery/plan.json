@@ -1,0 +1,62 @@
+{
+  "decl": "ISRDF.recovery",
+  "fingerprint": "0f822df84444bb89f2bd317e0bd721af5331b24b036ed87698ed4de1c37d620b",
+  "obligations": [
+    {
+      "id": "sat",
+      "role": "satisfiable",
+      "hypothesis": null,
+      "statement": "pc_sat% _root_.ISRDF.recovery",
+      "proof_file": "proof-collaborator/obligations/nontriv/ISRDF.recovery/sat.lean",
+      "lean_statement": "∃ (Iri : Type) (Lit : Type) (Bn : Type) (N : Set (Term Iri Lit Bn)) (B : Base N) (G : Graph Iri Lit Bn) (H :\n  Graph Iri Lit Bn) (_ : G.names ⊆ N) (_ : H.names ⊆ N), True"
+    },
+    {
+      "hypothesis": "hG",
+      "index": 7,
+      "type": "G.names ⊆ N",
+      "usedInProof": true,
+      "dependedOn": false,
+      "id": "necessary_7_hG",
+      "role": "necessary",
+      "statement": "pc_neg_drop% _root_.ISRDF.recovery 7",
+      "proof_file": "proof-collaborator/obligations/nontriv/ISRDF.recovery/necessary_7_hG.lean",
+      "lean_statement": "¬∀ {Iri Lit Bn : Type} {N : Set (Term Iri Lit Bn)} (B : Base N) {G H : Graph Iri Lit Bn},\n    H.names ⊆ N → (FitEnt B G H ↔ B.herbrand.GEnt N G H)"
+    },
+    {
+      "hypothesis": "hG",
+      "index": 7,
+      "type": "G.names ⊆ N",
+      "usedInProof": true,
+      "dependedOn": false,
+      "id": "unneeded_7_hG",
+      "role": "unneeded",
+      "statement": "pc_drop% _root_.ISRDF.recovery 7",
+      "proof_file": "proof-collaborator/obligations/nontriv/ISRDF.recovery/unneeded_7_hG.lean",
+      "lean_statement": "∀ {Iri Lit Bn : Type} {N : Set (Term Iri Lit Bn)} (B : Base N) {G H : Graph Iri Lit Bn},\n  H.names ⊆ N → (FitEnt B G H ↔ B.herbrand.GEnt N G H)"
+    },
+    {
+      "hypothesis": "hH",
+      "index": 8,
+      "type": "H.names ⊆ N",
+      "usedInProof": true,
+      "dependedOn": false,
+      "id": "necessary_8_hH",
+      "role": "necessary",
+      "statement": "pc_neg_drop% _root_.ISRDF.recovery 8",
+      "proof_file": "proof-collaborator/obligations/nontriv/ISRDF.recovery/necessary_8_hH.lean",
+      "lean_statement": "¬∀ {Iri Lit Bn : Type} {N : Set (Term Iri Lit Bn)} (B : Base N) {G H : Graph Iri Lit Bn},\n    G.names ⊆ N → (FitEnt B G H ↔ B.herbrand.GEnt N G H)"
+    },
+    {
+      "hypothesis": "hH",
+      "index": 8,
+      "type": "H.names ⊆ N",
+      "usedInProof": true,
+      "dependedOn": false,
+      "id": "unneeded_8_hH",
+      "role": "unneeded",
+      "statement": "pc_drop% _root_.ISRDF.recovery 8",
+      "proof_file": "proof-collaborator/obligations/nontriv/ISRDF.recovery/unneeded_8_hH.lean",
+      "lean_statement": "∀ {Iri Lit Bn : Type} {N : Set (Term Iri Lit Bn)} (B : Base N) {G H : Graph Iri Lit Bn},\n  G.names ⊆ N → (FitEnt B G H ↔ B.herbrand.GEnt N G H)"
+    }
+  ]
+}

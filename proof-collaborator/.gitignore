@@ -1,0 +1,6 @@
+# regenerated on demand by the pc tool
+.cache/
+trials/*/build/
+trials/*/cache/
+# run logs record machine paths
+logs/

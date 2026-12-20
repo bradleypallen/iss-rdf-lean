@@ -1,0 +1,1337 @@
+{
+  "decl": "ISRDF.recovery",
+  "module": "ISRDF.Semantics",
+  "line": 422,
+  "statement_fingerprint": "0f822df84444bb89f2bd317e0bd721af5331b24b036ed87698ed4de1c37d620b",
+  "proof_fingerprint": "50f567474006a617742acf41401abc015d428517efaa7a10179139bf338280b1",
+  "explainability": "restatable_with_weak_points",
+  "statement": {
+    "lean": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} (B : ISRDF.Base N)\n  {G H : ISRDF.Graph Iri Lit Bn},\n  G.names ⊆ N → H.names ⊆ N → (ISRDF.FitEnt B G H ↔ B.herbrand.GEnt N G H)",
+    "lean_in_notation": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} (B : ISRDF.Base N)\n  {G H : ISRDF.Graph Iri Lit Bn},\n  G.names ⊆ N → H.names ⊆ N → (ISRDF.FitEnt B G H ↔ B.herbrand.GEnt N G H)",
+    "reader": ""
+  },
+  "key_idea": "",
+  "hypotheses": [
+    {
+      "name": "hG",
+      "lean": "G.names ⊆ N",
+      "lean_in_notation": "G.names ⊆ N",
+      "used_by_proof_term": true,
+      "direct_uses": [
+        "s15"
+      ],
+      "derived_facts": [
+        "hΓ",
+        "hrel",
+        "hM'"
+      ],
+      "possibly_used_implicitly_by": [],
+      "nontriviality": "unchecked",
+      "reader": "",
+      "why_needed": ""
+    },
+    {
+      "name": "hH",
+      "lean": "H.names ⊆ N",
+      "lean_in_notation": "H.names ⊆ N",
+      "used_by_proof_term": true,
+      "direct_uses": [
+        "s20"
+      ],
+      "derived_facts": [
+        "hΔ",
+        "hrel",
+        "hM'"
+      ],
+      "possibly_used_implicitly_by": [],
+      "nontriviality": "unchecked",
+      "reader": "",
+      "why_needed": ""
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "case",
+      "lean_names": [
+        "mp"
+      ],
+      "lean": "FitEnt B G H → B.herbrand.GEnt N G H",
+      "lean_in_notation": "FitEnt B G H → B.herbrand.GEnt N G H",
+      "step": "s2",
+      "line": 425,
+      "parent": null,
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c2",
+      "kind": "case",
+      "lean_names": [
+        "mpr"
+      ],
+      "lean": "B.herbrand.GEnt N G H → FitEnt B G H",
+      "lean_in_notation": "B.herbrand.GEnt N G H → FitEnt B G H",
+      "step": "s5",
+      "line": 427,
+      "parent": null,
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c3",
+      "kind": "set",
+      "lean_names": [
+        "hΓdef"
+      ],
+      "lean": "hΓdef : Γ = ⋃ ν ∈ x, Graph.inst ν G",
+      "lean_in_notation": "hΓdef : Γ = ⋃ ν ∈ x, Graph.inst ν G",
+      "step": "s9",
+      "line": 431,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c4",
+      "kind": "set",
+      "lean_names": [
+        "hΔdef"
+      ],
+      "lean": "hΔdef : Δ = ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "lean_in_notation": "hΔdef : Δ = ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "step": "s10",
+      "line": 432,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c5",
+      "kind": "have",
+      "lean_names": [
+        "hΓ"
+      ],
+      "lean": "hΓ : Γ ⊆ Lex N",
+      "lean_in_notation": "hΓ : Γ ⊆ Lex N",
+      "step": "s11",
+      "line": 433,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c6",
+      "kind": "obtain",
+      "lean_names": [
+        "hν"
+      ],
+      "lean": "hν : ν ∈ x",
+      "lean_in_notation": "hν : ν ∈ x",
+      "step": "s14",
+      "line": 436,
+      "parent": "c5",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c7",
+      "kind": "have",
+      "lean_names": [
+        "hΔ"
+      ],
+      "lean": "hΔ : Δ ⊆ Lex N",
+      "lean_in_notation": "hΔ : Δ ⊆ Lex N",
+      "step": "s16",
+      "line": 438,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c8",
+      "kind": "obtain",
+      "lean_names": [
+        "hμ"
+      ],
+      "lean": "hμ : μ ∈ IMap N H",
+      "lean_in_notation": "hμ : μ ∈ IMap N H",
+      "step": "s19",
+      "line": 441,
+      "parent": "c7",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c9",
+      "kind": "have",
+      "lean_names": [
+        "hpair"
+      ],
+      "lean": "hpair : (Γ, Δ) ∈ B.frame",
+      "lean_in_notation": "hpair : (Γ, Δ) ∈ B.frame",
+      "step": "s21",
+      "line": 444,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c10",
+      "kind": "obtain",
+      "lean_names": [
+        "hb"
+      ],
+      "lean": "hb : b ∈ S μ",
+      "lean_in_notation": "hb : b ∈ S μ",
+      "step": "s26",
+      "line": 449,
+      "parent": "c9",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c11",
+      "kind": "obtain",
+      "lean_names": [
+        "ht"
+      ],
+      "lean": "ht : t ∈ Graph.inst μ H",
+      "lean_in_notation": "ht : t ∈ Graph.inst μ H",
+      "step": "s27",
+      "line": 450,
+      "parent": "c9",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c12",
+      "kind": "have",
+      "lean_names": [
+        "hΔeq"
+      ],
+      "lean": "hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
+      "lean_in_notation": "hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
+      "step": "s32",
+      "line": 455,
+      "parent": "c9",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c13",
+      "kind": "case",
+      "lean_names": [
+        "h₁"
+      ],
+      "lean": "⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
+      "lean_in_notation": "⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
+      "step": "s34",
+      "line": 457,
+      "parent": "c12",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c14",
+      "kind": "case",
+      "lean_names": [
+        "h₂"
+      ],
+      "lean": "Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "lean_in_notation": "Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "step": "s39",
+      "line": 461,
+      "parent": "c12",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c15",
+      "kind": "have",
+      "lean_names": [
+        "ht'"
+      ],
+      "lean": "ht' : t ∈ Δ",
+      "lean_in_notation": "ht' : t ∈ Δ",
+      "step": "s41",
+      "line": 462,
+      "parent": "c14",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c16",
+      "kind": "obtain",
+      "lean_names": [
+        "hμ",
+        "htμ"
+      ],
+      "lean": "hμ : μ ∈ IMap N H; htμ : t ∈ Graph.inst μ H",
+      "lean_in_notation": "hμ : μ ∈ IMap N H; htμ : t ∈ Graph.inst μ H",
+      "step": "s43",
+      "line": 464,
+      "parent": "c14",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c17",
+      "kind": "have",
+      "lean_names": [
+        "hrel"
+      ],
+      "lean": "hrel : B.rel Γ Δ",
+      "lean_in_notation": "hrel : B.rel Γ Δ",
+      "step": "s47",
+      "line": 468,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c18",
+      "kind": "have",
+      "lean_names": [
+        "hM'"
+      ],
+      "lean": "hM' : (M.brG Γ, M.brG Δ) ∈ M.I",
+      "lean_in_notation": "hM' : (M.brG Γ, M.brG Δ) ∈ M.I",
+      "step": "s48",
+      "line": 469,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c19",
+      "kind": "case",
+      "lean_names": [
+        "e'_3"
+      ],
+      "lean": "⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
+      "lean_in_notation": "⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
+      "step": "s50",
+      "line": 471,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c20",
+      "kind": "case",
+      "lean_names": [
+        "e'_4"
+      ],
+      "lean": "⋃ μ ∈ IMap N H, S μ = M.brG Δ",
+      "lean_in_notation": "⋃ μ ∈ IMap N H, S μ = M.brG Δ",
+      "step": "s52",
+      "line": 472,
+      "parent": "c2",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c21",
+      "kind": "case",
+      "lean_names": [
+        "e'_4.h₁"
+      ],
+      "lean": "S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "lean_in_notation": "S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "step": "s57",
+      "line": 476,
+      "parent": "c20",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c22",
+      "kind": "obtain",
+      "lean_names": [
+        "ht"
+      ],
+      "lean": "ht : t ∈ Graph.inst μ H",
+      "lean_in_notation": "ht : t ∈ Graph.inst μ H",
+      "step": "s59",
+      "line": 477,
+      "parent": "c21",
+      "reader": "",
+      "because": ""
+    },
+    {
+      "id": "c23",
+      "kind": "case",
+      "lean_names": [
+        "e'_4.h₂"
+      ],
+      "lean": "M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
+      "lean_in_notation": "M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
+      "step": "s61",
+      "line": 479,
+      "parent": "c20",
+      "reader": "",
+      "because": ""
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 424,
+      "tactic": "constructor",
+      "claim": null,
+      "introduces_claim": null,
+      "before": "to show: FitEnt B G H ↔ B.herbrand.GEnt N G H",
+      "after": "splits into 2 goals: mp: FitEnt B G H → B.herbrand.GEnt N G H; mpr: B.herbrand.GEnt N G H → FitEnt B G H",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s2",
+      "line": 425,
+      "tactic": "· intro h …",
+      "claim": "c1",
+      "introduces_claim": "c1",
+      "before": "to show: FitEnt B G H → B.herbrand.GEnt N G H",
+      "after": "this goal is finished",
+      "uses": [],
+      "cites": [
+        "ISRDF.Base.herbrand_fit"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s3",
+      "line": 425,
+      "tactic": "intro h",
+      "claim": "c1",
+      "introduces_claim": null,
+      "before": "to show: FitEnt B G H → B.herbrand.GEnt N G H",
+      "after": "now known: h : FitEnt B G H; left to show: B.herbrand.GEnt N G H",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s4",
+      "line": 426,
+      "tactic": "exact h _ B.herbrand_fit",
+      "claim": "c1",
+      "introduces_claim": null,
+      "before": "to show: B.herbrand.GEnt N G H",
+      "after": "this goal is finished",
+      "uses": [
+        "h"
+      ],
+      "cites": [
+        "ISRDF.Base.herbrand_fit"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s5",
+      "line": 427,
+      "tactic": "· intro hHerb M hM …",
+      "claim": "c2",
+      "introduces_claim": "c2",
+      "before": "to show: B.herbrand.GEnt N G H → FitEnt B G H",
+      "after": "this goal is finished",
+      "uses": [
+        "hG",
+        "hH"
+      ],
+      "cites": [
+        "ISRDF.Base.herbrand_brG",
+        "ISRDF.Base.rel_of_mem_frame",
+        "ISRDF.Graph.inst_subset_lex",
+        "ISRDF.Model.gEnt_iff",
+        "ISRDF.Model.positional"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s6",
+      "line": 427,
+      "tactic": "intro hHerb M hM",
+      "claim": "c2",
+      "introduces_claim": null,
+      "before": "to show: B.herbrand.GEnt N G H → FitEnt B G H",
+      "after": "now known: hHerb : B.herbrand.GEnt N G H; now known: M : Model Iri Lit Bn; now known: hM : M.Fit B; left to show: M.GEnt N G H",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s7",
+      "line": 428,
+      "tactic": "rw [Model.gEnt_iff]",
+      "claim": "c2",
+      "introduces_claim": null,
+      "before": "to show: M.GEnt N G H",
+      "after": "left to show: ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple M.Obj)), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ M.brG (Graph.inst μ H)) → (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "uses": [],
+      "cites": [
+        "ISRDF.Model.gEnt_iff"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s8",
+      "line": 429,
+      "tactic": "intro x hx hne S hS",
+      "claim": "c2",
+      "introduces_claim": null,
+      "before": "to show: ∀ x ⊆ IMap N G, x.Nonempty → ∀ (S : (Bn → Term Iri Lit Bn) → Set (Triple M.Obj)), (∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ M.brG (Graph.inst μ H)) → (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; now known: S : (Bn → Term Iri Lit Bn) → Set (Triple M.Obj); now known: hS : ∀ μ ∈ IMap N H, (S μ).Nonempty ∧ S μ ⊆ M.brG (Graph.inst μ H); left to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s9",
+      "line": 431,
+      "tactic": "set Γ : Graph Iri Lit Bn := ⋃ ν ∈ x, G.inst ν with hΓdef",
+      "claim": "c3",
+      "introduces_claim": "c3",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: Γ : Graph Iri Lit Bn; now known: hΓdef : Γ = ⋃ ν ∈ x, Graph.inst ν G",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s10",
+      "line": 432,
+      "tactic": "set Δ : Graph Iri Lit Bn := ⋃ μ ∈ IMap N H, {t ∈ H.inst μ | M.br t ∈ S μ} with hΔdef",
+      "claim": "c4",
+      "introduces_claim": "c4",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: Δ : Graph Iri Lit Bn; now known: hΔdef : Δ = ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s11",
+      "line": 433,
+      "tactic": "have hΓ : Γ ⊆ Lex N := by …",
+      "claim": "c5",
+      "introduces_claim": "c5",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: hΓ : Γ ⊆ Lex N",
+      "uses": [
+        "hG",
+        "hx",
+        "hΓdef"
+      ],
+      "cites": [
+        "ISRDF.Graph.inst_subset_lex"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s12",
+      "line": 434,
+      "tactic": "intro t ht",
+      "claim": "c5",
+      "introduces_claim": null,
+      "before": "to show: Γ ⊆ Lex N",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Γ; left to show: t ∈ Lex N",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s13",
+      "line": 435,
+      "tactic": "simp only [hΓdef, Set.mem_iUnion, exists_prop] at ht",
+      "claim": "c5",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Lex N",
+      "after": "ht becomes: ∃ i ∈ x, t ∈ Graph.inst i G",
+      "uses": [
+        "ht",
+        "hΓdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s14",
+      "line": 436,
+      "tactic": "obtain ⟨ν, hν, ht⟩ := ht",
+      "claim": "c6",
+      "introduces_claim": "c6",
+      "before": "to show: t ∈ Lex N",
+      "after": "now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht becomes: t ∈ Graph.inst ν G",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s15",
+      "line": 437,
+      "tactic": "exact Graph.inst_subset_lex hG (hx hν) ht",
+      "claim": "c5",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Lex N",
+      "after": "this goal is finished",
+      "uses": [
+        "hG",
+        "ht",
+        "hx",
+        "hν"
+      ],
+      "cites": [
+        "ISRDF.Graph.inst_subset_lex"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s16",
+      "line": 438,
+      "tactic": "have hΔ : Δ ⊆ Lex N := by …",
+      "claim": "c7",
+      "introduces_claim": "c7",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: hΔ : Δ ⊆ Lex N",
+      "uses": [
+        "hH",
+        "hΔdef"
+      ],
+      "cites": [
+        "ISRDF.Graph.inst_subset_lex"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s17",
+      "line": 439,
+      "tactic": "intro t ht",
+      "claim": "c7",
+      "introduces_claim": null,
+      "before": "to show: Δ ⊆ Lex N",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Δ; left to show: t ∈ Lex N",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s18",
+      "line": 440,
+      "tactic": "simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht",
+      "claim": "c7",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Lex N",
+      "after": "ht becomes: ∃ i ∈ IMap N H, t ∈ Graph.inst i H ∧ M.br t ∈ S i",
+      "uses": [
+        "ht",
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s19",
+      "line": 441,
+      "tactic": "obtain ⟨μ, hμ, ht, -⟩ := ht",
+      "claim": "c8",
+      "introduces_claim": "c8",
+      "before": "to show: t ∈ Lex N",
+      "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; ht becomes: t ∈ Graph.inst μ H",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s20",
+      "line": 442,
+      "tactic": "exact Graph.inst_subset_lex hH hμ ht",
+      "claim": "c7",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Lex N",
+      "after": "this goal is finished",
+      "uses": [
+        "hH",
+        "ht",
+        "hμ"
+      ],
+      "cites": [
+        "ISRDF.Graph.inst_subset_lex"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s21",
+      "line": 444,
+      "tactic": "have hpair : (Γ, Δ) ∈ B.frame := by …",
+      "claim": "c9",
+      "introduces_claim": "c9",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: hpair : (Γ, Δ) ∈ B.frame",
+      "uses": [
+        "hHerb",
+        "hS",
+        "hne",
+        "hx",
+        "hΔdef"
+      ],
+      "cites": [
+        "ISRDF.Base.herbrand_brG",
+        "ISRDF.Model.gEnt_iff"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s23",
+      "line": 446,
+      "tactic": "intro μ hμ",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: ∀ μ ∈ IMap N H, (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
+      "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s24",
+      "line": 447,
+      "tactic": "rw [Base.herbrand_brG]",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
+      "after": "left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H",
+      "uses": [],
+      "cites": [
+        "ISRDF.Base.herbrand_brG"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s25",
+      "line": 448,
+      "tactic": "refine ⟨?_, Set.inter_subset_right⟩",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H",
+      "after": "left to show: (Δ ∩ Graph.inst μ H).Nonempty",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s26",
+      "line": 449,
+      "tactic": "obtain ⟨b, hb⟩ := (hS μ hμ).1",
+      "claim": "c10",
+      "introduces_claim": "c10",
+      "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
+      "after": "now known: b : Triple M.Obj; now known: hb : b ∈ S μ",
+      "uses": [
+        "hS",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s27",
+      "line": 450,
+      "tactic": "obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb",
+      "claim": "c11",
+      "introduces_claim": "c11",
+      "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb becomes: M.br t ∈ S μ",
+      "uses": [
+        "hS",
+        "hb",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s28",
+      "line": 451,
+      "tactic": "refine ⟨t, ?_, ht⟩",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
+      "after": "left to show: t ∈ Δ",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s29",
+      "line": 452,
+      "tactic": "rw [hΔdef]",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Δ",
+      "after": "left to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "uses": [
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s30",
+      "line": 453,
+      "tactic": "exact Set.mem_biUnion hμ ⟨ht, hb⟩",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "this goal is finished",
+      "uses": [
+        "hb",
+        "ht",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s31",
+      "line": 454,
+      "tactic": "simp only [Base.herbrand_brG] at this",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Γ, Δ) ∈ B.frame",
+      "after": "this becomes: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame",
+      "uses": [
+        "this"
+      ],
+      "cites": [
+        "ISRDF.Base.herbrand_brG"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s32",
+      "line": 455,
+      "tactic": "have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by …",
+      "claim": "c12",
+      "introduces_claim": "c12",
+      "before": "to show: (Γ, Δ) ∈ B.frame",
+      "after": "now known: hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
+      "uses": [
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s33",
+      "line": 456,
+      "tactic": "apply Set.Subset.antisymm",
+      "claim": "c12",
+      "introduces_claim": null,
+      "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
+      "after": "splits into 2 goals: h₁: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ; h₂: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s34",
+      "line": 457,
+      "tactic": "· intro t ht …",
+      "claim": "c13",
+      "introduces_claim": "c13",
+      "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
+      "after": "this goal is finished",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s35",
+      "line": 457,
+      "tactic": "intro t ht",
+      "claim": "c13",
+      "introduces_claim": null,
+      "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H; left to show: t ∈ Δ",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s36",
+      "line": 458,
+      "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
+      "claim": "c13",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Δ",
+      "after": "ht becomes: ∃ i ∈ IMap N H, t ∈ Δ ∩ Graph.inst i H",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s37",
+      "line": 459,
+      "tactic": "obtain ⟨μ, -, ht, -⟩ := ht",
+      "claim": "c13",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Δ",
+      "after": "now known: μ : Bn → Term Iri Lit Bn; ht becomes: t ∈ Δ",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s38",
+      "line": 460,
+      "tactic": "exact ht",
+      "claim": "c13",
+      "introduces_claim": null,
+      "before": "to show: t ∈ Δ",
+      "after": "this goal is finished",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s39",
+      "line": 461,
+      "tactic": "· intro t ht …",
+      "claim": "c14",
+      "introduces_claim": "c14",
+      "before": "to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "this goal is finished",
+      "uses": [
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s40",
+      "line": 461,
+      "tactic": "intro t ht",
+      "claim": "c14",
+      "introduces_claim": null,
+      "before": "to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Δ; left to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s41",
+      "line": 462,
+      "tactic": "have ht' := ht",
+      "claim": "c15",
+      "introduces_claim": "c15",
+      "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "now known: ht' : t ∈ Δ",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s42",
+      "line": 463,
+      "tactic": "simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'",
+      "claim": "c14",
+      "introduces_claim": null,
+      "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "ht' becomes: ∃ i ∈ IMap N H, t ∈ Graph.inst i H ∧ M.br t ∈ S i",
+      "uses": [
+        "ht'",
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s43",
+      "line": 464,
+      "tactic": "obtain ⟨μ, hμ, htμ, -⟩ := ht'",
+      "claim": "c16",
+      "introduces_claim": "c16",
+      "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; now known: htμ : t ∈ Graph.inst μ H",
+      "uses": [
+        "ht'"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s44",
+      "line": 465,
+      "tactic": "exact Set.mem_biUnion hμ ⟨ht, htμ⟩",
+      "claim": "c14",
+      "introduces_claim": null,
+      "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
+      "after": "this goal is finished",
+      "uses": [
+        "ht",
+        "htμ",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s45",
+      "line": 466,
+      "tactic": "rw [hΔeq] at this",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Γ, Δ) ∈ B.frame",
+      "after": "this becomes: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame",
+      "uses": [
+        "hΔeq",
+        "this"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s46",
+      "line": 467,
+      "tactic": "exact this",
+      "claim": "c9",
+      "introduces_claim": null,
+      "before": "to show: (Γ, Δ) ∈ B.frame",
+      "after": "this goal is finished",
+      "uses": [
+        "this"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s47",
+      "line": 468,
+      "tactic": "have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair",
+      "claim": "c17",
+      "introduces_claim": "c17",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: hrel : B.rel Γ Δ",
+      "uses": [
+        "hpair",
+        "hΓ",
+        "hΔ"
+      ],
+      "cites": [
+        "ISRDF.Base.rel_of_mem_frame"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s48",
+      "line": 469,
+      "tactic": "have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)",
+      "claim": "c18",
+      "introduces_claim": "c18",
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "now known: hM' : (M.brG Γ, M.brG Δ) ∈ M.I",
+      "uses": [
+        "hM",
+        "hrel",
+        "hΓ",
+        "hΔ"
+      ],
+      "cites": [
+        "ISRDF.Model.positional"
+      ],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s49",
+      "line": 470,
+      "tactic": "convert hM' using 2",
+      "claim": "c2",
+      "introduces_claim": null,
+      "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
+      "after": "splits into 2 goals: e'_3: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ; e'_4: ⋃ μ ∈ IMap N H, S μ = M.brG Δ",
+      "uses": [
+        "hM'"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s50",
+      "line": 471,
+      "tactic": "· simp only [hΓdef, Model.brG, Set.image_iUnion₂]",
+      "claim": "c19",
+      "introduces_claim": "c19",
+      "before": "to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
+      "after": "this goal is finished",
+      "uses": [
+        "hΓdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s51",
+      "line": 471,
+      "tactic": "simp only [hΓdef, Model.brG, Set.image_iUnion₂]",
+      "claim": "c19",
+      "introduces_claim": null,
+      "before": "to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
+      "after": "this goal is finished",
+      "uses": [
+        "hΓdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s52",
+      "line": 472,
+      "tactic": "· simp only [hΔdef, Model.brG, Set.image_iUnion₂] …",
+      "claim": "c20",
+      "introduces_claim": "c20",
+      "before": "to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ",
+      "after": "this goal is finished",
+      "uses": [
+        "hS",
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s53",
+      "line": 472,
+      "tactic": "simp only [hΔdef, Model.brG, Set.image_iUnion₂]",
+      "claim": "c20",
+      "introduces_claim": null,
+      "before": "to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ",
+      "after": "left to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
+      "uses": [
+        "hΔdef"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s54",
+      "line": 473,
+      "tactic": "apply Set.iUnion₂_congr",
+      "claim": "c20",
+      "introduces_claim": null,
+      "before": "to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
+      "after": "left to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s55",
+      "line": 474,
+      "tactic": "intro μ hμ",
+      "claim": "c20",
+      "introduces_claim": null,
+      "before": "to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
+      "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s56",
+      "line": 475,
+      "tactic": "apply Set.Subset.antisymm",
+      "claim": "c20",
+      "introduces_claim": null,
+      "before": "to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "splits into 2 goals: e'_4.h₁: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}; e'_4.h₂: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s57",
+      "line": 476,
+      "tactic": "· intro b hb …",
+      "claim": "c21",
+      "introduces_claim": "c21",
+      "before": "to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "this goal is finished",
+      "uses": [
+        "hS",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s58",
+      "line": 476,
+      "tactic": "intro b hb",
+      "claim": "c21",
+      "introduces_claim": null,
+      "before": "to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "now known: b : Triple M.Obj; now known: hb : b ∈ S μ; left to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s59",
+      "line": 477,
+      "tactic": "obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb",
+      "claim": "c22",
+      "introduces_claim": "c22",
+      "before": "to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb becomes: M.br t ∈ S μ; left to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "uses": [
+        "hS",
+        "hb",
+        "hμ"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s60",
+      "line": 478,
+      "tactic": "exact ⟨t, ⟨ht, hb⟩, rfl⟩",
+      "claim": "c21",
+      "introduces_claim": null,
+      "before": "to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
+      "after": "this goal is finished",
+      "uses": [
+        "hb",
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s61",
+      "line": 479,
+      "tactic": "· rintro _ ⟨t, ⟨-, hb⟩, rfl⟩; exact hb",
+      "claim": "c23",
+      "introduces_claim": "c23",
+      "before": "to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
+      "after": "this goal is finished",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s62",
+      "line": 479,
+      "tactic": "rintro _ ⟨t, ⟨-, hb⟩, rfl⟩",
+      "claim": "c23",
+      "introduces_claim": null,
+      "before": "to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
+      "after": "now known: t : Triple (Term Iri Lit Bn); now known: hb : M.br t ∈ S μ; left to show: M.br t ∈ S μ",
+      "uses": [],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    },
+    {
+      "id": "s63",
+      "line": 479,
+      "tactic": "exact hb",
+      "claim": "c23",
+      "introduces_claim": null,
+      "before": "to show: M.br t ∈ S μ",
+      "after": "this goal is finished",
+      "uses": [
+        "hb"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": ""
+    }
+  ],
+  "weak_points": [
+    {
+      "id": "C3-anonymous@s22",
+      "message": "an intermediate fact is introduced without a name; name it so the argument can refer to it",
+      "step": "s22",
+      "note": ""
+    }
+  ],
+  "glossary": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bt-001",
+  "targets": [
+    {
+      "decl": "ISRDF.recovery",
+      "fingerprint": "32fbd14c70c58801fbc82c0ec7b54d6d4fb4bd6f2ec740cc1b701c14ed1e7149"
+    }
+  ],
+  "bundle_sha": "77bbd0a3d2b2b899828220aa8cab208a748c3269dfc40506605c71d4b5c50597",
+  "modules": [
+    "ISRDF.Rdf",
+    "ISRDF.Semantics"
+  ]
+}

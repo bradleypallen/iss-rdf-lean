@@ -1,0 +1,19 @@
+{
+  "roots": [
+    "ISRDF"
+  ],
+  "scope": [
+    "ISRDF.recovery",
+    "ISRDF.closure_regimes"
+  ],
+  "retrofit": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "open_namespaces": [
+    "ISRDF"
+  ],
+  "min_comparers": 2
+}

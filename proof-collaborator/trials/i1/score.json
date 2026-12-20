@@ -1,0 +1,20 @@
+{
+  "trial": "i1",
+  "kind": "statement",
+  "inherit": false,
+  "scored": "2026-12-20T03:14:31+00:00",
+  "control": false,
+  "faults": [
+    {
+      "id": "F1",
+      "fault": "drop-hypothesis",
+      "decl": "ISRDF.recovery",
+      "caught_by_system": [],
+      "caught_by_reader": false,
+      "caught": false
+    }
+  ],
+  "false_alarms": [],
+  "caught": 0,
+  "planted": 1
+}
