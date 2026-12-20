@@ -1,0 +1,14 @@
+{
+  "for_proof": "13357ba8caf0de0dc3ae2df2b3bc3b338638167596ad1ca4acaeebdae4353719",
+  "key_idea": "Two equivalences are chained through the Herbrand model of B_R. Theorem 1 (Recovery) replaces implication in all models fit for B_R by implication in the single model H_B with B = B_R, and Lemma 7 (Witness characterization) says that implication in that model is exactly R-entailment.",
+  "statement": "Let R be a regime over V, and suppose N is admissible for G, H and V. Then G ⊨_B H with B = B_R if and only if G R-entails H.",
+  "hypotheses": {
+    "hA": {
+      "reader": "N is admissible for G, H and V (Definition 12).",
+      "why_needed": "It is used twice. Two of its clauses, that the names of G lie in N and that the names of H lie in N, are the conditions under which Theorem 1 (Recovery) applies to B_R; and the hypothesis as a whole is what Lemma 7 (Witness characterization) asks for in order to equate ⟦G⟧ |~ ⟦H⟧ in the Herbrand model of B_R with R-entailment of H by G."
+    }
+  },
+  "claims": {},
+  "steps": {},
+  "weak_points": {}
+}

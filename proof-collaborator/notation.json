@@ -65,6 +65,41 @@
       "lean": "M.Fit B",
       "reader": "M is fit for B",
       "meaning": "every implication of the base B holds in M (Definition 13)"
+    },
+    {
+      "lean": "Regime Iri Lit Bn V",
+      "reader": "a regime R over V",
+      "meaning": "an entailment regime over the vocabulary V of IRIs (Definition 4)"
+    },
+    {
+      "lean": "R.base N",
+      "reader": "B_R",
+      "meaning": "the base specified by the regime R (Definition 13)"
+    },
+    {
+      "lean": "R.clPos X",
+      "reader": "cl(X)",
+      "meaning": "the ⊥-free closure cl_R(X) \\ {⊥}"
+    },
+    {
+      "lean": "R.Inconsistent X",
+      "reader": "X is R-inconsistent",
+      "meaning": "⊥ ∈ cl_R(X)"
+    },
+    {
+      "lean": "R.Entails G H",
+      "reader": "G R-entails H",
+      "meaning": "entailment of H by G under the regime R"
+    },
+    {
+      "lean": "SimpleEntails X H",
+      "reader": "X simply entails H",
+      "meaning": "some μ has μ(H) ⊆ X, with μ ranging over all terms"
+    },
+    {
+      "lean": "Admissible N G H V",
+      "reader": "N is admissible for G, H and V",
+      "meaning": "Definition 12"
     }
   ],
   "rewrites": []

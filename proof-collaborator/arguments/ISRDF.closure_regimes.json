@@ -1,0 +1,58 @@
+{
+  "decl": "ISRDF.closure_regimes",
+  "module": "ISRDF.Semantics",
+  "line": 707,
+  "statement_fingerprint": "2757b4747ed67f85830ce14d4b54738bc765da7991e176a2aa9ad17f94316bd8",
+  "proof_fingerprint": "13357ba8caf0de0dc3ae2df2b3bc3b338638167596ad1ca4acaeebdae4353719",
+  "explainability": "restatable",
+  "statement": {
+    "lean": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H V → (ISRDF.FitEnt (R.base N) G H ↔ R.Entails G H)",
+    "lean_in_notation": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H V → (ISRDF.FitEnt (R.base N) G H ↔ R.Entails G H)",
+    "reader": "Let R be a regime over V, and suppose N is admissible for G, H and V. Then G ⊨_B H with B = B_R if and only if G R-entails H."
+  },
+  "key_idea": "Two equivalences are chained through the Herbrand model of B_R. Theorem 1 (Recovery) replaces implication in all models fit for B_R by implication in the single model H_B with B = B_R, and Lemma 7 (Witness characterization) says that implication in that model is exactly R-entailment.",
+  "hypotheses": [
+    {
+      "name": "hA",
+      "lean": "ISRDF.Admissible N G H V",
+      "lean_in_notation": "ISRDF.Admissible N G H V",
+      "used_by_proof_term": true,
+      "direct_uses": [],
+      "derived_facts": [],
+      "possibly_used_implicitly_by": [],
+      "nontriviality": "unchecked",
+      "reader": "N is admissible for G, H and V (Definition 12).",
+      "why_needed": "It is used twice. Two of its clauses, that the names of G lie in N and that the names of H lie in N, are the conditions under which Theorem 1 (Recovery) applies to B_R; and the hypothesis as a whole is what Lemma 7 (Witness characterization) asks for in order to equate ⟦G⟧ |~ ⟦H⟧ in the Herbrand model of B_R with R-entailment of H by G."
+    }
+  ],
+  "claims": [],
+  "steps": [],
+  "weak_points": [],
+  "glossary": [
+    {
+      "lean": "N",
+      "reader": "N",
+      "meaning": "the name set"
+    },
+    {
+      "lean": "Regime Iri Lit Bn V",
+      "reader": "a regime R over V",
+      "meaning": "an entailment regime over the vocabulary V of IRIs (Definition 4)"
+    },
+    {
+      "lean": "R.base N",
+      "reader": "B_R",
+      "meaning": "the base specified by the regime R (Definition 13)"
+    },
+    {
+      "lean": "R.Entails G H",
+      "reader": "G R-entails H",
+      "meaning": "entailment of H by G under the regime R"
+    },
+    {
+      "lean": "Admissible N G H V",
+      "reader": "N is admissible for G, H and V",
+      "meaning": "Definition 12"
+    }
+  ]
+}
