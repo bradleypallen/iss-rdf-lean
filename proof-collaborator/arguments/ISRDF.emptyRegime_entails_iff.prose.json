@@ -1,0 +1,14 @@
+{
+  "for_proof": "8eb2f7987fff832562dabb837fe74a326c56d80e84f79a281ee504c84681a96a",
+  "key_idea": "R-entailment of H by G means: either G is R-inconsistent, or cl(G) simply entails H. For the empty regime the first alternative never holds and cl(G) is just G, so what is left is exactly that G simply entails H.",
+  "statement": "For every vocabulary V and all graphs G and H: G entails H under the empty regime over V if and only if G simply entails H, that is, if and only if some μ has μ(H) ⊆ G.",
+  "hypotheses": {},
+  "claims": {},
+  "steps": {
+    "s1": {
+      "says": "Unpack 'G entails H under the empty regime' into its two alternatives, 'G is inconsistent under the empty regime' or 'cl(G) simply entails H', then drop the first alternative and replace cl(G) by G. Both sides of the equivalence are then the same statement, that G simply entails H.",
+      "reason": "By definition, G R-entails H when G is R-inconsistent or cl(G) simply entails H. Two facts already established about the empty regime settle the rest: no graph is inconsistent under it, so the first alternative is false, and cl(X) = X for every graph X, so the second alternative reads 'G simply entails H'."
+    }
+  },
+  "weak_points": {}
+}

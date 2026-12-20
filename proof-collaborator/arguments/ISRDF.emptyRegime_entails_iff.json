@@ -1,0 +1,49 @@
+{
+  "decl": "ISRDF.emptyRegime_entails_iff",
+  "module": "ISRDF.Rdf",
+  "line": 335,
+  "statement_fingerprint": "5ed146ef6e4aafa3ccfe607d04e125a026e701eb9bfc811220aee7f0dbbeed75",
+  "proof_fingerprint": "3f56ea52accb409a00959759910ee22d0cd39791fc14150d4778e08266b937fe",
+  "explainability": "restatable",
+  "statement": {
+    "lean": "∀ {Iri Lit Bn : Type} (V : Set Iri) (G H : ISRDF.Graph Iri Lit Bn),\n  (ISRDF.emptyRegime Iri Lit Bn V).Entails G H ↔ ISRDF.SimpleEntails G H",
+    "lean_in_notation": "∀ {Iri Lit Bn : Type} (V : Set Iri) (G H : ISRDF.Graph Iri Lit Bn),\n  (ISRDF.emptyRegime Iri Lit Bn V).Entails G H ↔ ISRDF.SimpleEntails G H",
+    "reader": "For every vocabulary V and all graphs G and H: G entails H under the empty regime over V if and only if G simply entails H, that is, if and only if some μ has μ(H) ⊆ G."
+  },
+  "key_idea": "R-entailment of H by G means: either G is R-inconsistent, or cl(G) simply entails H. For the empty regime the first alternative never holds and cl(G) is just G, so what is left is exactly that G simply entails H.",
+  "hypotheses": [],
+  "claims": [],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 337,
+      "tactic": "simp [Regime.Entails, emptyRegime_not_inconsistent, emptyRegime_clPos]",
+      "claim": null,
+      "introduces_claim": null,
+      "before": "to show: (emptyRegime Iri Lit Bn V).Entails G H ↔ SimpleEntails G H",
+      "after": "this goal is finished",
+      "uses": [],
+      "cites": [
+        "ISRDF.emptyRegime_clPos",
+        "ISRDF.emptyRegime_not_inconsistent"
+      ],
+      "automation": true,
+      "says": "Unpack 'G entails H under the empty regime' into its two alternatives, 'G is inconsistent under the empty regime' or 'cl(G) simply entails H', then drop the first alternative and replace cl(G) by G. Both sides of the equivalence are then the same statement, that G simply entails H.",
+      "fact": "(emptyRegime Iri Lit Bn V).Entails G H ↔ SimpleEntails G H",
+      "reason": "By definition, G R-entails H when G is R-inconsistent or cl(G) simply entails H. Two facts already established about the empty regime settle the rest: no graph is inconsistent under it, so the first alternative is false, and cl(X) = X for every graph X, so the second alternative reads 'G simply entails H'."
+    }
+  ],
+  "weak_points": [],
+  "glossary": [
+    {
+      "lean": "Regime Iri Lit Bn V",
+      "reader": "a regime R over V",
+      "meaning": "an entailment regime over the vocabulary V of IRIs (Definition 4)"
+    },
+    {
+      "lean": "emptyRegime Iri Lit Bn V",
+      "reader": "the empty regime",
+      "meaning": "the regime with no rules (R = ∅), whose entailment is simple entailment"
+    }
+  ]
+}
