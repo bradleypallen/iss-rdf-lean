@@ -1,0 +1,38 @@
+{
+  "decl": "ISRDF.simple_entailment_recovery",
+  "module": "ISRDF.Semantics",
+  "line": 712,
+  "statement_fingerprint": "f6d1a8de82fa35301658c5a21c9882ddf5f50a71d9532db01505fd01dbbf51a0",
+  "proof_fingerprint": "50baafda1eb78942bfbe2e5af4ae7ff089477fd830b14021ad1405fc7a02b391",
+  "explainability": "restatable",
+  "statement": {
+    "lean": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H ∅ →\n    (ISRDF.FitEnt ((ISRDF.emptyRegime Iri Lit Bn ∅).base N) G H ↔ ISRDF.SimpleEntails G H)",
+    "lean_in_notation": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} {G H : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G H ∅ →\n    (ISRDF.FitEnt ((ISRDF.emptyRegime Iri Lit Bn ∅).base N) G H ↔ ISRDF.SimpleEntails G H)",
+    "reader": "Let R be the empty regime over the empty vocabulary V = ∅, and suppose N is admissible for G, H and ∅. Then G ⊨_B H for the base B = B_R if and only if G simply entails H."
+  },
+  "key_idea": "Two equivalences are chained. Theorem 2 (closure regimes) turns implication in all models fit for B_R into R-entailment for any regime R, and for the empty regime R-entailment is simple entailment.",
+  "hypotheses": [
+    {
+      "name": "hA",
+      "lean": "ISRDF.Admissible N G H ∅",
+      "lean_in_notation": "ISRDF.Admissible N G H ∅",
+      "used_by_proof_term": true,
+      "direct_uses": [],
+      "derived_facts": [],
+      "possibly_used_implicitly_by": [],
+      "nontriviality": "unchecked",
+      "reader": "N is admissible for G, H and the empty vocabulary V = ∅ (Definition 12).",
+      "why_needed": "It is the hypothesis of Theorem 2 (closure regimes), which is applied to the empty regime to get that G ⊨_B H for B = B_R holds exactly when G R-entails H. The second equivalence, between entailment under the empty regime and simple entailment, does not use it."
+    }
+  ],
+  "claims": [],
+  "steps": [],
+  "weak_points": [],
+  "glossary": [
+    {
+      "lean": "N",
+      "reader": "N",
+      "meaning": "the name set"
+    }
+  ]
+}

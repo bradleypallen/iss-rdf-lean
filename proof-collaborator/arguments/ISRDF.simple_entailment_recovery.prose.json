@@ -1,0 +1,14 @@
+{
+  "for_proof": "f65417d6bd9e3da4edbc68f15556a28c8711e3f12d51a07026d460df48f67641",
+  "key_idea": "Two equivalences are chained. Theorem 2 (closure regimes) turns implication in all models fit for B_R into R-entailment for any regime R, and for the empty regime R-entailment is simple entailment.",
+  "statement": "Let R be the empty regime over the empty vocabulary V = ∅, and suppose N is admissible for G, H and ∅. Then G ⊨_B H for the base B = B_R if and only if G simply entails H.",
+  "hypotheses": {
+    "hA": {
+      "reader": "N is admissible for G, H and the empty vocabulary V = ∅ (Definition 12).",
+      "why_needed": "It is the hypothesis of Theorem 2 (closure regimes), which is applied to the empty regime to get that G ⊨_B H for B = B_R holds exactly when G R-entails H. The second equivalence, between entailment under the empty regime and simple entailment, does not use it."
+    }
+  },
+  "claims": {},
+  "steps": {},
+  "weak_points": {}
+}

@@ -6,7 +6,8 @@
     "ISRDF.recovery",
     "ISRDF.closure_regimes",
     "ISRDF.witness_characterization",
-    "ISRDF.incoherence_recovery"
+    "ISRDF.incoherence_recovery",
+    "ISRDF.simple_entailment_recovery"
   ],
   "retrofit": true,
   "allowed_axioms": [

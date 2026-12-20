@@ -130,6 +130,11 @@
       "lean": "M.Incoherent N G",
       "reader": "⟦G⟧ is incoherent in M",
       "meaning": "⟦G⟧ implies the empty succedent in M"
+    },
+    {
+      "lean": "emptyRegime Iri Lit Bn V",
+      "reader": "the empty regime",
+      "meaning": "the regime with no rules (R = ∅), whose entailment is simple entailment"
     }
   ],
   "rewrites": []
