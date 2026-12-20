@@ -3,8 +3,8 @@
   "module": "ISRDF.Semantics",
   "line": 422,
   "statement_fingerprint": "0f822df84444bb89f2bd317e0bd721af5331b24b036ed87698ed4de1c37d620b",
-  "proof_fingerprint": "50f567474006a617742acf41401abc015d428517efaa7a10179139bf338280b1",
-  "explainability": "restatable_with_weak_points",
+  "proof_fingerprint": "d68e7163c26aef0e381bfe8f3e55c16233fda7a7ff717366bf48780f5a3f753f",
+  "explainability": "restatable",
   "statement": {
     "lean": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} (B : ISRDF.Base N)\n  {G H : ISRDF.Graph Iri Lit Bn},\n  G.names ⊆ N → H.names ⊆ N → (ISRDF.FitEnt B G H ↔ B.herbrand.GEnt N G H)",
     "lean_in_notation": "∀ {Iri Lit Bn : Type} {N : Set (ISRDF.Term Iri Lit Bn)} (B : ISRDF.Base N)\n  {G H : ISRDF.Graph Iri Lit Bn},\n  G.names ⊆ N → H.names ⊆ N → (ISRDF.FitEnt B G H ↔ B.herbrand.GEnt N G H)",
@@ -178,6 +178,20 @@
     },
     {
       "id": "c10",
+      "kind": "have",
+      "lean_names": [
+        "hgood"
+      ],
+      "lean": "hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I",
+      "lean_in_notation": "hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I",
+      "step": "s22",
+      "line": 445,
+      "parent": "c9",
+      "reader": "With bearers computed in H_B, the pair ⟨⋃ B(ν(G)) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ is a good implication of H_B.",
+      "because": "It is the hypothesis ⟦G⟧ |~ ⟦H⟧ in H_B, in its unfolded form, applied to the nonempty set x ⊆ IMap(N, G) and to the family μ ↦ Δ ∩ μ(H), which is admissible because each Δ ∩ μ(H) with μ in IMap(N, H) is nonempty and contained in μ(H), and μ(H) is B(μ(H)) in H_B."
+    },
+    {
+      "id": "c11",
       "kind": "obtain",
       "lean_names": [
         "hb"
@@ -186,12 +200,12 @@
       "lean_in_notation": "hb : b ∈ S μ",
       "step": "s26",
       "line": 449,
-      "parent": "c9",
+      "parent": "c10",
       "reader": "There is a bearer b in S(μ).",
       "because": "S(μ) is nonempty, by the assumption on the family S."
     },
     {
-      "id": "c11",
+      "id": "c12",
       "kind": "obtain",
       "lean_names": [
         "ht"
@@ -200,12 +214,12 @@
       "lean_in_notation": "ht : t ∈ Graph.inst μ H",
       "step": "s27",
       "line": 450,
-      "parent": "c9",
+      "parent": "c10",
       "reader": "The bearer b is B(t) for some triple t in μ(H); in particular B(t) lies in S(μ).",
-      "because": "S(μ) is contained in B(μ(H)), the bearers in M of the triples of μ(H), by the assumption on the family S."
+      "because": "b lies in S(μ), and S(μ) is contained in B(μ(H)) by the assumption on the family S."
     },
     {
-      "id": "c12",
+      "id": "c13",
       "kind": "have",
       "lean_names": [
         "hΔeq"
@@ -219,7 +233,7 @@
       "because": "Each set Δ ∩ μ(H) is part of Δ, and by the definition of Δ every triple of Δ lies in some μ(H) with μ in IMap(N, H)."
     },
     {
-      "id": "c13",
+      "id": "c14",
       "kind": "case",
       "lean_names": [
         "h₁"
@@ -228,12 +242,12 @@
       "lean_in_notation": "⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
       "step": "s34",
       "line": 457,
-      "parent": "c12",
+      "parent": "c13",
       "reader": "First inclusion: the union of the sets Δ ∩ μ(H) over μ in IMap(N, H) is contained in Δ.",
       "because": "Every member of Δ ∩ μ(H) is a member of Δ."
     },
     {
-      "id": "c14",
+      "id": "c15",
       "kind": "case",
       "lean_names": [
         "h₂"
@@ -242,12 +256,12 @@
       "lean_in_notation": "Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "step": "s39",
       "line": 461,
-      "parent": "c12",
+      "parent": "c13",
       "reader": "Second inclusion: Δ is contained in the union of the sets Δ ∩ μ(H) over μ in IMap(N, H).",
       "because": "By the definition of Δ, each of its triples lies in μ(H) for some μ in IMap(N, H), and so lies in Δ ∩ μ(H)."
     },
     {
-      "id": "c15",
+      "id": "c16",
       "kind": "have",
       "lean_names": [
         "ht'"
@@ -256,12 +270,12 @@
       "lean_in_notation": "ht' : t ∈ Δ",
       "step": "s41",
       "line": 462,
-      "parent": "c14",
+      "parent": "c15",
       "reader": "t lies in Δ (a second copy of the assumption on t).",
       "because": "It is the assumption on t restated, so that one copy can be unfolded while the other is kept as it is."
     },
     {
-      "id": "c16",
+      "id": "c17",
       "kind": "obtain",
       "lean_names": [
         "hμ",
@@ -271,12 +285,12 @@
       "lean_in_notation": "hμ : μ ∈ IMap N H; htμ : t ∈ Graph.inst μ H",
       "step": "s43",
       "line": 464,
-      "parent": "c14",
+      "parent": "c15",
       "reader": "There is a map μ in IMap(N, H) such that t lies in μ(H).",
       "because": "t lies in Δ, and Δ is a union over μ in IMap(N, H) of subsets of μ(H)."
     },
     {
-      "id": "c17",
+      "id": "c18",
       "kind": "have",
       "lean_names": [
         "hrel"
@@ -290,7 +304,7 @@
       "because": "Γ and Δ are contained in Lex(N) and ⟨Γ, Δ⟩ belongs to the frame of B, and for such pairs membership in the frame yields an implication of the base."
     },
     {
-      "id": "c18",
+      "id": "c19",
       "kind": "have",
       "lean_names": [
         "hM'"
@@ -304,7 +318,7 @@
       "because": "M is fit for B, so the base implication from Γ to Δ holds in M, and by the positional criterion (Proposition 1) this says exactly that ⟨B(Γ), B(Δ)⟩ is a good implication of M."
     },
     {
-      "id": "c19",
+      "id": "c20",
       "kind": "case",
       "lean_names": [
         "e'_3"
@@ -318,7 +332,7 @@
       "because": "Γ is the union of the ν(G) over ν in x, and the bearers of a union are the union of the bearers."
     },
     {
-      "id": "c20",
+      "id": "c21",
       "kind": "case",
       "lean_names": [
         "e'_4"
@@ -332,7 +346,7 @@
       "because": "For each μ, the bearers of the triples of μ(H) whose bearer lies in S(μ) are exactly S(μ), since S(μ) ⊆ B(μ(H)); taking the union over μ gives the equality."
     },
     {
-      "id": "c21",
+      "id": "c22",
       "kind": "case",
       "lean_names": [
         "e'_4.h₁"
@@ -341,12 +355,12 @@
       "lean_in_notation": "S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "step": "s57",
       "line": 476,
-      "parent": "c20",
+      "parent": "c21",
       "reader": "First inclusion, for a fixed μ: S(μ) is contained in the set of bearers B(t) of triples t in μ(H) with B(t) in S(μ).",
       "because": "Every member of S(μ) is the bearer of some triple of μ(H), since S(μ) ⊆ B(μ(H))."
     },
     {
-      "id": "c22",
+      "id": "c23",
       "kind": "obtain",
       "lean_names": [
         "ht"
@@ -355,12 +369,12 @@
       "lean_in_notation": "ht : t ∈ Graph.inst μ H",
       "step": "s59",
       "line": 477,
-      "parent": "c21",
+      "parent": "c22",
       "reader": "The bearer b is B(t) for some triple t in μ(H); in particular B(t) lies in S(μ).",
       "because": "b lies in S(μ), and S(μ) is contained in B(μ(H)) by the assumption on the family S."
     },
     {
-      "id": "c23",
+      "id": "c24",
       "kind": "case",
       "lean_names": [
         "e'_4.h₂"
@@ -369,7 +383,7 @@
       "lean_in_notation": "M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
       "step": "s61",
       "line": 479,
-      "parent": "c20",
+      "parent": "c21",
       "reader": "Second inclusion, for a fixed μ: the set of bearers B(t) of triples t in μ(H) with B(t) in S(μ) is contained in S(μ).",
       "because": "Each member of that set is a bearer B(t) that lies in S(μ) by the very condition defining the set."
     }
@@ -711,11 +725,11 @@
     {
       "id": "s22",
       "line": 445,
-      "tactic": "have := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …",
-      "claim": "c9",
-      "introduces_claim": null,
+      "tactic": "have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …",
+      "claim": "c10",
+      "introduces_claim": "c10",
       "before": "to show: (Γ, Δ) ∈ B.frame",
-      "after": "now known: this : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I",
+      "after": "now known: hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I",
       "uses": [
         "hHerb",
         "hS",
@@ -728,13 +742,13 @@
         "ISRDF.Model.gEnt_iff"
       ],
       "automation": false,
-      "says": "Apply the hypothesis ⟦G⟧ |~ ⟦H⟧ in H_B, in its unfolded form, to the nonempty set x ⊆ IMap(N, G) and to the family μ ↦ Δ ∩ μ(H), after checking that this family is admissible: each Δ ∩ μ(H), for μ in IMap(N, H), is nonempty and contained in B(μ(H)) as computed in H_B. This gives an unnamed fact: with bearers computed in H_B, the pair ⟨⋃ B(ν(G)) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ is a good implication of H_B."
+      "says": "Apply the hypothesis ⟦G⟧ |~ ⟦H⟧ in H_B, in its unfolded form, to the nonempty set x ⊆ IMap(N, G) and to the family μ ↦ Δ ∩ μ(H), after checking that this family is admissible: each Δ ∩ μ(H), for μ in IMap(N, H), is nonempty and contained in B(μ(H)) as computed in H_B. This gives that, with bearers computed in H_B, the pair ⟨⋃ B(ν(G)) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ is a good implication of H_B."
     },
     {
       "id": "s23",
       "line": 446,
       "tactic": "intro μ hμ",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: ∀ μ ∈ IMap N H, (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
@@ -747,7 +761,7 @@
       "id": "s24",
       "line": 447,
       "tactic": "rw [Base.herbrand_brG]",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)",
       "after": "left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H",
@@ -762,7 +776,7 @@
       "id": "s25",
       "line": 448,
       "tactic": "refine ⟨?_, Set.inter_subset_right⟩",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H",
       "after": "left to show: (Δ ∩ Graph.inst μ H).Nonempty",
@@ -775,8 +789,8 @@
       "id": "s26",
       "line": 449,
       "tactic": "obtain ⟨b, hb⟩ := (hS μ hμ).1",
-      "claim": "c10",
-      "introduces_claim": "c10",
+      "claim": "c11",
+      "introduces_claim": "c11",
       "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
       "after": "now known: b : Triple M.Obj; now known: hb : b ∈ S μ",
       "uses": [
@@ -791,8 +805,8 @@
       "id": "s27",
       "line": 450,
       "tactic": "obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb",
-      "claim": "c11",
-      "introduces_claim": "c11",
+      "claim": "c12",
+      "introduces_claim": "c12",
       "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb changes from: b ∈ S μ to: M.br t ∈ S μ",
       "uses": [
@@ -808,7 +822,7 @@
       "id": "s28",
       "line": 451,
       "tactic": "refine ⟨t, ?_, ht⟩",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: (Δ ∩ Graph.inst μ H).Nonempty",
       "after": "left to show: t ∈ Δ",
@@ -823,7 +837,7 @@
       "id": "s29",
       "line": 452,
       "tactic": "rw [hΔdef]",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ Δ",
       "after": "left to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
@@ -838,7 +852,7 @@
       "id": "s30",
       "line": 453,
       "tactic": "exact Set.mem_biUnion hμ ⟨ht, hb⟩",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "this goal is finished",
@@ -854,26 +868,26 @@
     {
       "id": "s31",
       "line": 454,
-      "tactic": "simp only [Base.herbrand_brG] at this",
+      "tactic": "simp only [Base.herbrand_brG] at hgood",
       "claim": "c9",
       "introduces_claim": null,
       "before": "to show: (Γ, Δ) ∈ B.frame",
-      "after": "this changes from: (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I to: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame",
+      "after": "hgood changes from: (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I to: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame",
       "uses": [
-        "this"
+        "hgood"
       ],
       "cites": [
         "ISRDF.Base.herbrand_brG"
       ],
       "automation": false,
-      "says": "Simplify the unnamed fact from the Herbrand hypothesis: in H_B the bearers B(ν(G)) are the triples of ν(G) themselves, and the good implications of H_B are the frame of B. The fact changes from '⟨⋃ B(ν(G)) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ is a good implication of H_B' to '⟨⋃ ν(G) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ belongs to the frame of B'."
+      "says": "Simplify the statement that ⟨⋃ B(ν(G)) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ is a good implication of H_B: in H_B the bearers B(ν(G)) are the triples of ν(G) themselves, and the good implications of H_B are the frame of B. The statement now reads: ⟨⋃ ν(G) over ν in x, ⋃ (Δ ∩ μ(H)) over μ in IMap(N, H)⟩ belongs to the frame of B."
     },
     {
       "id": "s32",
       "line": 455,
       "tactic": "have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by …",
-      "claim": "c12",
-      "introduces_claim": "c12",
+      "claim": "c13",
+      "introduces_claim": "c13",
       "before": "to show: (Γ, Δ) ∈ B.frame",
       "after": "now known: hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
       "uses": [
@@ -887,7 +901,7 @@
       "id": "s33",
       "line": 456,
       "tactic": "apply Set.Subset.antisymm",
-      "claim": "c12",
+      "claim": "c13",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ",
       "after": "splits into 2 goals: h₁: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ; h₂: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
@@ -900,8 +914,8 @@
       "id": "s34",
       "line": 457,
       "tactic": "· intro t ht …",
-      "claim": "c13",
-      "introduces_claim": "c13",
+      "claim": "c14",
+      "introduces_claim": "c14",
       "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
       "after": "this goal is finished",
       "uses": [],
@@ -913,7 +927,7 @@
       "id": "s35",
       "line": 457,
       "tactic": "intro t ht",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H; left to show: t ∈ Δ",
@@ -926,7 +940,7 @@
       "id": "s36",
       "line": 458,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: t ∈ Δ",
       "after": "ht changes from: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H to: ∃ i ∈ IMap N H, t ∈ Δ ∩ Graph.inst i H",
@@ -941,7 +955,7 @@
       "id": "s37",
       "line": 459,
       "tactic": "obtain ⟨μ, -, ht, -⟩ := ht",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: t ∈ Δ",
       "after": "now known: μ : Bn → Term Iri Lit Bn; ht changes from: ∃ i ∈ IMap N H, t ∈ Δ ∩ Graph.inst i H to: t ∈ Δ",
@@ -956,7 +970,7 @@
       "id": "s38",
       "line": 460,
       "tactic": "exact ht",
-      "claim": "c13",
+      "claim": "c14",
       "introduces_claim": null,
       "before": "to show: t ∈ Δ",
       "after": "this goal is finished",
@@ -971,8 +985,8 @@
       "id": "s39",
       "line": 461,
       "tactic": "· intro t ht …",
-      "claim": "c14",
-      "introduces_claim": "c14",
+      "claim": "c15",
+      "introduces_claim": "c15",
       "before": "to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "this goal is finished",
       "uses": [
@@ -986,7 +1000,7 @@
       "id": "s40",
       "line": 461,
       "tactic": "intro t ht",
-      "claim": "c14",
+      "claim": "c15",
       "introduces_claim": null,
       "before": "to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Δ; left to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
@@ -999,8 +1013,8 @@
       "id": "s41",
       "line": 462,
       "tactic": "have ht' := ht",
-      "claim": "c15",
-      "introduces_claim": "c15",
+      "claim": "c16",
+      "introduces_claim": "c16",
       "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "now known: ht' : t ∈ Δ",
       "uses": [
@@ -1014,7 +1028,7 @@
       "id": "s42",
       "line": 463,
       "tactic": "simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'",
-      "claim": "c14",
+      "claim": "c15",
       "introduces_claim": null,
       "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "ht' changes from: t ∈ Δ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H ∧ M.br t ∈ S i",
@@ -1030,8 +1044,8 @@
       "id": "s43",
       "line": 464,
       "tactic": "obtain ⟨μ, hμ, htμ, -⟩ := ht'",
-      "claim": "c16",
-      "introduces_claim": "c16",
+      "claim": "c17",
+      "introduces_claim": "c17",
       "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; now known: htμ : t ∈ Graph.inst μ H",
       "uses": [
@@ -1045,7 +1059,7 @@
       "id": "s44",
       "line": 465,
       "tactic": "exact Set.mem_biUnion hμ ⟨ht, htμ⟩",
-      "claim": "c14",
+      "claim": "c15",
       "introduces_claim": null,
       "before": "to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H",
       "after": "this goal is finished",
@@ -1061,40 +1075,40 @@
     {
       "id": "s45",
       "line": 466,
-      "tactic": "rw [hΔeq] at this",
+      "tactic": "rw [hΔeq] at hgood",
       "claim": "c9",
       "introduces_claim": null,
       "before": "to show: (Γ, Δ) ∈ B.frame",
-      "after": "this changes from: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame to: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame",
+      "after": "hgood changes from: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame to: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame",
       "uses": [
-        "hΔeq",
-        "this"
+        "hgood",
+        "hΔeq"
       ],
       "cites": [],
       "automation": false,
-      "says": "Use the equality just proved to rewrite the second component of the fact from the Herbrand hypothesis; it now reads: ⟨⋃ ν(G) over ν in x, Δ⟩ belongs to the frame of B."
+      "says": "Use the equality just proved, that the union of the sets Δ ∩ μ(H) over μ in IMap(N, H) is Δ, to rewrite the second component of that pair; the statement now reads: ⟨⋃ ν(G) over ν in x, Δ⟩ belongs to the frame of B."
     },
     {
       "id": "s46",
       "line": 467,
-      "tactic": "exact this",
+      "tactic": "exact hgood",
       "claim": "c9",
       "introduces_claim": null,
       "before": "to show: (Γ, Δ) ∈ B.frame",
       "after": "this goal is finished",
       "uses": [
-        "this"
+        "hgood"
       ],
       "cites": [],
       "automation": false,
-      "says": "The first component is Γ by definition, so this fact is the claim that ⟨Γ, Δ⟩ belongs to the frame of B."
+      "says": "The first component, the union of the ν(G) over ν in x, is Γ by definition, so the statement just reached is exactly the claim that ⟨Γ, Δ⟩ belongs to the frame of B."
     },
     {
       "id": "s47",
       "line": 468,
       "tactic": "have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair",
-      "claim": "c17",
-      "introduces_claim": "c17",
+      "claim": "c18",
+      "introduces_claim": "c18",
       "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
       "after": "now known: hrel : B.rel Γ Δ",
       "uses": [
@@ -1112,8 +1126,8 @@
       "id": "s48",
       "line": 469,
       "tactic": "have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)",
-      "claim": "c18",
-      "introduces_claim": "c18",
+      "claim": "c19",
+      "introduces_claim": "c19",
       "before": "to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I",
       "after": "now known: hM' : (M.brG Γ, M.brG Δ) ∈ M.I",
       "uses": [
@@ -1147,8 +1161,8 @@
       "id": "s50",
       "line": 471,
       "tactic": "· simp only [hΓdef, Model.brG, Set.image_iUnion₂]",
-      "claim": "c19",
-      "introduces_claim": "c19",
+      "claim": "c20",
+      "introduces_claim": "c20",
       "before": "to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
       "after": "this goal is finished",
       "uses": [
@@ -1162,7 +1176,7 @@
       "id": "s51",
       "line": 471,
       "tactic": "simp only [hΓdef, Model.brG, Set.image_iUnion₂]",
-      "claim": "c19",
+      "claim": "c20",
       "introduces_claim": null,
       "before": "to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ",
       "after": "this goal is finished",
@@ -1177,8 +1191,8 @@
       "id": "s52",
       "line": 472,
       "tactic": "· simp only [hΔdef, Model.brG, Set.image_iUnion₂] …",
-      "claim": "c20",
-      "introduces_claim": "c20",
+      "claim": "c21",
+      "introduces_claim": "c21",
       "before": "to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ",
       "after": "this goal is finished",
       "uses": [
@@ -1193,7 +1207,7 @@
       "id": "s53",
       "line": 472,
       "tactic": "simp only [hΔdef, Model.brG, Set.image_iUnion₂]",
-      "claim": "c20",
+      "claim": "c21",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ",
       "after": "left to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
@@ -1208,7 +1222,7 @@
       "id": "s54",
       "line": 473,
       "tactic": "apply Set.iUnion₂_congr",
-      "claim": "c20",
+      "claim": "c21",
       "introduces_claim": null,
       "before": "to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
       "after": "left to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
@@ -1221,7 +1235,7 @@
       "id": "s55",
       "line": 474,
       "tactic": "intro μ hμ",
-      "claim": "c20",
+      "claim": "c21",
       "introduces_claim": null,
       "before": "to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}",
       "after": "now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
@@ -1234,7 +1248,7 @@
       "id": "s56",
       "line": 475,
       "tactic": "apply Set.Subset.antisymm",
-      "claim": "c20",
+      "claim": "c21",
       "introduces_claim": null,
       "before": "to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "splits into 2 goals: e'_4.h₁: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}; e'_4.h₂: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
@@ -1247,8 +1261,8 @@
       "id": "s57",
       "line": 476,
       "tactic": "· intro b hb …",
-      "claim": "c21",
-      "introduces_claim": "c21",
+      "claim": "c22",
+      "introduces_claim": "c22",
       "before": "to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "this goal is finished",
       "uses": [
@@ -1263,7 +1277,7 @@
       "id": "s58",
       "line": 476,
       "tactic": "intro b hb",
-      "claim": "c21",
+      "claim": "c22",
       "introduces_claim": null,
       "before": "to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "now known: b : Triple M.Obj; now known: hb : b ∈ S μ; left to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
@@ -1276,8 +1290,8 @@
       "id": "s59",
       "line": 477,
       "tactic": "obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb",
-      "claim": "c22",
-      "introduces_claim": "c22",
+      "claim": "c23",
+      "introduces_claim": "c23",
       "before": "to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb changes from: b ∈ S μ to: M.br t ∈ S μ; left to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "uses": [
@@ -1293,7 +1307,7 @@
       "id": "s60",
       "line": 478,
       "tactic": "exact ⟨t, ⟨ht, hb⟩, rfl⟩",
-      "claim": "c21",
+      "claim": "c22",
       "introduces_claim": null,
       "before": "to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}",
       "after": "this goal is finished",
@@ -1309,8 +1323,8 @@
       "id": "s61",
       "line": 479,
       "tactic": "· rintro _ ⟨t, ⟨-, hb⟩, rfl⟩; exact hb",
-      "claim": "c23",
-      "introduces_claim": "c23",
+      "claim": "c24",
+      "introduces_claim": "c24",
       "before": "to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
       "after": "this goal is finished",
       "uses": [],
@@ -1322,7 +1336,7 @@
       "id": "s62",
       "line": 479,
       "tactic": "rintro _ ⟨t, ⟨-, hb⟩, rfl⟩",
-      "claim": "c23",
+      "claim": "c24",
       "introduces_claim": null,
       "before": "to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: hb : M.br t ∈ S μ; left to show: M.br t ∈ S μ",
@@ -1335,7 +1349,7 @@
       "id": "s63",
       "line": 479,
       "tactic": "exact hb",
-      "claim": "c23",
+      "claim": "c24",
       "introduces_claim": null,
       "before": "to show: M.br t ∈ S μ",
       "after": "this goal is finished",
@@ -1347,14 +1361,7 @@
       "says": "That B(t) lies in S(μ) is exactly the fact just extracted."
     }
   ],
-  "weak_points": [
-    {
-      "id": "C3-anonymous@s22",
-      "message": "an intermediate fact is introduced without a name; name it so the argument can refer to it",
-      "step": "s22",
-      "note": "The central use of the hypothesis about H_B happens here: the unfolded criterion for ⟦G⟧ |~ ⟦H⟧ in H_B is applied to the set x and the family μ ↦ Δ ∩ μ(H), giving a pair that H_B counts as good. The proof never gives this fact a name or states it; it is only called 'this', and is then rewritten twice (steps s31 and s45) before it becomes the claim ⟨Γ, Δ⟩ in the frame of B. As an explanation this is weaker than it should be, because the pivotal intermediate fact of the whole argument cannot be pointed to, and the check that the family is admissible (steps s23 to s30) is folded into its justification rather than set out as a claim of its own."
-    }
-  ],
+  "weak_points": [],
   "glossary": [
     {
       "lean": "N",

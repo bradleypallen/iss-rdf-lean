@@ -442,7 +442,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
       exact Graph.inst_subset_lex hH hμ ht
     -- the corresponding pair holds in the Herbrand model
     have hpair : (Γ, Δ) ∈ B.frame := by
-      have := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by
+      have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by
         intro μ hμ
         rw [Base.herbrand_brG]
         refine ⟨?_, Set.inter_subset_right⟩
@@ -451,7 +451,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
         refine ⟨t, ?_, ht⟩
         rw [hΔdef]
         exact Set.mem_biUnion hμ ⟨ht, hb⟩)
-      simp only [Base.herbrand_brG] at this
+      simp only [Base.herbrand_brG] at hgood
       have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by
         apply Set.Subset.antisymm
         · intro t ht
@@ -463,8 +463,8 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
           simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'
           obtain ⟨μ, hμ, htμ, -⟩ := ht'
           exact Set.mem_biUnion hμ ⟨ht, htμ⟩
-      rw [hΔeq] at this
-      exact this
+      rw [hΔeq] at hgood
+      exact hgood
     have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair
     have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)
     convert hM' using 2

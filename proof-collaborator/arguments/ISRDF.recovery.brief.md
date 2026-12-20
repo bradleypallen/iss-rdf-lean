@@ -10,7 +10,7 @@ The file belongs in the same directory as this brief. Use exactly this shape:
 
 ```json
 {
-  "for_proof": "50f567474006a617742acf41401abc015d428517efaa7a10179139bf338280b1",
+  "for_proof": "d68e7163c26aef0e381bfe8f3e55c16233fda7a7ff717366bf48780f5a3f753f",
   "key_idea": "one or two sentences on why the result holds",
   "statement": "the result in the reader's notation",
   "hypotheses": {"<name>": {"reader": "…", "why_needed": "…"}},
@@ -72,7 +72,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
       exact Graph.inst_subset_lex hH hμ ht
     -- the corresponding pair holds in the Herbrand model
     have hpair : (Γ, Δ) ∈ B.frame := by
-      have := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by
+      have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by
         intro μ hμ
         rw [Base.herbrand_brG]
         refine ⟨?_, Set.inter_subset_right⟩
@@ -81,7 +81,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
         refine ⟨t, ?_, ht⟩
         rw [hΔdef]
         exact Set.mem_biUnion hμ ⟨ht, hb⟩)
-      simp only [Base.herbrand_brG] at this
+      simp only [Base.herbrand_brG] at hgood
       have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by
         apply Set.Subset.antisymm
         · intro t ht
@@ -93,8 +93,8 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
           simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'
           obtain ⟨μ, hμ, htμ, -⟩ := ht'
           exact Set.mem_biUnion hμ ⟨ht, htμ⟩
-      rw [hΔeq] at this
-      exact this
+      rw [hΔeq] at hgood
+      exact hgood
     have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair
     have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)
     convert hM' using 2
@@ -180,20 +180,21 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
 - `c7` (have, line 438, inside c2): `hΔ : Δ ⊆ Lex N` (already written; you may leave it out)
 - `c8` (obtain, line 441, inside c7): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
 - `c9` (have, line 444, inside c2): `hpair : (Γ, Δ) ∈ B.frame` (already written; you may leave it out)
-- `c10` (obtain, line 449, inside c9): `hb : b ∈ S μ` (already written; you may leave it out)
-- `c11` (obtain, line 450, inside c9): `ht : t ∈ Graph.inst μ H` (already written; you may leave it out)
-- `c12` (have, line 455, inside c9): `hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ` (already written; you may leave it out)
-- `c13` (case, line 457, inside c12): `⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ` (already written; you may leave it out)
-- `c14` (case, line 461, inside c12): `Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H` (already written; you may leave it out)
-- `c15` (have, line 462, inside c14): `ht' : t ∈ Δ` (already written; you may leave it out)
-- `c16` (obtain, line 464, inside c14): `hμ : μ ∈ IMap N H; htμ : t ∈ Graph.inst μ H` (already written; you may leave it out)
-- `c17` (have, line 468, inside c2): `hrel : B.rel Γ Δ` (already written; you may leave it out)
-- `c18` (have, line 469, inside c2): `hM' : (M.brG Γ, M.brG Δ) ∈ M.I` (already written; you may leave it out)
-- `c19` (case, line 471, inside c2): `⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ` (already written; you may leave it out)
-- `c20` (case, line 472, inside c2): `⋃ μ ∈ IMap N H, S μ = M.brG Δ` (already written; you may leave it out)
-- `c21` (case, line 476, inside c20): `S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}` (already written; you may leave it out)
-- `c22` (obtain, line 477, inside c21): `ht : t ∈ Graph.inst μ H` (already written; you may leave it out)
-- `c23` (case, line 479, inside c20): `M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ` (already written; you may leave it out)
+- `c10` (have, line 445, inside c9): `hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I`
+- `c11` (obtain, line 449, inside c10): `hb : b ∈ S μ` (already written; you may leave it out)
+- `c12` (obtain, line 450, inside c10): `ht : t ∈ Graph.inst μ H` (already written; you may leave it out)
+- `c13` (have, line 455, inside c9): `hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ` (already written; you may leave it out)
+- `c14` (case, line 457, inside c13): `⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ` (already written; you may leave it out)
+- `c15` (case, line 461, inside c13): `Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H` (already written; you may leave it out)
+- `c16` (have, line 462, inside c15): `ht' : t ∈ Δ` (already written; you may leave it out)
+- `c17` (obtain, line 464, inside c15): `hμ : μ ∈ IMap N H; htμ : t ∈ Graph.inst μ H` (already written; you may leave it out)
+- `c18` (have, line 468, inside c2): `hrel : B.rel Γ Δ` (already written; you may leave it out)
+- `c19` (have, line 469, inside c2): `hM' : (M.brG Γ, M.brG Δ) ∈ M.I` (already written; you may leave it out)
+- `c20` (case, line 471, inside c2): `⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ` (already written; you may leave it out)
+- `c21` (case, line 472, inside c2): `⋃ μ ∈ IMap N H, S μ = M.brG Δ` (already written; you may leave it out)
+- `c22` (case, line 476, inside c21): `S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}` (already written; you may leave it out)
+- `c23` (obtain, line 477, inside c22): `ht : t ∈ Graph.inst μ H` (already written; you may leave it out)
+- `c24` (case, line 479, inside c21): `M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ` (already written; you may leave it out)
 
 ## Steps: write `says`, and `reason` where marked
 
@@ -280,108 +281,108 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
   - after: now known: hpair : (Γ, Δ) ∈ B.frame
   - uses: hHerb, hS, hne, hx, hΔdef
   - cites: ISRDF.Base.herbrand_brG, ISRDF.Model.gEnt_iff
-- `s22` (line 445, in c9): `have := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …`
+- `s22` (line 445, in c10): `have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …`
   - before: to show: (Γ, Δ) ∈ B.frame
-  - after: now known: this : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I
+  - after: now known: hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I
   - uses: hHerb, hS, hne, hx, hΔdef
   - cites: ISRDF.Base.herbrand_brG, ISRDF.Model.gEnt_iff
-- `s23` (line 446, in c9): `intro μ hμ` (already written; you may leave it out)
+- `s23` (line 446, in c10): `intro μ hμ` (already written; you may leave it out)
   - before: to show: ∀ μ ∈ IMap N H, (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)
-- `s24` (line 447, in c9): `rw [Base.herbrand_brG]` (already written; you may leave it out)
+- `s24` (line 447, in c10): `rw [Base.herbrand_brG]` (already written; you may leave it out)
   - before: to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ B.herbrand.brG (Graph.inst μ H)
   - after: left to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H
   - cites: ISRDF.Base.herbrand_brG
-- `s25` (line 448, in c9): `refine ⟨?_, Set.inter_subset_right⟩` (already written; you may leave it out)
+- `s25` (line 448, in c10): `refine ⟨?_, Set.inter_subset_right⟩` (already written; you may leave it out)
   - before: to show: (Δ ∩ Graph.inst μ H).Nonempty ∧ Δ ∩ Graph.inst μ H ⊆ Graph.inst μ H
   - after: left to show: (Δ ∩ Graph.inst μ H).Nonempty
-- `s26` (line 449, in c10): `obtain ⟨b, hb⟩ := (hS μ hμ).1` (already written; you may leave it out)
+- `s26` (line 449, in c11): `obtain ⟨b, hb⟩ := (hS μ hμ).1` (already written; you may leave it out)
   - before: to show: (Δ ∩ Graph.inst μ H).Nonempty
   - after: now known: b : Triple M.Obj; now known: hb : b ∈ S μ
   - uses: hS, hμ
-- `s27` (line 450, in c11): `obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb` (already written; you may leave it out)
+- `s27` (line 450, in c12): `obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb` (already written; you may leave it out)
   - before: to show: (Δ ∩ Graph.inst μ H).Nonempty
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb changes from: b ∈ S μ to: M.br t ∈ S μ
   - uses: hS, hb, hμ
-- `s28` (line 451, in c9): `refine ⟨t, ?_, ht⟩` (already written; you may leave it out)
+- `s28` (line 451, in c10): `refine ⟨t, ?_, ht⟩` (already written; you may leave it out)
   - before: to show: (Δ ∩ Graph.inst μ H).Nonempty
   - after: left to show: t ∈ Δ
   - uses: ht
-- `s29` (line 452, in c9): `rw [hΔdef]` (already written; you may leave it out)
+- `s29` (line 452, in c10): `rw [hΔdef]` (already written; you may leave it out)
   - before: to show: t ∈ Δ
   - after: left to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - uses: hΔdef
-- `s30` (line 453, in c9): `exact Set.mem_biUnion hμ ⟨ht, hb⟩` (already written; you may leave it out)
+- `s30` (line 453, in c10): `exact Set.mem_biUnion hμ ⟨ht, hb⟩` (already written; you may leave it out)
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: this goal is finished
   - uses: hb, ht, hμ
-- `s31` (line 454, in c9): `simp only [Base.herbrand_brG] at this` (already written; you may leave it out)
+- `s31` (line 454, in c9): `simp only [Base.herbrand_brG] at hgood`
   - before: to show: (Γ, Δ) ∈ B.frame
-  - after: this changes from: (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I to: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame
-  - uses: this
+  - after: hgood changes from: (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I to: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame
+  - uses: hgood
   - cites: ISRDF.Base.herbrand_brG
-- `s32` (line 455, in c12): `have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by …` (already written; you may leave it out)
+- `s32` (line 455, in c13): `have hΔeq : (⋃ μ ∈ IMap N H, Δ ∩ H.inst μ) = Δ := by …` (already written; you may leave it out)
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: now known: hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ
   - uses: hΔdef
-- `s33` (line 456, in c12): `apply Set.Subset.antisymm` (already written; you may leave it out)
+- `s33` (line 456, in c13): `apply Set.Subset.antisymm` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ
   - after: splits into 2 goals: h₁: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ; h₂: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
-- `s34` (line 457, in c13): `· intro t ht …` (already written; you may leave it out)
+- `s34` (line 457, in c14): `· intro t ht …` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ
   - after: this goal is finished
-- `s35` (line 457, in c13): `intro t ht` (already written; you may leave it out)
+- `s35` (line 457, in c14): `intro t ht` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H ⊆ Δ
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H; left to show: t ∈ Δ
-- `s36` (line 458, in c13): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
+- `s36` (line 458, in c14): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: t ∈ Δ
   - after: ht changes from: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H to: ∃ i ∈ IMap N H, t ∈ Δ ∩ Graph.inst i H
   - uses: ht
-- `s37` (line 459, in c13): `obtain ⟨μ, -, ht, -⟩ := ht` (already written; you may leave it out)
+- `s37` (line 459, in c14): `obtain ⟨μ, -, ht, -⟩ := ht` (already written; you may leave it out)
   - before: to show: t ∈ Δ
   - after: now known: μ : Bn → Term Iri Lit Bn; ht changes from: ∃ i ∈ IMap N H, t ∈ Δ ∩ Graph.inst i H to: t ∈ Δ
   - uses: ht
-- `s38` (line 460, in c13): `exact ht` (already written; you may leave it out)
+- `s38` (line 460, in c14): `exact ht` (already written; you may leave it out)
   - before: to show: t ∈ Δ
   - after: this goal is finished
   - uses: ht
-- `s39` (line 461, in c14): `· intro t ht …` (already written; you may leave it out)
+- `s39` (line 461, in c15): `· intro t ht …` (already written; you may leave it out)
   - before: to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: this goal is finished
   - uses: hΔdef
-- `s40` (line 461, in c14): `intro t ht` (already written; you may leave it out)
+- `s40` (line 461, in c15): `intro t ht` (already written; you may leave it out)
   - before: to show: Δ ⊆ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Δ; left to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
-- `s41` (line 462, in c15): `have ht' := ht` (already written; you may leave it out)
+- `s41` (line 462, in c16): `have ht' := ht` (already written; you may leave it out)
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: now known: ht' : t ∈ Δ
   - uses: ht
-- `s42` (line 463, in c14): `simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'` (already written; you may leave it out)
+- `s42` (line 463, in c15): `simp only [hΔdef, Set.mem_iUnion, exists_prop, Set.mem_ofPred_eq] at ht'` (already written; you may leave it out)
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: ht' changes from: t ∈ Δ to: ∃ i ∈ IMap N H, t ∈ Graph.inst i H ∧ M.br t ∈ S i
   - uses: ht', hΔdef
-- `s43` (line 464, in c16): `obtain ⟨μ, hμ, htμ, -⟩ := ht'` (already written; you may leave it out)
+- `s43` (line 464, in c17): `obtain ⟨μ, hμ, htμ, -⟩ := ht'` (already written; you may leave it out)
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; now known: htμ : t ∈ Graph.inst μ H
   - uses: ht'
-- `s44` (line 465, in c14): `exact Set.mem_biUnion hμ ⟨ht, htμ⟩` (already written; you may leave it out)
+- `s44` (line 465, in c15): `exact Set.mem_biUnion hμ ⟨ht, htμ⟩` (already written; you may leave it out)
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: this goal is finished
   - uses: ht, htμ, hμ
-- `s45` (line 466, in c9): `rw [hΔeq] at this` (already written; you may leave it out)
+- `s45` (line 466, in c9): `rw [hΔeq] at hgood`
   - before: to show: (Γ, Δ) ∈ B.frame
-  - after: this changes from: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame to: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame
-  - uses: hΔeq, this
-- `s46` (line 467, in c9): `exact this` (already written; you may leave it out)
+  - after: hgood changes from: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame to: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame
+  - uses: hgood, hΔeq
+- `s46` (line 467, in c9): `exact hgood`
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: this goal is finished
-  - uses: this
-- `s47` (line 468, in c17): `have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair` (already written; you may leave it out)
+  - uses: hgood
+- `s47` (line 468, in c18): `have hrel : B.rel Γ Δ := B.rel_of_mem_frame hΓ hΔ hpair` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I
   - after: now known: hrel : B.rel Γ Δ
   - uses: hpair, hΓ, hΔ
   - cites: ISRDF.Base.rel_of_mem_frame
-- `s48` (line 469, in c18): `have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)` (already written; you may leave it out)
+- `s48` (line 469, in c19): `have hM' := (M.positional Γ Δ).1 (hM Γ Δ hΓ hΔ hrel)` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I
   - after: now known: hM' : (M.brG Γ, M.brG Δ) ∈ M.I
   - uses: hM, hrel, hΓ, hΔ
@@ -390,57 +391,57 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
   - before: to show: (⋃ ν ∈ x, M.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, S μ) ∈ M.I
   - after: splits into 2 goals: e'_3: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ; e'_4: ⋃ μ ∈ IMap N H, S μ = M.brG Δ
   - uses: hM'
-- `s50` (line 471, in c19): `· simp only [hΓdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
+- `s50` (line 471, in c20): `· simp only [hΓdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
   - before: to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ
   - after: this goal is finished
   - uses: hΓdef
-- `s51` (line 471, in c19): `simp only [hΓdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
+- `s51` (line 471, in c20): `simp only [hΓdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
   - before: to show: ⋃ ν ∈ x, M.brG (Graph.inst ν G) = M.brG Γ
   - after: this goal is finished
   - uses: hΓdef
-- `s52` (line 472, in c20): `· simp only [hΔdef, Model.brG, Set.image_iUnion₂] …` (already written; you may leave it out)
+- `s52` (line 472, in c21): `· simp only [hΔdef, Model.brG, Set.image_iUnion₂] …` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ
   - after: this goal is finished
   - uses: hS, hΔdef
-- `s53` (line 472, in c20): `simp only [hΔdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
+- `s53` (line 472, in c21): `simp only [hΔdef, Model.brG, Set.image_iUnion₂]` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, S μ = M.brG Δ
   - after: left to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}
   - uses: hΔdef
-- `s54` (line 473, in c20): `apply Set.iUnion₂_congr` (already written; you may leave it out)
+- `s54` (line 473, in c21): `apply Set.iUnion₂_congr` (already written; you may leave it out)
   - before: to show: ⋃ μ ∈ IMap N H, S μ = ⋃ i ∈ IMap N H, M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}
   - after: left to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}
-- `s55` (line 474, in c20): `intro μ hμ` (already written; you may leave it out)
+- `s55` (line 474, in c21): `intro μ hμ` (already written; you may leave it out)
   - before: to show: ∀ i ∈ IMap N H, S i = M.br '' {t | t ∈ Graph.inst i H ∧ M.br t ∈ S i}
   - after: now known: μ : Bn → Term Iri Lit Bn; now known: hμ : μ ∈ IMap N H; left to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
-- `s56` (line 475, in c20): `apply Set.Subset.antisymm` (already written; you may leave it out)
+- `s56` (line 475, in c21): `apply Set.Subset.antisymm` (already written; you may leave it out)
   - before: to show: S μ = M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: splits into 2 goals: e'_4.h₁: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}; e'_4.h₂: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ
-- `s57` (line 476, in c21): `· intro b hb …` (already written; you may leave it out)
+- `s57` (line 476, in c22): `· intro b hb …` (already written; you may leave it out)
   - before: to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: this goal is finished
   - uses: hS, hμ
-- `s58` (line 476, in c21): `intro b hb` (already written; you may leave it out)
+- `s58` (line 476, in c22): `intro b hb` (already written; you may leave it out)
   - before: to show: S μ ⊆ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: now known: b : Triple M.Obj; now known: hb : b ∈ S μ; left to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
-- `s59` (line 477, in c22): `obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb` (already written; you may leave it out)
+- `s59` (line 477, in c23): `obtain ⟨t, ht, rfl⟩ := (hS μ hμ).2 hb` (already written; you may leave it out)
   - before: to show: b ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ Graph.inst μ H; hb changes from: b ∈ S μ to: M.br t ∈ S μ; left to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - uses: hS, hb, hμ
-- `s60` (line 478, in c21): `exact ⟨t, ⟨ht, hb⟩, rfl⟩` (already written; you may leave it out)
+- `s60` (line 478, in c22): `exact ⟨t, ⟨ht, hb⟩, rfl⟩` (already written; you may leave it out)
   - before: to show: M.br t ∈ M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: this goal is finished
   - uses: hb, ht
-- `s61` (line 479, in c23): `· rintro _ ⟨t, ⟨-, hb⟩, rfl⟩; exact hb` (already written; you may leave it out)
+- `s61` (line 479, in c24): `· rintro _ ⟨t, ⟨-, hb⟩, rfl⟩; exact hb` (already written; you may leave it out)
   - before: to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ
   - after: this goal is finished
-- `s62` (line 479, in c23): `rintro _ ⟨t, ⟨-, hb⟩, rfl⟩` (already written; you may leave it out)
+- `s62` (line 479, in c24): `rintro _ ⟨t, ⟨-, hb⟩, rfl⟩` (already written; you may leave it out)
   - before: to show: M.br '' {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ} ⊆ S μ
   - after: now known: t : Triple (Term Iri Lit Bn); now known: hb : M.br t ∈ S μ; left to show: M.br t ∈ S μ
-- `s63` (line 479, in c23): `exact hb` (already written; you may leave it out)
+- `s63` (line 479, in c24): `exact hb` (already written; you may leave it out)
   - before: to show: M.br t ∈ S μ
   - after: this goal is finished
   - uses: hb
 
 ## Weak points: write a note for the reader
 
-- `C3-anonymous@s22` (step s22): an intermediate fact is introduced without a name; name it so the argument can refer to it
+None.
