@@ -8,7 +8,8 @@
     "ISRDF.witness_characterization",
     "ISRDF.incoherence_recovery",
     "ISRDF.simple_entailment_recovery",
-    "ISRDF.emptyRegime_entails_iff"
+    "ISRDF.emptyRegime_entails_iff",
+    "ISRDF.emptyRegime_clPos"
   ],
   "retrofit": true,
   "allowed_axioms": [

@@ -1,0 +1,48 @@
+{
+  "for_proof": "736b56621d0ddd794fd764e5eabb9ef783eb98c77cf34ec30a16eac7eaf0d119",
+  "key_idea": "The closure of X is generated from the triples of X by applying rules, and the empty regime has no rules to apply. So the only things in the closure are the triples of X themselves, and ⊥ never appears.",
+  "statement": "For every vocabulary V and every graph X, under the empty regime over V, cl(X) = X.",
+  "hypotheses": {},
+  "claims": {
+    "c1": {
+      "reader": "First direction of the equivalence: if a triple t is in cl(X) under the empty regime, then t is in X.",
+      "because": "It follows from the lemma that, under the empty regime, every element of the closure of X is a triple of X."
+    },
+    "c2": {
+      "reader": "There is a triple t' in X such that t and t', each regarded as an element of the closure (a triple rather than ⊥), are the same element.",
+      "because": "It follows from applying the lemma on the closure under the empty regime to the assumption that t is in cl(X)."
+    },
+    "c3": {
+      "reader": "Second direction of the equivalence: if a triple t is in X, then t is in cl(X) under the empty regime.",
+      "because": "It follows from the base clause in the definition of the closure, which puts every triple of X into the closure of X."
+    }
+  },
+  "steps": {
+    "s1": {
+      "says": "To show that the two graphs cl(X) and X are equal, fix an arbitrary triple t and show that t is in cl(X) exactly when t is in X."
+    },
+    "s2": {
+      "says": "Split the 'exactly when' into its two directions: from t in cl(X) to t in X, and from t in X to t in cl(X)."
+    },
+    "s3": {
+      "says": "Prove the first direction: assuming t is in cl(X), use the lemma that the closure under the empty regime contains only triples of X to conclude that t is in X."
+    },
+    "s4": {
+      "says": "Assume that t is in cl(X) under the empty regime; it remains to show that t is in X."
+    },
+    "s5": {
+      "says": "Apply the lemma that, under the empty regime, every element of the closure of X is a triple of X. Since t is in cl(X), this gives a triple t' in X that is the same element of the closure as t."
+    },
+    "s6": {
+      "says": "Two triples that are the same element of the closure are the same triple, so t = t'. Replacing t' by t in the fact that t' is in X gives that t is in X, which finishes this direction."
+    },
+    "s7": {
+      "says": "Prove the second direction: a triple of X is in cl(X) by the base clause of the closure."
+    },
+    "s8": {
+      "says": "Given that t is in X, the base clause in the definition of the closure says that t is in the closure of X, and since t is a triple rather than ⊥ this is exactly t in cl(X)."
+    }
+  },
+  "weak_points": {},
+  "unsure": {}
+}
