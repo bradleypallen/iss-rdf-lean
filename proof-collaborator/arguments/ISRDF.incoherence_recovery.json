@@ -3,8 +3,8 @@
   "module": "ISRDF.Semantics",
   "line": 678,
   "statement_fingerprint": "6a234bc0d49295f48610df852eb27b964187009da8b46be52421094194209390",
-  "proof_fingerprint": "f5287b15b9e47bb0cb7b97c6650560745d5e56215a178e0f98298e5e4e013ffc",
-  "explainability": "restatable_with_weak_points",
+  "proof_fingerprint": "335e1f587cd127a86db78c6fad98d432ef3898670482a4ed060d9a0aaeb0e512",
+  "explainability": "restatable",
   "statement": {
     "lean": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G ∅ V → ((R.base N).herbrand.Incoherent N G ↔ R.Inconsistent G)",
     "lean_in_notation": "∀ {Iri Lit Bn : Type} {V : Set Iri} {N : Set (ISRDF.Term Iri Lit Bn)}\n  (R : ISRDF.Regime Iri Lit Bn V) {G : ISRDF.Graph Iri Lit Bn},\n  ISRDF.Admissible N G ∅ V → ((R.base N).herbrand.Incoherent N G ↔ R.Inconsistent G)",
@@ -29,7 +29,7 @@
         "hpair",
         "hΓlex",
         "hi",
-        "this"
+        "hiσ"
       ],
       "possibly_used_implicitly_by": [],
       "nontriviality": "unchecked",
@@ -126,6 +126,20 @@
     },
     {
       "id": "c7",
+      "kind": "have",
+      "lean_names": [
+        "hiσ"
+      ],
+      "lean": "hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))",
+      "lean_in_notation": "hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))",
+      "step": "s15",
+      "line": 691,
+      "parent": "c6",
+      "reader": "σ(ν_sk(G)) is R-inconsistent.",
+      "because": "ν_sk(G) is R-inconsistent in this case, and R-inconsistency is preserved under any map on terms that fixes L ∪ V, which σ does."
+    },
+    {
+      "id": "c8",
       "kind": "case",
       "lean_names": [
         "mp.inr"
@@ -139,7 +153,7 @@
       "because": "No triple belongs to the empty set."
     },
     {
-      "id": "c8",
+      "id": "c9",
       "kind": "case",
       "lean_names": [
         "mpr"
@@ -153,7 +167,7 @@
       "because": "By the characterization of the frame of B_R it is enough that ⋃_{ν ∈ x} ν(G) is R-inconsistent, and this follows from the R-inconsistency of a single instance ν₀(G) with ν₀ in x, since R-inconsistency passes to larger sets."
     },
     {
-      "id": "c9",
+      "id": "c10",
       "kind": "have",
       "lean_names": [
         "hΓlex"
@@ -162,12 +176,12 @@
       "lean_in_notation": "hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "step": "s21",
       "line": 695,
-      "parent": "c8",
+      "parent": "c9",
       "reader": "⋃_{ν ∈ x} ν(G) ⊆ Lex(N).",
       "because": "Each ν in x is in IMap(N, G) and the names of G lie in N, so each ν(G) is contained in Lex(N)."
     },
     {
-      "id": "c10",
+      "id": "c11",
       "kind": "obtain",
       "lean_names": [
         "hν"
@@ -176,12 +190,12 @@
       "lean_in_notation": "hν : ν ∈ x",
       "step": "s24",
       "line": 698,
-      "parent": "c9",
+      "parent": "c10",
       "reader": "The triple t under consideration lies in ν(G) for some map ν in x.",
       "because": "This is what it means for t to belong to the union ⋃_{ν ∈ x} ν(G)."
     },
     {
-      "id": "c11",
+      "id": "c12",
       "kind": "obtain",
       "lean_names": [
         "hν₀"
@@ -190,7 +204,7 @@
       "lean_in_notation": "hν₀ : ν₀ ∈ x",
       "step": "s28",
       "line": 702,
-      "parent": "c8",
+      "parent": "c9",
       "reader": "There is a map ν₀ in x.",
       "because": "x is nonempty."
     }
@@ -426,11 +440,11 @@
     {
       "id": "s15",
       "line": 691,
-      "tactic": "have := R.inconsistent_map hσ hi",
-      "claim": "c6",
-      "introduces_claim": null,
+      "tactic": "have hiσ := R.inconsistent_map hσ hi",
+      "claim": "c7",
+      "introduces_claim": "c7",
       "before": "to show: R.Inconsistent G",
-      "after": "now known: this : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))",
+      "after": "now known: hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))",
       "uses": [
         "hi",
         "hσ"
@@ -439,30 +453,30 @@
         "ISRDF.Regime.inconsistent_map"
       ],
       "automation": false,
-      "says": "Because σ fixes L ∪ V, it preserves R-inconsistency; so from ν_sk(G) being R-inconsistent, σ(ν_sk(G)) is R-inconsistent."
+      "says": "Because σ fixes L ∪ V, it preserves R-inconsistency; so from ν_sk(G) being R-inconsistent, record that σ(ν_sk(G)) is R-inconsistent."
     },
     {
       "id": "s16",
       "line": 692,
-      "tactic": "rwa [hσG] at this",
+      "tactic": "rwa [hσG] at hiσ",
       "claim": "c6",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent G",
       "after": "this goal is finished",
       "uses": [
-        "hσG",
-        "this"
+        "hiσ",
+        "hσG"
       ],
       "cites": [],
       "automation": false,
-      "says": "Replace σ(ν_sk(G)) by G, using σ(ν_sk(G)) = G. The fact just obtained now says that G is R-inconsistent, which is what was to be shown."
+      "says": "Replace σ(ν_sk(G)) by G in the fact that σ(ν_sk(G)) is R-inconsistent, using σ(ν_sk(G)) = G from Skolemization. It now says that G is R-inconsistent, which is what was to be shown."
     },
     {
       "id": "s17",
       "line": 693,
       "tactic": "· exact ht",
-      "claim": "c7",
-      "introduces_claim": "c7",
+      "claim": "c8",
+      "introduces_claim": "c8",
       "before": "to show: False",
       "after": "this goal is finished",
       "uses": [
@@ -476,7 +490,7 @@
       "id": "s18",
       "line": 693,
       "tactic": "exact ht",
-      "claim": "c7",
+      "claim": "c8",
       "introduces_claim": null,
       "before": "to show: False",
       "after": "this goal is finished",
@@ -491,8 +505,8 @@
       "id": "s19",
       "line": 694,
       "tactic": "· intro hi x hx hne …",
-      "claim": "c8",
-      "introduces_claim": "c8",
+      "claim": "c9",
+      "introduces_claim": "c9",
       "before": "to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame",
       "after": "this goal is finished",
       "uses": [
@@ -513,7 +527,7 @@
       "id": "s20",
       "line": 694,
       "tactic": "intro hi x hx hne",
-      "claim": "c8",
+      "claim": "c9",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame",
       "after": "now known: hi : R.Inconsistent G; now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; left to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame",
@@ -526,8 +540,8 @@
       "id": "s21",
       "line": 695,
       "tactic": "have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …",
-      "claim": "c9",
-      "introduces_claim": "c9",
+      "claim": "c10",
+      "introduces_claim": "c10",
       "before": "to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame",
       "after": "now known: hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "uses": [
@@ -545,7 +559,7 @@
       "id": "s22",
       "line": 696,
       "tactic": "intro t ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N",
       "after": "now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ ν ∈ x, Graph.inst ν G; left to show: t ∈ Lex N",
@@ -558,7 +572,7 @@
       "id": "s23",
       "line": 697,
       "tactic": "simp only [Set.mem_iUnion, exists_prop] at ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "ht changes from: t ∈ ⋃ ν ∈ x, Graph.inst ν G to: ∃ i ∈ x, t ∈ Graph.inst i G",
@@ -573,8 +587,8 @@
       "id": "s24",
       "line": 698,
       "tactic": "obtain ⟨ν, hν, ht⟩ := ht",
-      "claim": "c10",
-      "introduces_claim": "c10",
+      "claim": "c11",
+      "introduces_claim": "c11",
       "before": "to show: t ∈ Lex N",
       "after": "now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht changes from: ∃ i ∈ x, t ∈ Graph.inst i G to: t ∈ Graph.inst ν G",
       "uses": [
@@ -588,7 +602,7 @@
       "id": "s25",
       "line": 699,
       "tactic": "exact Graph.inst_subset_lex hA.hG (hx hν) ht",
-      "claim": "c9",
+      "claim": "c10",
       "introduces_claim": null,
       "before": "to show: t ∈ Lex N",
       "after": "this goal is finished",
@@ -609,7 +623,7 @@
       "id": "s26",
       "line": 700,
       "tactic": "rw [R.mem_frame_iff hΓlex (Set.empty_subset _)]",
-      "claim": "c8",
+      "claim": "c9",
       "introduces_claim": null,
       "before": "to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame",
       "after": "left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
@@ -626,7 +640,7 @@
       "id": "s27",
       "line": 701,
       "tactic": "left",
-      "claim": "c8",
+      "claim": "c9",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))",
       "after": "left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)",
@@ -639,8 +653,8 @@
       "id": "s28",
       "line": 702,
       "tactic": "obtain ⟨ν₀, hν₀⟩ := hne",
-      "claim": "c11",
-      "introduces_claim": "c11",
+      "claim": "c12",
+      "introduces_claim": "c12",
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "now known: ν₀ : Bn → Term Iri Lit Bn; now known: hν₀ : ν₀ ∈ x",
       "uses": [
@@ -654,7 +668,7 @@
       "id": "s29",
       "line": 703,
       "tactic": "exact R.inconsistent_mono (Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀) (R.inconsistent_map (fixesLV_subst V ν₀) hi)",
-      "claim": "c8",
+      "claim": "c9",
       "introduces_claim": null,
       "before": "to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)",
       "after": "this goal is finished",
@@ -671,14 +685,7 @@
       "says": "ν₀, extended to terms, fixes L ∪ V, so it preserves R-inconsistency: as G is R-inconsistent, so is ν₀(G). Since ν₀ is in x, ν₀(G) ⊆ ⋃_{ν ∈ x} ν(G), and R-inconsistency passes to larger sets, so the union is R-inconsistent."
     }
   ],
-  "weak_points": [
-    {
-      "id": "C3-anonymous@s15",
-      "message": "an intermediate fact is introduced without a name; name it so the argument can refer to it",
-      "step": "s15",
-      "note": "The fact that σ(ν_sk(G)) is R-inconsistent is introduced without a name and is at once rewritten into the conclusion that G is R-inconsistent. Lean accepts this, but it is the one place in this direction where the regime's invariance under maps fixing L ∪ V does its work, and an unnamed fact cannot be pointed to when the argument is restated."
-    }
-  ],
+  "weak_points": [],
   "glossary": [
     {
       "lean": "N",

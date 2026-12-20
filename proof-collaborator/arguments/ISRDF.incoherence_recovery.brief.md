@@ -10,7 +10,7 @@ The file belongs in the same directory as this brief. Use exactly this shape:
 
 ```json
 {
-  "for_proof": "49a71171cba8640ddb81799609f86aa34e6217a4f56b1ecffbf160e705bb4af4",
+  "for_proof": "5cbc696cc78052bf28cda44343d3115b0e59250ce65d4f33b1e7c05af77c6f5b",
   "key_idea": "one or two sentences on why the result holds",
   "statement": "the result in the reader's notation",
   "hypotheses": {"<name>": {"reader": "…", "why_needed": "…"}},
@@ -74,8 +74,8 @@ theorem incoherence_recovery {G : Graph Iri Lit Bn} (hA : Admissible N G ∅ V) 
     have hΓlex : G.inst νsk ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk
     rcases (R.mem_frame_iff hΓlex (Set.empty_subset _)).1 hpair with hi | ⟨t, ht, -⟩
     · apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
+      have hiσ := R.inconsistent_map hσ hi
+      rwa [hσG] at hiσ
     · exact ht
   · intro hi x hx hne
     have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by
@@ -227,141 +227,142 @@ theorem incoherence_recovery {G : Graph Iri Lit Bn} (hA : Admissible N G ∅ V) 
 
 ## Hypotheses: write `reader` and `why_needed`
 
-- `hA` : `ISRDF.Admissible N G ∅ V`. named in s7, s11, s25. Facts derived from it: hνsk, hσ, hσG, hpair, hΓlex, hi, this. Non-triviality check: unchecked.
+- `hA` : `ISRDF.Admissible N G ∅ V`. named in s7, s11, s25. Facts derived from it: hνsk, hσ, hσG, hpair, hΓlex, hi, hiσ. Non-triviality check: unchecked. (already written; you may leave it out)
 
 ## Claims: write `reader` and `because`
 
-- `c1` (case, line 683): `(∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) → R.Inconsistent G`
-- `c2` (obtain, line 685, inside c1): `hνsk : νsk ∈ IMap N G; hσ : FixesLV V σ; hσG : Graph.mapT σ (Graph.inst νsk G) = G`
-- `c3` (have, line 686, inside c1): `hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ∅) ∈ (R.base N).frame`
-- `c4` (have, line 688, inside c1): `hΓlex : Graph.inst νsk G ⊆ Lex N`
-- `c5` (rcases, line 689, inside c1): `hi : R.Inconsistent (Graph.inst νsk G)`
-- `c6` (case, line 690, inside c1): `False`
-- `c7` (case, line 693, inside c1): `False`
-- `c8` (case, line 694): `R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame`
-- `c9` (have, line 695, inside c8): `hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N`
-- `c10` (obtain, line 698, inside c9): `hν : ν ∈ x`
-- `c11` (obtain, line 702, inside c8): `hν₀ : ν₀ ∈ x`
+- `c1` (case, line 683): `(∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) → R.Inconsistent G` (already written; you may leave it out)
+- `c2` (obtain, line 685, inside c1): `hνsk : νsk ∈ IMap N G; hσ : FixesLV V σ; hσG : Graph.mapT σ (Graph.inst νsk G) = G` (already written; you may leave it out)
+- `c3` (have, line 686, inside c1): `hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ∅) ∈ (R.base N).frame` (already written; you may leave it out)
+- `c4` (have, line 688, inside c1): `hΓlex : Graph.inst νsk G ⊆ Lex N` (already written; you may leave it out)
+- `c5` (rcases, line 689, inside c1): `hi : R.Inconsistent (Graph.inst νsk G)` (already written; you may leave it out)
+- `c6` (case, line 690, inside c1): `False` (already written; you may leave it out)
+- `c7` (have, line 691, inside c6): `hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))`
+- `c8` (case, line 693, inside c1): `False` (already written; you may leave it out)
+- `c9` (case, line 694): `R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame` (already written; you may leave it out)
+- `c10` (have, line 695, inside c9): `hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N` (already written; you may leave it out)
+- `c11` (obtain, line 698, inside c10): `hν : ν ∈ x` (already written; you may leave it out)
+- `c12` (obtain, line 702, inside c9): `hν₀ : ν₀ ∈ x` (already written; you may leave it out)
 
 ## Steps: write `says`, and `reason` where marked
 
-- `s1` (line 680, main line): `rw [Model.incoherent_iff]`
+- `s1` (line 680, main line): `rw [Model.incoherent_iff]` (already written; you may leave it out)
   - before: to show: (R.base N).herbrand.Incoherent N G ↔ R.Inconsistent G
   - after: left to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, (R.base N).herbrand.brG (Graph.inst ν G), ∅) ∈ (R.base N).herbrand.I) ↔ R.Inconsistent G
   - cites: ISRDF.Model.incoherent_iff
-- `s2` (line 681, main line): `simp only [Base.herbrand_brG]`
+- `s2` (line 681, main line): `simp only [Base.herbrand_brG]` (already written; you may leave it out)
   - before: to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, (R.base N).herbrand.brG (Graph.inst ν G), ∅) ∈ (R.base N).herbrand.I) ↔ R.Inconsistent G
   - after: left to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) ↔ R.Inconsistent G
   - cites: ISRDF.Base.herbrand_brG
-- `s3` (line 682, main line): `constructor`
+- `s3` (line 682, main line): `constructor` (already written; you may leave it out)
   - before: to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) ↔ R.Inconsistent G
   - after: splits into 2 goals: mp: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) → R.Inconsistent G; mpr: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
-- `s4` (line 683, in c1): `· intro h …`
+- `s4` (line 683, in c1): `· intro h …` (already written; you may leave it out)
   - before: to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) → R.Inconsistent G
   - after: this goal is finished
   - uses: hA
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex, ISRDF.Regime.inconsistent_map, ISRDF.Regime.mem_frame_iff, ISRDF.skolemization
-- `s5` (line 683, in c1): `intro h`
+- `s5` (line 683, in c1): `intro h` (already written; you may leave it out)
   - before: to show: (∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame) → R.Inconsistent G
   - after: now known: h : ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame; left to show: R.Inconsistent G
-- `s6` (line 684, in c1): `by_contra hcons`
+- `s6` (line 684, in c1): `by_contra hcons` (already written; you may leave it out)
   - before: to show: R.Inconsistent G
   - after: now known: hcons : ¬R.Inconsistent G; left to show: False
-- `s7` (line 685, in c2): `obtain ⟨νsk, σ, hνsk, hσ, hσG, -⟩ := skolemization hA`
+- `s7` (line 685, in c2): `obtain ⟨νsk, σ, hνsk, hσ, hσG, -⟩ := skolemization hA` (already written; you may leave it out)
   - before: to show: False
   - after: now known: νsk : Bn → Term Iri Lit Bn; now known: σ : Term Iri Lit Bn → Term Iri Lit Bn; now known: hνsk : νsk ∈ IMap N G; now known: hσ : FixesLV V σ; now known: hσG : Graph.mapT σ (Graph.inst νsk G) = G
   - uses: hA
   - cites: ISRDF.skolemization
-- `s8` (line 686, in c3): `have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _)`
+- `s8` (line 686, in c3): `have hpair := h {νsk} (by simpa using hνsk) (Set.singleton_nonempty _)` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hpair : (⋃ ν ∈ {νsk}, Graph.inst ν G, ∅) ∈ (R.base N).frame
   - uses: h, hνsk
-- `s9` (line 686, in c3): `simpa using hνsk` **closed by automation; give `reason` for the fact `{νsk} ⊆ IMap N G`**
+- `s9` (line 686, in c3): `simpa using hνsk` **closed by automation; give `reason` for the fact `{νsk} ⊆ IMap N G`** (already written; you may leave it out)
   - before: to show: {νsk} ⊆ IMap N G
   - after: this goal is finished
   - uses: hνsk
-- `s10` (line 687, in c1): `rw [Set.biUnion_singleton] at hpair`
+- `s10` (line 687, in c1): `rw [Set.biUnion_singleton] at hpair` (already written; you may leave it out)
   - before: to show: False
   - after: hpair changes from: (⋃ ν ∈ {νsk}, Graph.inst ν G, ∅) ∈ (R.base N).frame to: (Graph.inst νsk G, ∅) ∈ (R.base N).frame
   - uses: hpair
-- `s11` (line 688, in c4): `have hΓlex : G.inst νsk ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk`
+- `s11` (line 688, in c4): `have hΓlex : G.inst νsk ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hΓlex : Graph.inst νsk G ⊆ Lex N
   - uses: hA, hνsk
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s12` (line 689, in c5): `rcases (R.mem_frame_iff hΓlex (Set.empty_subset _)).1 hpair with hi | ⟨t, ht, -⟩`
+- `s12` (line 689, in c5): `rcases (R.mem_frame_iff hΓlex (Set.empty_subset _)).1 hpair with hi | ⟨t, ht, -⟩` (already written; you may leave it out)
   - before: to show: False
   - after: now known: hi : R.Inconsistent (Graph.inst νsk G); splits into 2 goals: mp.inl: False; mp.inr: False
   - uses: hpair, hΓlex
   - cites: ISRDF.Regime.mem_frame_iff
-- `s13` (line 690, in c6): `· apply hcons …`
+- `s13` (line 690, in c6): `· apply hcons …` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: hcons, hi, hσ, hσG
   - cites: ISRDF.Regime.inconsistent_map
-- `s14` (line 690, in c6): `apply hcons`
+- `s14` (line 690, in c6): `apply hcons` (already written; you may leave it out)
   - before: to show: False
   - after: left to show: R.Inconsistent G
   - uses: hcons
-- `s15` (line 691, in c6): `have := R.inconsistent_map hσ hi`
+- `s15` (line 691, in c7): `have hiσ := R.inconsistent_map hσ hi`
   - before: to show: R.Inconsistent G
-  - after: now known: this : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))
+  - after: now known: hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))
   - uses: hi, hσ
   - cites: ISRDF.Regime.inconsistent_map
-- `s16` (line 692, in c6): `rwa [hσG] at this`
+- `s16` (line 692, in c6): `rwa [hσG] at hiσ`
   - before: to show: R.Inconsistent G
   - after: this goal is finished
-  - uses: hσG, this
-- `s17` (line 693, in c7): `· exact ht`
+  - uses: hiσ, hσG
+- `s17` (line 693, in c8): `· exact ht` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: ht
-- `s18` (line 693, in c7): `exact ht`
+- `s18` (line 693, in c8): `exact ht` (already written; you may leave it out)
   - before: to show: False
   - after: this goal is finished
   - uses: ht
-- `s19` (line 694, in c8): `· intro hi x hx hne …`
+- `s19` (line 694, in c9): `· intro hi x hx hne …` (already written; you may leave it out)
   - before: to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
   - after: this goal is finished
   - uses: hA
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex, ISRDF.Regime.inconsistent_map, ISRDF.Regime.inconsistent_mono, ISRDF.Regime.mem_frame_iff, ISRDF.fixesLV_subst
-- `s20` (line 694, in c8): `intro hi x hx hne`
+- `s20` (line 694, in c9): `intro hi x hx hne` (already written; you may leave it out)
   - before: to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
   - after: now known: hi : R.Inconsistent G; now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; left to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
-- `s21` (line 695, in c9): `have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …`
+- `s21` (line 695, in c10): `have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by …` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
   - after: now known: hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N
   - uses: hA, hx
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s22` (line 696, in c9): `intro t ht`
+- `s22` (line 696, in c10): `intro t ht` (already written; you may leave it out)
   - before: to show: ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N
   - after: now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ ν ∈ x, Graph.inst ν G; left to show: t ∈ Lex N
-- `s23` (line 697, in c9): `simp only [Set.mem_iUnion, exists_prop] at ht`
+- `s23` (line 697, in c10): `simp only [Set.mem_iUnion, exists_prop] at ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: ht changes from: t ∈ ⋃ ν ∈ x, Graph.inst ν G to: ∃ i ∈ x, t ∈ Graph.inst i G
   - uses: ht
-- `s24` (line 698, in c10): `obtain ⟨ν, hν, ht⟩ := ht`
+- `s24` (line 698, in c11): `obtain ⟨ν, hν, ht⟩ := ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht changes from: ∃ i ∈ x, t ∈ Graph.inst i G to: t ∈ Graph.inst ν G
   - uses: ht
-- `s25` (line 699, in c9): `exact Graph.inst_subset_lex hA.hG (hx hν) ht`
+- `s25` (line 699, in c10): `exact Graph.inst_subset_lex hA.hG (hx hν) ht` (already written; you may leave it out)
   - before: to show: t ∈ Lex N
   - after: this goal is finished
   - uses: hA, ht, hx, hν
   - cites: ISRDF.Admissible.hG, ISRDF.Graph.inst_subset_lex
-- `s26` (line 700, in c8): `rw [R.mem_frame_iff hΓlex (Set.empty_subset _)]`
+- `s26` (line 700, in c9): `rw [R.mem_frame_iff hΓlex (Set.empty_subset _)]` (already written; you may leave it out)
   - before: to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame
   - after: left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - uses: hΓlex
   - cites: ISRDF.Regime.mem_frame_iff
-- `s27` (line 701, in c8): `left`
+- `s27` (line 701, in c9): `left` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G))
   - after: left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)
-- `s28` (line 702, in c11): `obtain ⟨ν₀, hν₀⟩ := hne`
+- `s28` (line 702, in c12): `obtain ⟨ν₀, hν₀⟩ := hne` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)
   - after: now known: ν₀ : Bn → Term Iri Lit Bn; now known: hν₀ : ν₀ ∈ x
   - uses: hne
-- `s29` (line 703, in c8): `exact R.inconsistent_mono (Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀) (R.inconsistent_map (fixesLV_subst V ν₀) hi)`
+- `s29` (line 703, in c9): `exact R.inconsistent_mono (Set.subset_biUnion_of_mem (u := fun ν => G.inst ν) hν₀) (R.inconsistent_map (fixesLV_subst V ν₀) hi)` (already written; you may leave it out)
   - before: to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G)
   - after: this goal is finished
   - uses: hi, hν₀
@@ -369,4 +370,4 @@ theorem incoherence_recovery {G : Graph Iri Lit Bn} (hA : Admissible N G ∅ V) 
 
 ## Weak points: write a note for the reader
 
-- `C3-anonymous@s15` (step s15): an intermediate fact is introduced without a name; name it so the argument can refer to it
+None.

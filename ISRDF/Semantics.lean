@@ -688,8 +688,8 @@ theorem incoherence_recovery {G : Graph Iri Lit Bn} (hA : Admissible N G ∅ V) 
     have hΓlex : G.inst νsk ⊆ Lex N := Graph.inst_subset_lex hA.hG hνsk
     rcases (R.mem_frame_iff hΓlex (Set.empty_subset _)).1 hpair with hi | ⟨t, ht, -⟩
     · apply hcons
-      have := R.inconsistent_map hσ hi
-      rwa [hσG] at this
+      have hiσ := R.inconsistent_map hσ hi
+      rwa [hσG] at hiσ
     · exact ht
   · intro hi x hx hne
     have hΓlex : (⋃ ν ∈ x, G.inst ν) ⊆ Lex N := by

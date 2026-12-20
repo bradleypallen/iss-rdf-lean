@@ -8,8 +8,6 @@
   ISRDF.Admissible N G ∅ V → ((R.base N).herbrand.Incoherent N G ↔ R.Inconsistent G)
 ```
 
-> Proof-contract status: **restatable_with_weak_points**. See the weak points below.
-
 ## 1. The key idea
 
 In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R, and with an empty succedent that can only mean the union of instances is R-inconsistent. R-inconsistency is preserved by any map on terms that fixes L ∪ V, so it passes from G to every instance ν(G), and it passes back from the Skolem instance ν_sk(G) to G along the map σ with σ(ν_sk(G)) = G.
@@ -34,19 +32,22 @@ In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonemp
   - **c6** (case `mp.inl`, line 690): The case in which ν_sk(G) is R-inconsistent: this is contradictory.
     - Because: Since σ fixes L ∪ V, σ(ν_sk(G)) is R-inconsistent, and σ(ν_sk(G)) = G, against the supposition that G is not R-inconsistent.
     - Lean: `False`
-  - **c7** (case `mp.inr`, line 693): The case in which some triple t lies in ∅ and in cl(ν_sk(G)): this is contradictory.
+    - **c7** (claim `hiσ`, line 691): σ(ν_sk(G)) is R-inconsistent.
+      - Because: ν_sk(G) is R-inconsistent in this case, and R-inconsistency is preserved under any map on terms that fixes L ∪ V, which σ does.
+      - Lean: `hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G))`
+  - **c8** (case `mp.inr`, line 693): The case in which some triple t lies in ∅ and in cl(ν_sk(G)): this is contradictory.
     - Because: No triple belongs to the empty set.
     - Lean: `False`
-- **c8** (case `mpr`, line 694): Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
+- **c9** (case `mpr`, line 694): Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
   - Because: By the characterization of the frame of B_R it is enough that ⋃_{ν ∈ x} ν(G) is R-inconsistent, and this follows from the R-inconsistency of a single instance ν₀(G) with ν₀ in x, since R-inconsistency passes to larger sets.
   - Lean: `R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame`
-  - **c9** (claim `hΓlex`, line 695): ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
+  - **c10** (claim `hΓlex`, line 695): ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
     - Because: Each ν in x is in IMap(N, G) and the names of G lie in N, so each ν(G) is contained in Lex(N).
     - Lean: `hΓlex : ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N`
-    - **c10** (claim `hν`, line 698): The triple t under consideration lies in ν(G) for some map ν in x.
+    - **c11** (claim `hν`, line 698): The triple t under consideration lies in ν(G) for some map ν in x.
       - Because: This is what it means for t to belong to the union ⋃_{ν ∈ x} ν(G).
       - Lean: `hν : ν ∈ x`
-  - **c11** (claim `hν₀`, line 702): There is a map ν₀ in x.
+  - **c12** (claim `hν₀`, line 702): There is a map ν₀ in x.
     - Because: x is nonempty.
     - Lean: `hν₀ : ν₀ ∈ x`
 
@@ -106,24 +107,34 @@ In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonemp
 | --- | --- | --- | --- | --- |
 | s13 | 690 | Treat the case in which ν_sk(G) is R-inconsistent: transport the inconsistency along σ to G, contradicting the supposition. | to show: False | this goal is finished |
 | s14 | 690 | Since G was supposed not to be R-inconsistent, the contradiction is reached once G is shown to be R-inconsistent; so that is now the thing to show. | to show: False | left to show: R.Inconsistent G |
-| s15 | 691 | Because σ fixes L ∪ V, it preserves R-inconsistency; so from ν_sk(G) being R-inconsistent, σ(ν_sk(G)) is R-inconsistent. | to show: R.Inconsistent G | now known: this : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G)) |
-| s16 | 692 | Replace σ(ν_sk(G)) by G, using σ(ν_sk(G)) = G. The fact just obtained now says that G is R-inconsistent, which is what was to be shown. | to show: R.Inconsistent G | this goal is finished |
 
-### Inside c7: The case in which some triple t lies in ∅ and in cl(ν_sk(G)): this is contradictory.
+### Inside c7: σ(ν_sk(G)) is R-inconsistent.
+
+| Step | Line | What it does | Before | After |
+| --- | --- | --- | --- | --- |
+| s15 | 691 | Because σ fixes L ∪ V, it preserves R-inconsistency; so from ν_sk(G) being R-inconsistent, record that σ(ν_sk(G)) is R-inconsistent. | to show: R.Inconsistent G | now known: hiσ : R.Inconsistent (Graph.mapT σ (Graph.inst νsk G)) |
+
+### Inside c6: The case in which ν_sk(G) is R-inconsistent: this is contradictory.
+
+| Step | Line | What it does | Before | After |
+| --- | --- | --- | --- | --- |
+| s16 | 692 | Replace σ(ν_sk(G)) by G in the fact that σ(ν_sk(G)) is R-inconsistent, using σ(ν_sk(G)) = G from Skolemization. It now says that G is R-inconsistent, which is what was to be shown. | to show: R.Inconsistent G | this goal is finished |
+
+### Inside c8: The case in which some triple t lies in ∅ and in cl(ν_sk(G)): this is contradictory.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s17 | 693 | Treat the case in which some triple t lies in ∅ and in cl(ν_sk(G)): this cannot happen. | to show: False | this goal is finished |
 | s18 | 693 | The triple t is supposed to belong to the empty set, and that is already the contradiction. | to show: False | this goal is finished |
 
-### Inside c8: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
+### Inside c9: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s19 | 694 | Prove the second direction: from G being R-inconsistent, derive the condition on the frame of B_R for every nonempty set of maps in IMap(N, G). | to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame | this goal is finished |
 | s20 | 694 | Assume G is R-inconsistent, and take any set x of maps with x ⊆ IMap(N, G) and x nonempty. It remains to show that ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R. | to show: R.Inconsistent G → ∀ x ⊆ IMap N G, x.Nonempty → (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame | now known: hi : R.Inconsistent G; now known: x : Set (Bn → Term Iri Lit Bn); now known: hx : x ⊆ IMap N G; now known: hne : x.Nonempty; left to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame |
 
-### Inside c9: ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
+### Inside c10: ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
@@ -131,32 +142,32 @@ In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonemp
 | s22 | 696 | Take a triple t in ⋃_{ν ∈ x} ν(G); it must be shown that t is in Lex(N). | to show: ⋃ ν ∈ x, Graph.inst ν G ⊆ Lex N | now known: t : Triple (Term Iri Lit Bn); now known: ht : t ∈ ⋃ ν ∈ x, Graph.inst ν G; left to show: t ∈ Lex N |
 | s23 | 697 | Spell out membership in the union: there is some map in x under which t belongs to the instance of G. | to show: t ∈ Lex N | ht changes from: t ∈ ⋃ ν ∈ x, Graph.inst ν G to: ∃ i ∈ x, t ∈ Graph.inst i G |
 
-### Inside c10: The triple t under consideration lies in ν(G) for some map ν in x.
+### Inside c11: The triple t under consideration lies in ν(G) for some map ν in x.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s24 | 698 | Fix such a map: a ν in x with t in ν(G). | to show: t ∈ Lex N | now known: ν : Bn → Term Iri Lit Bn; now known: hν : ν ∈ x; ht changes from: ∃ i ∈ x, t ∈ Graph.inst i G to: t ∈ Graph.inst ν G |
 
-### Inside c9: ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
+### Inside c10: ⋃_{ν ∈ x} ν(G) ⊆ Lex(N).
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s25 | 699 | Since ν is in x and x ⊆ IMap(N, G), ν is in IMap(N, G); as the names of G lie in N by admissibility, ν(G) ⊆ Lex(N), and so t is in Lex(N). | to show: t ∈ Lex N | this goal is finished |
 
-### Inside c8: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
+### Inside c9: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s26 | 700 | Apply the characterization of the frame of B_R, legitimate because ⋃_{ν ∈ x} ν(G) and ∅ both lie in Lex(N). It now suffices to show that ⋃_{ν ∈ x} ν(G) is R-inconsistent or that some triple lies in both ∅ and cl(⋃_{ν ∈ x} ν(G)). | to show: (⋃ ν ∈ x, Graph.inst ν G, ∅) ∈ (R.base N).frame | left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G)) |
 | s27 | 701 | Choose the first alternative: show that ⋃_{ν ∈ x} ν(G) is R-inconsistent. | to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) ∨ Set.Nonempty (∅ ∩ R.clPos (⋃ ν ∈ x, Graph.inst ν G)) | left to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) |
 
-### Inside c11: There is a map ν₀ in x.
+### Inside c12: There is a map ν₀ in x.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
 | s28 | 702 | Since x is nonempty, pick a map ν₀ in x. | to show: R.Inconsistent (⋃ ν ∈ x, Graph.inst ν G) | now known: ν₀ : Bn → Term Iri Lit Bn; now known: hν₀ : ν₀ ∈ x |
 
-### Inside c8: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
+### Inside c9: Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.
 
 | Step | Line | What it does | Before | After |
 | --- | --- | --- | --- | --- |
@@ -167,12 +178,6 @@ In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonemp
 | Hypothesis | In words | Enters at | Why it is needed | Checked by Lean |
 | --- | --- | --- | --- | --- |
 | `hA` : ISRDF.Admissible N G ∅ V | N is admissible for G, the empty graph and V. | s7, s11, s25 | It supplies the Skolemizing map ν_sk and the map σ that undoes it, used to go from incoherence to R-inconsistency. Its clause that the names of G lie in N places every instance of G under a map in IMap(N, G) inside Lex(N), which is what allows the characterization of the frame of B_R to be applied in both directions. | unchecked |
-
-## Weak points
-
-Places where the proof is accepted by Lean but is not shaped like an argument.
-
-- **C3-anonymous@s15** — an intermediate fact is introduced without a name; name it so the argument can refer to it. The fact that σ(ν_sk(G)) is R-inconsistent is introduced without a name and is at once rewritten into the conclusion that G is R-inconsistent. Lean accepts this, but it is the one place in this direction where the regime's invariance under maps fixing L ∪ V does its work, and an unnamed fact cannot be pointed to when the argument is restated.
 
 ## Notation
 
