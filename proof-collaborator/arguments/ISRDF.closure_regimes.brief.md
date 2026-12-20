@@ -10,7 +10,7 @@ The file belongs in the same directory as this brief. Use exactly this shape:
 
 ```json
 {
-  "for_proof": "13357ba8caf0de0dc3ae2df2b3bc3b338638167596ad1ca4acaeebdae4353719",
+  "for_proof": "0bfc52c9081fce823a5abc21123e64d2df581597b53453c409ac36f9c12dfc8e",
   "key_idea": "one or two sentences on why the result holds",
   "statement": "the result in the reader's notation",
   "hypotheses": {"<name>": {"reader": "…", "why_needed": "…"}},
@@ -50,6 +50,11 @@ No specification is on record. Write for a mathematically literate reader who do
 - `R.Entails G H` is written G R-entails H: entailment of H by G under the regime R
 - `SimpleEntails X H` is written X simply entails H: some μ has μ(H) ⊆ X, with μ ranging over all terms
 - `Admissible N G H V` is written N is admissible for G, H and V: Definition 12
+- `Graph.mapT ρ X` is written ρ(X): the image of X under a map ρ on terms
+- `FixesLV V ρ` is written ρ fixes L ∪ V: ρ(l) = l for literals, ρ(v) = v for v ∈ V
+- `Graph.terms` is written terms(X): the terms occurring in X
+- `νsk` is written ν_sk: the Skolemizing instance mapping of Lemma 5, sending the blank nodes of G to fresh IRIs in N
+- `Term.subst ν` is written ν, extended to terms: ν applied to blank nodes, leaving IRIs and literals alone (Definition 2)
 
 ## The Lean
 
@@ -181,7 +186,7 @@ theorem closure_regimes {G H : Graph Iri Lit Bn} (hA : Admissible N G H V) :
 
 ## Hypotheses: write `reader` and `why_needed`
 
-- `hA` : `ISRDF.Admissible N G H V`. the proof is a single term, so its use is not traced step by step; read it off the Lean. Facts derived from it: none. Non-triviality check: unchecked.
+- `hA` : `ISRDF.Admissible N G H V`. the proof is a single term, so its use is not traced step by step; read it off the Lean. Facts derived from it: none. Non-triviality check: unchecked. (already written; you may leave it out)
 
 ## Claims: write `reader` and `because`
 

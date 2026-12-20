@@ -10,7 +10,7 @@ The file belongs in the same directory as this brief. Use exactly this shape:
 
 ```json
 {
-  "for_proof": "d68e7163c26aef0e381bfe8f3e55c16233fda7a7ff717366bf48780f5a3f753f",
+  "for_proof": "e3383532006f08c99178ff5d308a935865032ab74718a074b269e890f05c5d53",
   "key_idea": "one or two sentences on why the result holds",
   "statement": "the result in the reader's notation",
   "hypotheses": {"<name>": {"reader": "…", "why_needed": "…"}},
@@ -43,6 +43,18 @@ No specification is on record. Write for a mathematically literate reader who do
 - `M.I` is written the good implications of M: the pairs ⟨Γ, Δ⟩ that M counts as good implications
 - `M.GEnt N G H` is written ⟦G⟧ |~ ⟦H⟧ in M: implication between the contents of G and H in the model M
 - `M.Fit B` is written M is fit for B: every implication of the base B holds in M (Definition 13)
+- `Regime Iri Lit Bn V` is written a regime R over V: an entailment regime over the vocabulary V of IRIs (Definition 4)
+- `R.base N` is written B_R: the base specified by the regime R (Definition 13)
+- `R.clPos X` is written cl(X): the ⊥-free closure cl_R(X) \ {⊥}
+- `R.Inconsistent X` is written X is R-inconsistent: ⊥ ∈ cl_R(X)
+- `R.Entails G H` is written G R-entails H: entailment of H by G under the regime R
+- `SimpleEntails X H` is written X simply entails H: some μ has μ(H) ⊆ X, with μ ranging over all terms
+- `Admissible N G H V` is written N is admissible for G, H and V: Definition 12
+- `Graph.mapT ρ X` is written ρ(X): the image of X under a map ρ on terms
+- `FixesLV V ρ` is written ρ fixes L ∪ V: ρ(l) = l for literals, ρ(v) = v for v ∈ V
+- `Graph.terms` is written terms(X): the terms occurring in X
+- `νsk` is written ν_sk: the Skolemizing instance mapping of Lemma 5, sending the blank nodes of G to fresh IRIs in N
+- `Term.subst ν` is written ν, extended to terms: ν applied to blank nodes, leaving IRIs and literals alone (Definition 2)
 
 ## The Lean
 
@@ -111,7 +123,15 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
 
 ## Definitions the statement rests on
 
-- `ISRDF.Term`: Definition 1: the elements of `I ∪ B ∪ L`.
+- `ISRDF.Term`:
+
+  ```lean
+  /-- Definition 1: the elements of `I ∪ B ∪ L`. -/
+  inductive Term
+    | iri   (x : Iri)
+    | lit   (x : Lit)
+    | bnode (b : Bn)
+  ```
 - `ISRDF.Triple`: A triple over an arbitrary carrier; over `Term` it is a (generalized) RDF triple, over a set of objects it is a bearer `T⟨s,p,o⟩` (Definition 9).
 - `ISRDF.Triple.s`: (no doc string)
 - `ISRDF.Triple.p`: (no doc string)
@@ -120,11 +140,21 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
 - `ISRDF.Term.subst`: Extension of an instance mapping `μ : B → I ∪ B ∪ L` to terms (Definition 2).
 - `ISRDF.Triple.map`: (no doc string)
 - `ISRDF.Triple.terms`: The set of terms occurring in a triple.
-- `ISRDF.Graph`: An RDF graph (Definition 2), without the finiteness requirement.
+- `ISRDF.Graph`:
+
+  ```lean
+  /-- An RDF graph (Definition 2), without the finiteness requirement. -/
+  abbrev Graph (Iri Lit Bn : Type) := Set (Triple (Term Iri Lit Bn))
+  ```
 - `ISRDF.Graph.mapT`: Pointwise application of a map on terms to a graph.
 - `ISRDF.Graph.inst`: `μ(G)`, the instance of `G` under `μ` (Definition 2).
 - `ISRDF.Graph.bnodes`: The blank nodes occurring in a graph.
-- `ISRDF.Graph.names`: The names occurring in a graph.
+- `ISRDF.Graph.names`:
+
+  ```lean
+  /-- The names occurring in a graph. -/
+  def names : Set (Term Iri Lit Bn) := {x | x.IsName ∧ ∃ t ∈ G, x ∈ t.terms}
+  ```
 - `ISRDF.ISpace`: Definition 5: the implication space `S = P(B) × P(B)` over a set of bearers.
 - `ISRDF.ISpace.add`: `⟨Γ ∪ x, Δ ∪ y⟩`.
 - `ISRDF.RSR`: Definition 6: range of subjunctive robustness of a set of candidate implications.
@@ -147,13 +177,38 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
 - `ISRDF.Model.groundNeg`: Definition 10: the generating pairs of `⟦G⟧⁻` for ground `G`.
 - `ISRDF.Model.pos`: Definition 11: `⟦H⟧⁺ = ∇{⟦μ(H)⟧⁺ | μ}`, on generating sets.
 - `ISRDF.Model.neg`: Definition 11: `⟦H⟧⁻ = ⊔{⟦μ(H)⟧⁻ | μ}`, on generating sets.
-- `ISRDF.Model.GEnt`: `⟦G⟧ |∼ ⟦H⟧` in `M`, for graphs.
-- `ISRDF.Base`: Definition 13: a base over `N`, with Containment on the lexicon.
+- `ISRDF.Model.GEnt`:
+
+  ```lean
+  /-- `⟦G⟧ |∼ ⟦H⟧` in `M`, for graphs. -/
+  def GEnt (N : Set (Term Iri Lit Bn)) (G H : Graph Iri Lit Bn) : Prop :=
+    CEnt M.I (M.pos N G) (M.neg N H)
+  ```
+- `ISRDF.Base`:
+
+  ```lean
+  /-- Definition 13: a base over `N`, with Containment on the lexicon. -/
+  structure Base (N : Set (Term Iri Lit Bn)) where
+    rel : Graph Iri Lit Bn → Graph Iri Lit Bn → Prop
+    containment : ∀ Γ Δ, Γ ⊆ Lex N → Δ ⊆ Lex N → (Γ ∩ Δ).Nonempty → rel Γ Δ
+  ```
 - `ISRDF.Base.rel`: (no doc string)
 - `ISRDF.Model.Fit`: Definition 13: `M` is fit for `B` iff every base implication holds in `M`.
 - `ISRDF.Base.frame`: Definition 14: the frame induced by a base (bearers are the ground triples themselves, since the Herbrand bearer map is the identity).
-- `ISRDF.Base.herbrand`: Definition 15: the Herbrand model of a base.
-- `ISRDF.FitEnt`: Implication in the set of models fit for `B` (Definition 7, last clause).
+- `ISRDF.Base.herbrand`:
+
+  ```lean
+  /-- Definition 15: the Herbrand model of a base. -/
+  abbrev Base.herbrand (B : Base N) : Model Iri Lit Bn :=
+    ⟨Term Iri Lit Bn, B.frame, fun x => x⟩
+  ```
+- `ISRDF.FitEnt`:
+
+  ```lean
+  /-- Implication in the set of models fit for `B` (Definition 7, last clause). -/
+  def FitEnt (B : Base N) (G H : Graph Iri Lit Bn) : Prop :=
+    ∀ M : Model Iri Lit Bn, M.Fit B → M.GEnt N G H
+  ```
 
 ## Project lemmas the proof cites
 
@@ -180,7 +235,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
 - `c7` (have, line 438, inside c2): `hΔ : Δ ⊆ Lex N` (already written; you may leave it out)
 - `c8` (obtain, line 441, inside c7): `hμ : μ ∈ IMap N H` (already written; you may leave it out)
 - `c9` (have, line 444, inside c2): `hpair : (Γ, Δ) ∈ B.frame` (already written; you may leave it out)
-- `c10` (have, line 445, inside c9): `hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I`
+- `c10` (have, line 445, inside c9): `hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I` (already written; you may leave it out)
 - `c11` (obtain, line 449, inside c10): `hb : b ∈ S μ` (already written; you may leave it out)
 - `c12` (obtain, line 450, inside c10): `ht : t ∈ Graph.inst μ H` (already written; you may leave it out)
 - `c13` (have, line 455, inside c9): `hΔeq : ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H = Δ` (already written; you may leave it out)
@@ -281,7 +336,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
   - after: now known: hpair : (Γ, Δ) ∈ B.frame
   - uses: hHerb, hS, hne, hx, hΔdef
   - cites: ISRDF.Base.herbrand_brG, ISRDF.Model.gEnt_iff
-- `s22` (line 445, in c10): `have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …`
+- `s22` (line 445, in c10): `have hgood := (B.herbrand.gEnt_iff).1 hHerb x hx hne (fun μ => Δ ∩ H.inst μ) (by …` (already written; you may leave it out)
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: now known: hgood : (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I
   - uses: hHerb, hS, hne, hx, hΔdef
@@ -316,7 +371,7 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, {t | t ∈ Graph.inst μ H ∧ M.br t ∈ S μ}
   - after: this goal is finished
   - uses: hb, ht, hμ
-- `s31` (line 454, in c9): `simp only [Base.herbrand_brG] at hgood`
+- `s31` (line 454, in c9): `simp only [Base.herbrand_brG] at hgood` (already written; you may leave it out)
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: hgood changes from: (⋃ ν ∈ x, B.herbrand.brG (Graph.inst ν G), ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.herbrand.I to: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame
   - uses: hgood
@@ -369,11 +424,11 @@ theorem recovery (B : Base N) {G H : Graph Iri Lit Bn} (hG : G.names ⊆ N) (hH 
   - before: to show: t ∈ ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H
   - after: this goal is finished
   - uses: ht, htμ, hμ
-- `s45` (line 466, in c9): `rw [hΔeq] at hgood`
+- `s45` (line 466, in c9): `rw [hΔeq] at hgood` (already written; you may leave it out)
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: hgood changes from: (⋃ ν ∈ x, Graph.inst ν G, ⋃ μ ∈ IMap N H, Δ ∩ Graph.inst μ H) ∈ B.frame to: (⋃ ν ∈ x, Graph.inst ν G, Δ) ∈ B.frame
   - uses: hgood, hΔeq
-- `s46` (line 467, in c9): `exact hgood`
+- `s46` (line 467, in c9): `exact hgood` (already written; you may leave it out)
   - before: to show: (Γ, Δ) ∈ B.frame
   - after: this goal is finished
   - uses: hgood

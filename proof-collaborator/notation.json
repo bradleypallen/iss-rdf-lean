@@ -100,6 +100,31 @@
       "lean": "Admissible N G H V",
       "reader": "N is admissible for G, H and V",
       "meaning": "Definition 12"
+    },
+    {
+      "lean": "Graph.mapT ρ X",
+      "reader": "ρ(X)",
+      "meaning": "the image of X under a map ρ on terms"
+    },
+    {
+      "lean": "FixesLV V ρ",
+      "reader": "ρ fixes L ∪ V",
+      "meaning": "ρ(l) = l for literals, ρ(v) = v for v ∈ V"
+    },
+    {
+      "lean": "Graph.terms",
+      "reader": "terms(X)",
+      "meaning": "the terms occurring in X"
+    },
+    {
+      "lean": "νsk",
+      "reader": "ν_sk",
+      "meaning": "the Skolemizing instance mapping of Lemma 5, sending the blank nodes of G to fresh IRIs in N"
+    },
+    {
+      "lean": "Term.subst ν",
+      "reader": "ν, extended to terms",
+      "meaning": "ν applied to blank nodes, leaving IRIs and literals alone (Definition 2)"
     }
   ],
   "rewrites": []

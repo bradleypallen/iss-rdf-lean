@@ -1,0 +1,341 @@
+{
+  "for_proof": "01921d706fc53a5b6a371793104f805a9db50de61c9a1958f2ae35f594981b49",
+  "key_idea": "In the Herbrand model of B_R a pair ⟨Γ, Δ⟩ over Lex(N) is a good implication exactly when Γ is R-inconsistent or Δ meets cl(Γ), so the question is whether every selection of a nonempty part from each instance of H must hit the closure of the chosen instances of G. A witness μ₀ with μ₀(H) ⊆ cl(G) forces this, because composing it with any instance ν₀ of G gives a coordinate ν₀∘μ₀ whose whole instance lies in the closure; and with no witness, the Skolem instance Γ = ν_sk(G) together with the selection 'the part of each μ(H) outside cl(Γ)' is a pair that cannot be good, because the map σ undoing the Skolemization carries closure facts about Γ back to G.",
+  "statement": "Let R be a regime over V and let N be admissible for G, H and V. Then ⟦G⟧ |~ ⟦H⟧ in H_{B_R}, the Herbrand model of the base B_R, if and only if G R-entails H.",
+  "hypotheses": {
+    "hA": {
+      "reader": "N is admissible for G, H and V: N consists of names, contains the names of G, the names of H and the IRIs of V, and has fresh IRIs available to Skolemize the blank nodes of G.",
+      "why_needed": "It supplies the Skolemizing instance ν_sk and the map σ that undoes it (s9), it places every instance of G and of H by a map into N inside Lex(N) so that the description of the frame of B_R applies (s29, s34, s48, s53), and it is what Lemma 4 needs to put the composite ν₀∘μ₀ in IMap(N, H) (s63)."
+    }
+  },
+  "claims": {
+    "c1": {
+      "reader": "The 'only if' direction: suppose that for every nonempty set x of maps in IMap(N, G), and every selection S of a nonempty part S(μ) ⊆ μ(H) for each μ in IMap(N, H), the pair ⟨⋃_{ν∈x} ν(G), ⋃_{μ∈IMap(N,H)} S(μ)⟩ is in the frame of B_R. Then G R-entails H.",
+      "because": "If G did not R-entail H, the Skolem instance Γ = ν_sk(G) and the selection S(μ) = μ(H) \\ cl(Γ) would give a pair that the supposition puts in the frame, while the description of the frame of B_R says it cannot be there."
+    },
+    "c2": {
+      "reader": "G is not R-inconsistent, and there is no map μ on blank nodes with μ(H) ⊆ cl(G).",
+      "because": "This is what denying 'G R-entails H' comes to, since G R-entails H means that G is R-inconsistent or cl(G) simply entails H."
+    },
+    "c3": {
+      "reader": "There are a map ν_sk in IMap(N, G) and a map σ on terms such that σ fixes L ∪ V, σ(ν_sk(G)) = G, and σ(x) = x for every term x occurring in a triple of H.",
+      "because": "This is Lemma 5 (Skolemization) applied to the admissibility of N for G, H and V."
+    },
+    "c4": {
+      "reader": "Γ denotes the Skolem instance ν_sk(G).",
+      "because": "It is a definition, introduced so that the instance can be referred to by one letter."
+    },
+    "c5": {
+      "reader": "Γ is not R-inconsistent.",
+      "because": "A map fixing L ∪ V sends R-inconsistent sets to R-inconsistent sets, so if Γ were R-inconsistent then σ(Γ) = G would be too, and G is not."
+    },
+    "c6": {
+      "reader": "For every μ in IMap(N, H), the set μ(H) \\ cl(Γ) is nonempty.",
+      "because": "Otherwise μ(H) ⊆ cl(Γ), and applying σ would give (σ∘μ)(H) ⊆ cl(G), a witness of the kind that c2 says does not exist."
+    },
+    "c7": {
+      "reader": "The pair ⟨⋃_{ν∈{ν_sk}} ν(G), ⋃_{μ∈IMap(N,H)} (μ(H) \\ cl(Γ))⟩ is in the frame of B_R.",
+      "because": "It is the supposition of this direction applied to x = {ν_sk} and S(μ) = μ(H) \\ cl(Γ), which is allowed because ν_sk is in IMap(N, G) and each μ(H) \\ cl(Γ) is a nonempty part of μ(H)."
+    },
+    "c8": {
+      "reader": "Γ ⊆ Lex(N).",
+      "because": "The names of G lie in N by admissibility and ν_sk sends the blank nodes of G into N, so every term of ν_sk(G) is in N."
+    },
+    "c9": {
+      "reader": "⋃_{μ∈IMap(N,H)} (μ(H) \\ cl(Γ)) ⊆ Lex(N).",
+      "because": "Each triple of the union lies in μ(H) for some μ in IMap(N, H), and μ(H) ⊆ Lex(N) because the names of H lie in N."
+    },
+    "c10": {
+      "reader": "The triple t under consideration lies in μ(H) for some μ in IMap(N, H).",
+      "because": "This is what membership of t in the union says, once the extra information that t is outside cl(Γ) is set aside."
+    },
+    "c11": {
+      "reader": "Either Γ is R-inconsistent, or some triple t lies both in ⋃_{μ∈IMap(N,H)} (μ(H) \\ cl(Γ)) and in cl(Γ); the first alternative is the fact named here.",
+      "because": "Γ and the union are both inside Lex(N), so the description of the frame of B_R applies to the pair of c7 and yields these two alternatives."
+    },
+    "c12": {
+      "reader": "First case, in which Γ is R-inconsistent: this is a contradiction.",
+      "because": "c5 says Γ is not R-inconsistent."
+    },
+    "c13": {
+      "reader": "Second case, in which some t lies in the union of the sets μ(H) \\ cl(Γ) and also in cl(Γ): this is a contradiction.",
+      "because": "Every member of that union was chosen outside cl(Γ)."
+    },
+    "c14": {
+      "reader": "The triple t is not in cl(Γ).",
+      "because": "t belongs to μ(H) \\ cl(Γ) for some μ in IMap(N, H)."
+    },
+    "c15": {
+      "reader": "The 'if' direction: suppose G R-entails H. Then for every nonempty set x of maps in IMap(N, G), and every selection S of a nonempty part S(μ) ⊆ μ(H) for each μ in IMap(N, H), the pair ⟨⋃_{ν∈x} ν(G), ⋃_{μ∈IMap(N,H)} S(μ)⟩ is in the frame of B_R.",
+      "because": "Fixing one ν₀ in x, an R-inconsistency of G passes to ν₀(G) and so to the union, while a witness μ₀ gives the coordinate ν₀∘μ₀, whose selected part lies in the closure of the union."
+    },
+    "c16": {
+      "reader": "⋃_{ν∈x} ν(G) ⊆ Lex(N).",
+      "because": "Each triple of the union lies in ν(G) for some ν in x ⊆ IMap(N, G), and ν(G) ⊆ Lex(N) because the names of G lie in N."
+    },
+    "c17": {
+      "reader": "The triple t under consideration lies in ν(G) for some ν in x.",
+      "because": "This is what membership of t in the union ⋃_{ν∈x} ν(G) says."
+    },
+    "c18": {
+      "reader": "⋃_{μ∈IMap(N,H)} S(μ) ⊆ Lex(N).",
+      "because": "Each triple of the union lies in S(μ) ⊆ μ(H) for some μ in IMap(N, H), and μ(H) ⊆ Lex(N) because the names of H lie in N."
+    },
+    "c19": {
+      "reader": "The triple t under consideration lies in S(μ) for some μ in IMap(N, H).",
+      "because": "This is what membership of t in the union ⋃_{μ∈IMap(N,H)} S(μ) says."
+    },
+    "c20": {
+      "reader": "There is a map ν₀ in x.",
+      "because": "x is nonempty."
+    },
+    "c21": {
+      "reader": "ν₀(G) ⊆ ⋃_{ν∈x} ν(G).",
+      "because": "ν₀ is one of the members of x over which the union is taken."
+    },
+    "c22": {
+      "reader": "Either G is R-inconsistent, or there is a map μ₀ with μ₀(H) ⊆ cl(G); the first alternative is the fact named here.",
+      "because": "These are the two ways in which G can R-entail H, by the definition of R-entailment."
+    },
+    "c23": {
+      "reader": "First case, in which G is R-inconsistent: ⋃_{ν∈x} ν(G) is R-inconsistent or ⋃_{μ} S(μ) meets cl(⋃_{ν∈x} ν(G)).",
+      "because": "The first alternative holds: ν₀, extended to terms, fixes L ∪ V, so ν₀(G) is R-inconsistent, and ν₀(G) is contained in the union."
+    },
+    "c24": {
+      "reader": "Second case, in which μ₀(H) ⊆ cl(G) for some μ₀: ⋃_{ν∈x} ν(G) is R-inconsistent or ⋃_{μ} S(μ) meets cl(⋃_{ν∈x} ν(G)).",
+      "because": "The second alternative holds: any triple b selected in S(ν₀∘μ₀) lies in ν₀(μ₀(H)), which is inside cl(⋃_{ν∈x} ν(G))."
+    },
+    "c25": {
+      "reader": "The composite ν₀∘μ₀, sending a blank node b to ν₀ (extended to terms) applied to μ₀(b), is in IMap(N, H).",
+      "because": "This is Lemma 4 (Witness coordinate), applied to μ₀(H) ⊆ cl(G) and ν₀ in IMap(N, G), under admissibility."
+    },
+    "c26": {
+      "reader": "There is a triple b in S(ν₀∘μ₀).",
+      "because": "S(μ) is nonempty for every μ in IMap(N, H), and ν₀∘μ₀ is such a μ by c25."
+    },
+    "c27": {
+      "reader": "b is in (ν₀∘μ₀)(H).",
+      "because": "S(ν₀∘μ₀) ⊆ (ν₀∘μ₀)(H) by the condition on the selection S, and b is in S(ν₀∘μ₀)."
+    },
+    "c28": {
+      "reader": "ν₀(μ₀(H)) ⊆ cl(⋃_{ν∈x} ν(G)).",
+      "because": "μ₀(H) ⊆ cl(G) gives ν₀(μ₀(H)) ⊆ ν₀(cl(G)); this is inside cl(ν₀(G)) because ν₀ fixes L ∪ V; and cl(ν₀(G)) ⊆ cl(⋃_{ν∈x} ν(G)) because closure is monotone and ν₀(G) is part of the union."
+    }
+  },
+  "steps": {
+    "s1": {
+      "says": "Replace '⟦G⟧ |~ ⟦H⟧ in the Herbrand model' by what it unfolds to: for every nonempty set x of maps in IMap(N, G), and every selection S of a nonempty set S(μ) ⊆ B(μ(H)) for each μ in IMap(N, H), the pair ⟨⋃_{ν∈x} B(ν(G)), ⋃_{μ∈IMap(N,H)} S(μ)⟩ is a good implication of the model."
+    },
+    "s2": {
+      "says": "Use that in the Herbrand model B(Γ) = Γ: the bearers of an instance are its triples themselves, and the good implications of the model are the frame of B_R. The condition now speaks of pairs ⟨⋃_{ν∈x} ν(G), ⋃_{μ} S(μ)⟩ in the frame of B_R."
+    },
+    "s3": {
+      "says": "Split the 'if and only if' into its two directions, to be proved separately."
+    },
+    "s4": {
+      "says": "Prove the 'only if' direction: if every such pair is in the frame of B_R, then G R-entails H. The argument is by contradiction, using the Skolem instance of G."
+    },
+    "s5": {
+      "says": "Assume the condition on pairs: for every nonempty x ⊆ IMap(N, G) and every selection S of nonempty parts S(μ) ⊆ μ(H), the pair ⟨⋃_{ν∈x} ν(G), ⋃_{μ} S(μ)⟩ is in the frame of B_R. It remains to show that G R-entails H."
+    },
+    "s6": {
+      "says": "Suppose, for a contradiction, that G does not R-entail H."
+    },
+    "s7": {
+      "says": "Spell out that supposition using the definitions of R-entailment and simple entailment: G is not R-inconsistent, and no map μ on blank nodes has μ(H) ⊆ cl(G)."
+    },
+    "s8": {
+      "says": "Separate the supposition into its two parts: G is not R-inconsistent, and no μ has μ(H) ⊆ cl(G)."
+    },
+    "s9": {
+      "says": "Apply Lemma 5 (Skolemization) to the admissibility of N: obtain ν_sk in IMap(N, G) and a map σ on terms that fixes L ∪ V, satisfies σ(ν_sk(G)) = G, and leaves every term occurring in H unchanged."
+    },
+    "s10": {
+      "says": "Write Γ for the Skolem instance ν_sk(G). The property of σ now reads σ(Γ) = G."
+    },
+    "s11": {
+      "says": "Establish that Γ is not R-inconsistent, by transporting an inconsistency of Γ along σ to G."
+    },
+    "s12": {
+      "says": "Suppose Γ is R-inconsistent; a contradiction is to be derived."
+    },
+    "s13": {
+      "says": "Since G is not R-inconsistent, it is enough to show that G is R-inconsistent."
+    },
+    "s14": {
+      "says": "Because σ fixes L ∪ V, it sends R-inconsistent sets to R-inconsistent sets; so σ(Γ) is R-inconsistent."
+    },
+    "s15": {
+      "says": "Since σ(Γ) = G, the fact just obtained says that G is R-inconsistent, which is what was needed."
+    },
+    "s16": {
+      "says": "Establish that for every μ in IMap(N, H) some triple of μ(H) lies outside cl(Γ), by showing that otherwise σ∘μ would be a witness for G."
+    },
+    "s17": {
+      "says": "Fix a map μ in IMap(N, H). It remains to show that μ(H) \\ cl(Γ) is nonempty."
+    },
+    "s18": {
+      "says": "The assumption that μ is in IMap(N, H) is taken on without being given a name; the rest of this sub-argument does not use it."
+    },
+    "s19": {
+      "says": "Restate the goal: μ(H) \\ cl(Γ) is nonempty exactly when μ(H) is not contained in cl(Γ)."
+    },
+    "s20": {
+      "says": "Suppose μ(H) ⊆ cl(Γ); a contradiction is to be derived."
+    },
+    "s21": {
+      "says": "No map sends H into cl(G); apply this to the map σ∘μ, sending a blank node b to σ(μ(b)). It is then enough to show (σ∘μ)(H) ⊆ cl(G)."
+    },
+    "s22": {
+      "says": "Because σ leaves every term of H unchanged, (σ∘μ)(H) is the same set as σ(μ(H)). The goal becomes σ(μ(H)) ⊆ cl(G)."
+    },
+    "s23": {
+      "says": "Prove it by a chain: σ(μ(H)) ⊆ σ(cl(Γ)) because μ(H) ⊆ cl(Γ); σ(cl(Γ)) ⊆ cl(σ(Γ)) because σ fixes L ∪ V; and cl(σ(Γ)) = cl(G) because σ(Γ) = G."
+    },
+    "s24": {
+      "says": "The first two links of the chain: taking images under σ preserves inclusion, so σ(μ(H)) ⊆ σ(cl(Γ)); and for a map fixing L ∪ V the image of a closure lies in the closure of the image, so σ(cl(Γ)) ⊆ cl(σ(Γ))."
+    },
+    "s25": {
+      "says": "The last link: cl(σ(Γ)) = cl(G), because Γ is ν_sk(G) and σ(ν_sk(G)) = G."
+    },
+    "s26": {
+      "says": "Apply the assumed condition on pairs to x = {ν_sk} and the selection S(μ) = μ(H) \\ cl(Γ), which is a nonempty part of μ(H) for each μ in IMap(N, H). This gives that ⟨⋃_{ν∈{ν_sk}} ν(G), ⋃_{μ} (μ(H) \\ cl(Γ))⟩ is in the frame of B_R."
+    },
+    "s27": {
+      "says": "Check the side condition that the chosen x is a set of maps in IMap(N, G): {ν_sk} ⊆ IMap(N, G).",
+      "reason": "A one-element set is contained in a set exactly when its element belongs to it, and ν_sk is in IMap(N, G) by the Skolemization lemma."
+    },
+    "s28": {
+      "says": "A union over the one-element set {ν_sk} is just its single term, so the left side of the pair is ν_sk(G), that is, Γ."
+    },
+    "s29": {
+      "says": "Record that Γ ⊆ Lex(N): the names of G lie in N by admissibility, and ν_sk sends the blank nodes of G into N."
+    },
+    "s30": {
+      "says": "Establish that the right side of the pair, ⋃_{μ} (μ(H) \\ cl(Γ)), is contained in Lex(N)."
+    },
+    "s31": {
+      "says": "Take an arbitrary triple t in the union; it remains to show that t is in Lex(N)."
+    },
+    "s32": {
+      "says": "Unpack membership in the union: t is in μ(H) \\ cl(Γ) for some μ in IMap(N, H)."
+    },
+    "s33": {
+      "says": "Name such a μ and keep only the facts that μ is in IMap(N, H) and t is in μ(H); the fact that t is outside cl(Γ) is discarded here."
+    },
+    "s34": {
+      "says": "Since the names of H lie in N by admissibility and μ is in IMap(N, H), μ(H) ⊆ Lex(N); so t is in Lex(N)."
+    },
+    "s35": {
+      "says": "Both sides of the pair lie in Lex(N), so the description of the frame of B_R applies: the pair is in the frame only if Γ is R-inconsistent or some triple t lies both in ⋃_{μ} (μ(H) \\ cl(Γ)) and in cl(Γ). Treat the two cases in turn."
+    },
+    "s36": {
+      "says": "First case: Γ is R-inconsistent. This contradicts the earlier fact that Γ is not R-inconsistent."
+    },
+    "s37": {
+      "says": "The contradiction itself: Γ was shown not to be R-inconsistent, and in this case it is."
+    },
+    "s38": {
+      "says": "Second case: a triple t lies in the union of the sets μ(H) \\ cl(Γ) and also in cl(Γ). Unpacking the union shows t is outside cl(Γ), a contradiction."
+    },
+    "s39": {
+      "says": "Unpack membership in the union: t is in μ(H) \\ cl(Γ) for some μ in IMap(N, H)."
+    },
+    "s40": {
+      "says": "Take such a μ and keep only the fact that t is not in cl(Γ)."
+    },
+    "s41": {
+      "says": "t is in cl(Γ) and t is not in cl(Γ): a contradiction, which finishes the 'only if' direction."
+    },
+    "s42": {
+      "says": "Prove the 'if' direction: if G R-entails H, then every pair ⟨⋃_{ν∈x} ν(G), ⋃_{μ} S(μ)⟩ of the stated kind is in the frame of B_R."
+    },
+    "s43": {
+      "says": "Assume G R-entails H. Fix a nonempty set x ⊆ IMap(N, G) and a selection S with S(μ) nonempty and S(μ) ⊆ μ(H) for every μ in IMap(N, H). It remains to show that ⟨⋃_{ν∈x} ν(G), ⋃_{μ} S(μ)⟩ is in the frame of B_R."
+    },
+    "s44": {
+      "says": "Establish that the left side of the pair, ⋃_{ν∈x} ν(G), is contained in Lex(N)."
+    },
+    "s45": {
+      "says": "Take an arbitrary triple t in ⋃_{ν∈x} ν(G); it remains to show that t is in Lex(N)."
+    },
+    "s46": {
+      "says": "Unpack membership in the union: t is in ν(G) for some ν in x."
+    },
+    "s47": {
+      "says": "Name such a ν: ν is in x and t is in ν(G)."
+    },
+    "s48": {
+      "says": "ν is in IMap(N, G) because x ⊆ IMap(N, G), and the names of G lie in N by admissibility, so ν(G) ⊆ Lex(N); hence t is in Lex(N)."
+    },
+    "s49": {
+      "says": "Establish that the right side of the pair, ⋃_{μ∈IMap(N,H)} S(μ), is contained in Lex(N)."
+    },
+    "s50": {
+      "says": "Take an arbitrary triple t in ⋃_{μ} S(μ); it remains to show that t is in Lex(N)."
+    },
+    "s51": {
+      "says": "Unpack membership in the union: t is in S(μ) for some μ in IMap(N, H)."
+    },
+    "s52": {
+      "says": "Name such a μ: μ is in IMap(N, H) and t is in S(μ)."
+    },
+    "s53": {
+      "says": "S(μ) ⊆ μ(H), so t is in μ(H); and μ(H) ⊆ Lex(N) because the names of H lie in N by admissibility and μ is in IMap(N, H). Hence t is in Lex(N)."
+    },
+    "s54": {
+      "says": "Both sides lie in Lex(N), so by the description of the frame of B_R it is enough to show: ⋃_{ν∈x} ν(G) is R-inconsistent, or ⋃_{μ} S(μ) has a triple in common with cl(⋃_{ν∈x} ν(G))."
+    },
+    "s55": {
+      "says": "Since x is nonempty, pick a map ν₀ in x."
+    },
+    "s56": {
+      "says": "Note that ν₀(G) ⊆ ⋃_{ν∈x} ν(G), since ν₀ is one of the maps the union ranges over."
+    },
+    "s57": {
+      "says": "Unpack 'G R-entails H' into its two cases: G is R-inconsistent, or there is a map μ₀ with μ₀(H) ⊆ cl(G). Treat them in turn."
+    },
+    "s58": {
+      "says": "First case: G is R-inconsistent. Show the first alternative, that ⋃_{ν∈x} ν(G) is R-inconsistent."
+    },
+    "s59": {
+      "says": "Choose to prove the first alternative: ⋃_{ν∈x} ν(G) is R-inconsistent."
+    },
+    "s60": {
+      "says": "ν₀, extended to terms, fixes L ∪ V, so ν₀(G) is R-inconsistent because G is; and since ν₀(G) ⊆ ⋃_{ν∈x} ν(G), the larger set is R-inconsistent too."
+    },
+    "s61": {
+      "says": "Second case: μ₀(H) ⊆ cl(G). Show the second alternative, by exhibiting a triple selected by S at the coordinate ν₀∘μ₀ that lies in cl(⋃_{ν∈x} ν(G))."
+    },
+    "s62": {
+      "says": "Choose to prove the second alternative: ⋃_{μ} S(μ) has a triple in common with cl(⋃_{ν∈x} ν(G))."
+    },
+    "s63": {
+      "says": "Apply Lemma 4 (Witness coordinate): since μ₀(H) ⊆ cl(G) and ν₀ is in IMap(N, G) (because ν₀ is in x ⊆ IMap(N, G)), the composite ν₀∘μ₀, sending b to ν₀ applied to μ₀(b), is in IMap(N, H)."
+    },
+    "s64": {
+      "says": "The selection S gives a nonempty set at every map in IMap(N, H), in particular at ν₀∘μ₀; pick a triple b in S(ν₀∘μ₀)."
+    },
+    "s65": {
+      "says": "Offer b as the common triple. It is in ⋃_{μ} S(μ) because it is in S(ν₀∘μ₀) and ν₀∘μ₀ is in IMap(N, H); it remains to show that b is in cl(⋃_{ν∈x} ν(G))."
+    },
+    "s66": {
+      "says": "Since S(ν₀∘μ₀) ⊆ (ν₀∘μ₀)(H), the triple b is in (ν₀∘μ₀)(H)."
+    },
+    "s67": {
+      "says": "Instantiating H by μ₀ and then by ν₀ gives the same graph as instantiating by the composite, so b is in ν₀(μ₀(H))."
+    },
+    "s68": {
+      "says": "Show ν₀(μ₀(H)) ⊆ cl(⋃_{ν∈x} ν(G)) by a chain: ν₀(μ₀(H)) ⊆ ν₀(cl(G)) because μ₀(H) ⊆ cl(G); ν₀(cl(G)) ⊆ cl(ν₀(G)) because ν₀, extended to terms, fixes L ∪ V; and cl(ν₀(G)) ⊆ cl(⋃_{ν∈x} ν(G)) because closure is monotone and ν₀(G) is part of the union."
+    },
+    "s69": {
+      "says": "b is in ν₀(μ₀(H)), which is contained in cl(⋃_{ν∈x} ν(G)); so b is in that closure, which finishes the 'if' direction."
+    }
+  },
+  "weak_points": {
+    "C3-anonymous@s14": "The fact that σ(Γ) is R-inconsistent is obtained here without being given a name, and the next step turns it into 'G is R-inconsistent' by referring to it only as the fact just obtained. The reasoning is sound, but an unnamed fact cannot be pointed to from elsewhere in the argument, so the reader has to carry it in their head from one step to the next."
+  },
+  "unsure": {
+    "s24": "This entry is recorded with no goal before it and no visible change after it. I have read it as the individual links of the chain announced in s23 (the two inclusions before the final equality) rather than as a separate move, but the states do not confirm that."
+  }
+}
