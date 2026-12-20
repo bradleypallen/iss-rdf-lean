@@ -9,7 +9,8 @@
     "ISRDF.incoherence_recovery",
     "ISRDF.simple_entailment_recovery",
     "ISRDF.emptyRegime_entails_iff",
-    "ISRDF.emptyRegime_clPos"
+    "ISRDF.emptyRegime_clPos",
+    "ISRDF.emptyRegime_cl"
   ],
   "retrofit": true,
   "allowed_axioms": [

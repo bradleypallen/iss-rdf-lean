@@ -1,0 +1,40 @@
+{
+  "for_proof": "fc3393fc1e5c258c247135cb5bd96cf3017bf607299fc275dd928f5d04df90bd",
+  "key_idea": "The closure of X under a regime is built in two ways: by taking a triple of X, or by applying a rule of the regime. The empty regime has no rules, so only the first way is ever available and the closure adds nothing to X.",
+  "statement": "Let X be a graph and let c be a triple or ⊥. If c lies in the closure of X under the empty regime, then c is a triple of X: there is a t ∈ X with c = t. In particular ⊥ is not in that closure.",
+  "hypotheses": {
+    "h": {
+      "reader": "c, which is either a triple or ⊥, belongs to the closure of X under the empty regime.",
+      "why_needed": "The argument is an induction on how c came to be in the closure, so this membership is the thing the whole proof takes apart."
+    }
+  },
+  "claims": {
+    "c1": {
+      "reader": "Base case: c is a triple t' that was put into the closure because t' ∈ X. Then there is a t ∈ X with t' = t.",
+      "because": "It follows from the membership t' ∈ X itself, taking t to be t'."
+    },
+    "c2": {
+      "reader": "Rule case: c is the conclusion of a rule r of the empty regime, all of whose premises are in the closure and, by the induction hypothesis, are triples of X. Then the conclusion of r is a triple of X.",
+      "because": "It holds vacuously, because the rule set of the empty regime is the empty set and so there is no such rule r."
+    }
+  },
+  "steps": {
+    "s1": {
+      "says": "Argue by induction on the way c entered the closure of X under the empty regime. This leaves two cases: c is a triple of X, or c is the conclusion of a rule of the regime applied to premises already in the closure."
+    },
+    "s2": {
+      "says": "Take the base case: c is a triple t' together with the fact that t' ∈ X. What must be shown is that some t ∈ X equals t'."
+    },
+    "s3": {
+      "says": "Choose t to be t' itself. It lies in X by the fact just named, and t' = t' holds trivially."
+    },
+    "s4": {
+      "says": "Take the rule case: c is the conclusion of a rule r, together with the fact that r is one of the rules of the empty regime. The facts about the premises of r, including the induction hypothesis, are set aside and not used."
+    },
+    "s5": {
+      "says": "The rules of the empty regime form the empty set, and nothing is a member of the empty set, so the assumption that r is one of those rules is contradictory. From a contradiction anything follows, which disposes of this case."
+    }
+  },
+  "weak_points": {},
+  "unsure": {}
+}

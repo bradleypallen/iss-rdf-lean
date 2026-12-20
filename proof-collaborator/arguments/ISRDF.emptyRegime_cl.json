@@ -1,0 +1,150 @@
+{
+  "decl": "ISRDF.emptyRegime_cl",
+  "module": "ISRDF.Rdf",
+  "line": 314,
+  "statement_fingerprint": "406ec131c8c8b53c2572e9c9991b67ce519425622853743a8d082cac87da207a",
+  "proof_fingerprint": "1fa96a5370932abe33b65aaa4c576de07e04786f441c92aed97dd72bb9dfafcf",
+  "explainability": "restatable",
+  "statement": {
+    "lean": "∀ {Iri Lit Bn : Type} {V : Set Iri} {X : ISRDF.Graph Iri Lit Bn}\n  {c : Option (ISRDF.Triple (ISRDF.Term Iri Lit Bn))},\n  ISRDF.Cl (ISRDF.emptyRegime Iri Lit Bn V) X c → ∃ t ∈ X, c = some t",
+    "lean_in_notation": "∀ {Iri Lit Bn : Type} {V : Set Iri} {X : ISRDF.Graph Iri Lit Bn}\n  {c : Option (ISRDF.Triple (ISRDF.Term Iri Lit Bn))},\n  ISRDF.Cl (ISRDF.emptyRegime Iri Lit Bn V) X c → ∃ t ∈ X, c = some t",
+    "reader": "Let X be a graph and let c be a triple or ⊥. If c lies in the closure of X under the empty regime, then c is a triple of X: there is a t ∈ X with c = t. In particular ⊥ is not in that closure."
+  },
+  "key_idea": "The closure of X under a regime is built in two ways: by taking a triple of X, or by applying a rule of the regime. The empty regime has no rules, so only the first way is ever available and the closure adds nothing to X.",
+  "hypotheses": [
+    {
+      "name": "h",
+      "lean": "ISRDF.Cl (ISRDF.emptyRegime Iri Lit Bn V) X c",
+      "lean_in_notation": "ISRDF.Cl (ISRDF.emptyRegime Iri Lit Bn V) X c",
+      "used_by_proof_term": true,
+      "direct_uses": [
+        "s1"
+      ],
+      "derived_facts": [],
+      "possibly_used_implicitly_by": [],
+      "nontriviality": "unchecked",
+      "reader": "c, which is either a triple or ⊥, belongs to the closure of X under the empty regime.",
+      "why_needed": "The argument is an induction on how c came to be in the closure, so this membership is the thing the whole proof takes apart."
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "kind": "case",
+      "lean_names": [
+        "base"
+      ],
+      "lean": "t✝ : Triple (Term Iri Lit Bn); ht : t✝ ∈ X ⊢ ∃ t ∈ X, some t✝ = some t",
+      "lean_in_notation": "t✝ : Triple (Term Iri Lit Bn); ht : t✝ ∈ X ⊢ ∃ t ∈ X, some t✝ = some t",
+      "step": "s2",
+      "line": 317,
+      "parent": null,
+      "reader": "Base case: c is a triple t' that was put into the closure because t' ∈ X. Then there is a t ∈ X with t' = t.",
+      "because": "It follows from the membership t' ∈ X itself, taking t to be t'."
+    },
+    {
+      "id": "c2",
+      "kind": "case",
+      "lean_names": [
+        "step"
+      ],
+      "lean": "r✝ : Rule Iri Lit Bn; hr : r✝ ∈ (emptyRegime Iri Lit Bn V).rules; a✝ : ∀ a ∈ r✝.prem, Cl (emptyRegime Iri Lit Bn V) X (some a); a_ih✝ : ∀ a ∈ r✝.prem, ∃ t ∈ X, some a = some t ⊢ ∃ t ∈ X, r✝.concl = some t",
+      "lean_in_notation": "r✝ : Rule Iri Lit Bn; hr : r✝ ∈ (emptyRegime Iri Lit Bn V).rules; a✝ : ∀ a ∈ r✝.prem, Cl (emptyRegime Iri Lit Bn V) X (some a); a_ih✝ : ∀ a ∈ r✝.prem, ∃ t ∈ X, some a = some t ⊢ ∃ t ∈ X, r✝.concl = some t",
+      "step": "s4",
+      "line": 318,
+      "parent": null,
+      "reader": "Rule case: c is the conclusion of a rule r of the empty regime, all of whose premises are in the closure and, by the induction hypothesis, are triples of X. Then the conclusion of r is a triple of X.",
+      "because": "It holds vacuously, because the rule set of the empty regime is the empty set and so there is no such rule r."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "line": 316,
+      "tactic": "induction h with …",
+      "claim": null,
+      "introduces_claim": null,
+      "before": "to show: ∃ t ∈ X, c = some t",
+      "after": "this goal is finished",
+      "uses": [
+        "h"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": "Argue by induction on the way c entered the closure of X under the empty regime. This leaves two cases: c is a triple of X, or c is the conclusion of a rule of the regime applied to premises already in the closure."
+    },
+    {
+      "id": "s2",
+      "line": 317,
+      "tactic": "| base ht =>",
+      "claim": "c1",
+      "introduces_claim": "c1",
+      "before": "to show: ∃ t ∈ X, some t✝ = some t",
+      "after": "this goal is finished",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": "Take the base case: c is a triple t' together with the fact that t' ∈ X. What must be shown is that some t ∈ X equals t'."
+    },
+    {
+      "id": "s3",
+      "line": 317,
+      "tactic": "exact ⟨_, ht, rfl⟩",
+      "claim": "c1",
+      "introduces_claim": null,
+      "before": "to show: ∃ t ∈ X, some t✝ = some t",
+      "after": "this goal is finished",
+      "uses": [
+        "ht"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": "Choose t to be t' itself. It lies in X by the fact just named, and t' = t' holds trivially."
+    },
+    {
+      "id": "s4",
+      "line": 318,
+      "tactic": "| step hr _ _ =>",
+      "claim": "c2",
+      "introduces_claim": "c2",
+      "before": "to show: ∃ t ∈ X, r✝.concl = some t",
+      "after": "this goal is finished",
+      "uses": [
+        "hr"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": "Take the rule case: c is the conclusion of a rule r, together with the fact that r is one of the rules of the empty regime. The facts about the premises of r, including the induction hypothesis, are set aside and not used."
+    },
+    {
+      "id": "s5",
+      "line": 318,
+      "tactic": "exact (Set.notMem_empty _ hr).elim",
+      "claim": "c2",
+      "introduces_claim": null,
+      "before": "to show: ∃ t ∈ X, r✝.concl = some t",
+      "after": "this goal is finished",
+      "uses": [
+        "hr"
+      ],
+      "cites": [],
+      "automation": false,
+      "says": "The rules of the empty regime form the empty set, and nothing is a member of the empty set, so the assumption that r is one of those rules is contradictory. From a contradiction anything follows, which disposes of this case."
+    }
+  ],
+  "weak_points": [],
+  "glossary": [
+    {
+      "lean": "Regime Iri Lit Bn V",
+      "reader": "a regime R over V",
+      "meaning": "an entailment regime over the vocabulary V of IRIs (Definition 4)"
+    },
+    {
+      "lean": "emptyRegime Iri Lit Bn V",
+      "reader": "the empty regime",
+      "meaning": "the regime with no rules (R = ∅), whose entailment is simple entailment"
+    }
+  ]
+}
