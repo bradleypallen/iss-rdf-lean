@@ -5,7 +5,8 @@
   "scope": [
     "ISRDF.recovery",
     "ISRDF.closure_regimes",
-    "ISRDF.witness_characterization"
+    "ISRDF.witness_characterization",
+    "ISRDF.incoherence_recovery"
   ],
   "retrofit": true,
   "allowed_axioms": [

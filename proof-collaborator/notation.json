@@ -125,6 +125,11 @@
       "lean": "Term.subst ν",
       "reader": "ν, extended to terms",
       "meaning": "ν applied to blank nodes, leaving IRIs and literals alone (Definition 2)"
+    },
+    {
+      "lean": "M.Incoherent N G",
+      "reader": "⟦G⟧ is incoherent in M",
+      "meaning": "⟦G⟧ implies the empty succedent in M"
     }
   ],
   "rewrites": []

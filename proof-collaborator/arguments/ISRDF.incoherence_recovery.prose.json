@@ -1,0 +1,151 @@
+{
+  "for_proof": "49a71171cba8640ddb81799609f86aa34e6217a4f56b1ecffbf160e705bb4af4",
+  "key_idea": "In the Herbrand model H_{B_R}, incoherence of ⟦G⟧ says that for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R, and with an empty succedent that can only mean the union of instances is R-inconsistent. R-inconsistency is preserved by any map on terms that fixes L ∪ V, so it passes from G to every instance ν(G), and it passes back from the Skolem instance ν_sk(G) to G along the map σ with σ(ν_sk(G)) = G.",
+  "statement": "Let R be a regime over V and let N be admissible for G, the empty graph and V. Then ⟦G⟧ is incoherent in the Herbrand model H_{B_R} if and only if G is R-inconsistent.",
+  "hypotheses": {
+    "hA": {
+      "reader": "N is admissible for G, the empty graph and V.",
+      "why_needed": "It supplies the Skolemizing map ν_sk and the map σ that undoes it, used to go from incoherence to R-inconsistency. Its clause that the names of G lie in N places every instance of G under a map in IMap(N, G) inside Lex(N), which is what allows the characterization of the frame of B_R to be applied in both directions."
+    }
+  },
+  "claims": {
+    "c1": {
+      "reader": "First direction: if for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R, then G is R-inconsistent.",
+      "because": "Supposing G is not R-inconsistent, the assumption applied to the single map ν_sk forces ν_sk(G) to be R-inconsistent, and the map σ carries that back to G, a contradiction."
+    },
+    "c2": {
+      "reader": "There are a map ν_sk in IMap(N, G) and a map σ on terms such that σ fixes L ∪ V and σ(ν_sk(G)) = G.",
+      "because": "This is the Skolemization lemma (Lemma 5) applied to the admissibility of N."
+    },
+    "c3": {
+      "reader": "The pair ⟨⋃_{ν ∈ {ν_sk}} ν(G), ∅⟩ is in the frame of B_R.",
+      "because": "It is the assumption of this direction applied to the set {ν_sk}, which is nonempty and contained in IMap(N, G)."
+    },
+    "c4": {
+      "reader": "ν_sk(G) ⊆ Lex(N).",
+      "because": "The names of G lie in N by admissibility and ν_sk is in IMap(N, G), so every term of ν_sk(G) is in N."
+    },
+    "c5": {
+      "reader": "Either ν_sk(G) is R-inconsistent or some triple lies in both ∅ and cl(ν_sk(G)); in the first of these cases, ν_sk(G) is R-inconsistent.",
+      "because": "The pair ⟨ν_sk(G), ∅⟩ is in the frame of B_R and both of its components lie in Lex(N), so the characterization of that frame gives exactly these two alternatives."
+    },
+    "c6": {
+      "reader": "The case in which ν_sk(G) is R-inconsistent: this is contradictory.",
+      "because": "Since σ fixes L ∪ V, σ(ν_sk(G)) is R-inconsistent, and σ(ν_sk(G)) = G, against the supposition that G is not R-inconsistent."
+    },
+    "c7": {
+      "reader": "The case in which some triple t lies in ∅ and in cl(ν_sk(G)): this is contradictory.",
+      "because": "No triple belongs to the empty set."
+    },
+    "c8": {
+      "reader": "Second direction: if G is R-inconsistent, then for every nonempty set x of maps in IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R.",
+      "because": "By the characterization of the frame of B_R it is enough that ⋃_{ν ∈ x} ν(G) is R-inconsistent, and this follows from the R-inconsistency of a single instance ν₀(G) with ν₀ in x, since R-inconsistency passes to larger sets."
+    },
+    "c9": {
+      "reader": "⋃_{ν ∈ x} ν(G) ⊆ Lex(N).",
+      "because": "Each ν in x is in IMap(N, G) and the names of G lie in N, so each ν(G) is contained in Lex(N)."
+    },
+    "c10": {
+      "reader": "The triple t under consideration lies in ν(G) for some map ν in x.",
+      "because": "This is what it means for t to belong to the union ⋃_{ν ∈ x} ν(G)."
+    },
+    "c11": {
+      "reader": "There is a map ν₀ in x.",
+      "because": "x is nonempty."
+    }
+  },
+  "steps": {
+    "s1": {
+      "says": "Restate incoherence of ⟦G⟧ in H_{B_R} in unfolded form: for every nonempty set x of maps in IMap(N, G), the pair ⟨⋃_{ν ∈ x} B(ν(G)), ∅⟩ is among the good implications of H_{B_R}."
+    },
+    "s2": {
+      "says": "In the Herbrand model B(Γ) = Γ, so B(ν(G)) is just ν(G); and the good implications of H_{B_R} are the frame of B_R. The condition becomes: ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R for every nonempty x ⊆ IMap(N, G)."
+    },
+    "s3": {
+      "says": "Split the equivalence into its two directions and prove each separately."
+    },
+    "s4": {
+      "says": "Prove the first direction: from the condition on the frame of B_R, derive that G is R-inconsistent, by contradiction through the Skolem instance ν_sk(G)."
+    },
+    "s5": {
+      "says": "Assume that for every nonempty x ⊆ IMap(N, G) the pair ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R. It remains to show that G is R-inconsistent."
+    },
+    "s6": {
+      "says": "Suppose, for contradiction, that G is not R-inconsistent."
+    },
+    "s7": {
+      "says": "Apply the Skolemization lemma to the admissibility of N to get a map ν_sk in IMap(N, G) and a map σ on terms that fixes L ∪ V and satisfies σ(ν_sk(G)) = G. The lemma's remaining clause, about the second graph, is not kept."
+    },
+    "s8": {
+      "says": "Apply the assumption to the set {ν_sk}, which is nonempty and contained in IMap(N, G), to get that ⟨⋃_{ν ∈ {ν_sk}} ν(G), ∅⟩ is in the frame of B_R."
+    },
+    "s9": {
+      "says": "Check that {ν_sk} ⊆ IMap(N, G), as the assumption requires of the set it is applied to.",
+      "reason": "A one-element set is contained in a set exactly when its element belongs to it, and ν_sk is in IMap(N, G) by the Skolemization lemma."
+    },
+    "s10": {
+      "says": "A union over the one-element set {ν_sk} is just its single member, so the fact now reads: ⟨ν_sk(G), ∅⟩ is in the frame of B_R."
+    },
+    "s11": {
+      "says": "Record that ν_sk(G) ⊆ Lex(N): the names of G lie in N by admissibility, and ν_sk is in IMap(N, G)."
+    },
+    "s12": {
+      "says": "Apply the characterization of the frame of B_R to the pair ⟨ν_sk(G), ∅⟩, both of whose components lie in Lex(N) (the empty set trivially). It gives two cases: ν_sk(G) is R-inconsistent, or some triple t lies in ∅ and in cl(ν_sk(G))."
+    },
+    "s13": {
+      "says": "Treat the case in which ν_sk(G) is R-inconsistent: transport the inconsistency along σ to G, contradicting the supposition."
+    },
+    "s14": {
+      "says": "Since G was supposed not to be R-inconsistent, the contradiction is reached once G is shown to be R-inconsistent; so that is now the thing to show."
+    },
+    "s15": {
+      "says": "Because σ fixes L ∪ V, it preserves R-inconsistency; so from ν_sk(G) being R-inconsistent, σ(ν_sk(G)) is R-inconsistent."
+    },
+    "s16": {
+      "says": "Replace σ(ν_sk(G)) by G, using σ(ν_sk(G)) = G. The fact just obtained now says that G is R-inconsistent, which is what was to be shown."
+    },
+    "s17": {
+      "says": "Treat the case in which some triple t lies in ∅ and in cl(ν_sk(G)): this cannot happen."
+    },
+    "s18": {
+      "says": "The triple t is supposed to belong to the empty set, and that is already the contradiction."
+    },
+    "s19": {
+      "says": "Prove the second direction: from G being R-inconsistent, derive the condition on the frame of B_R for every nonempty set of maps in IMap(N, G)."
+    },
+    "s20": {
+      "says": "Assume G is R-inconsistent, and take any set x of maps with x ⊆ IMap(N, G) and x nonempty. It remains to show that ⟨⋃_{ν ∈ x} ν(G), ∅⟩ is in the frame of B_R."
+    },
+    "s21": {
+      "says": "First establish that ⋃_{ν ∈ x} ν(G) ⊆ Lex(N), which is needed before the characterization of the frame of B_R can be applied."
+    },
+    "s22": {
+      "says": "Take a triple t in ⋃_{ν ∈ x} ν(G); it must be shown that t is in Lex(N)."
+    },
+    "s23": {
+      "says": "Spell out membership in the union: there is some map in x under which t belongs to the instance of G."
+    },
+    "s24": {
+      "says": "Fix such a map: a ν in x with t in ν(G)."
+    },
+    "s25": {
+      "says": "Since ν is in x and x ⊆ IMap(N, G), ν is in IMap(N, G); as the names of G lie in N by admissibility, ν(G) ⊆ Lex(N), and so t is in Lex(N)."
+    },
+    "s26": {
+      "says": "Apply the characterization of the frame of B_R, legitimate because ⋃_{ν ∈ x} ν(G) and ∅ both lie in Lex(N). It now suffices to show that ⋃_{ν ∈ x} ν(G) is R-inconsistent or that some triple lies in both ∅ and cl(⋃_{ν ∈ x} ν(G))."
+    },
+    "s27": {
+      "says": "Choose the first alternative: show that ⋃_{ν ∈ x} ν(G) is R-inconsistent."
+    },
+    "s28": {
+      "says": "Since x is nonempty, pick a map ν₀ in x."
+    },
+    "s29": {
+      "says": "ν₀, extended to terms, fixes L ∪ V, so it preserves R-inconsistency: as G is R-inconsistent, so is ν₀(G). Since ν₀ is in x, ν₀(G) ⊆ ⋃_{ν ∈ x} ν(G), and R-inconsistency passes to larger sets, so the union is R-inconsistent."
+    }
+  },
+  "weak_points": {
+    "C3-anonymous@s15": "The fact that σ(ν_sk(G)) is R-inconsistent is introduced without a name and is at once rewritten into the conclusion that G is R-inconsistent. Lean accepts this, but it is the one place in this direction where the regime's invariance under maps fixing L ∪ V does its work, and an unnamed fact cannot be pointed to when the argument is restated."
+  },
+  "unsure": {}
+}
